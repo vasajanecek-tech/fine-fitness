@@ -85,29 +85,40 @@ section{position:relative;background:var(--bg);color:var(--fg)}
 #progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:210}
 nav{position:fixed;top:14px;left:0;right:0;z-index:200;transition:transform .6s var(--ease)}
 nav.hide{transform:translateY(-130%)}
-.nav-in{max-width:1600px;margin:0 auto;padding:0 calc(var(--pad) - 8px)}
-.nav-bar{display:flex;align-items:center;justify-content:space-between;height:66px;padding:0 10px 0 22px;border-radius:100px;transition:background .5s,border-color .5s;border:1px solid transparent}
-nav.solid .nav-bar{background:rgba(14,14,14,.78);border-color:rgba(255,255,255,.1);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 40px -14px rgba(0,0,0,.5)}
-.logo{display:flex;align-items:center;height:36px;color:#fff}
+.nav-in{max-width:1600px;margin:0 auto;padding:0 calc(var(--pad) - 10px)}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;padding:0 10px 0 24px;border-radius:100px;background:rgba(16,16,16,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 50px -20px rgba(0,0,0,.6);transition:background .5s,height .5s}
+nav.solid .nav-bar{background:rgba(14,14,14,.86);height:64px}
+.logo{display:flex;align-items:center;height:38px;color:#fff;flex:none}
 .logo svg{height:100%;width:auto}.logo .f{fill:var(--red)}.logo .t{fill:#fff}
-.menu{display:flex;gap:2px;list-style:none}
-.menu a{display:block;padding:9px 14px;border-radius:100px;font-size:14px;font-weight:700;color:#c9c9c9;transition:.3s}
+.menu{position:relative;display:flex;gap:2px;list-style:none;padding:5px;border-radius:100px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.menu .ind{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:100px;background:var(--red);box-shadow:0 6px 20px -6px rgba(247,37,31,.9);transition:left .5s var(--ease),width .5s var(--ease),opacity .3s;opacity:0;z-index:0}
+.menu li{position:relative;z-index:1}
+.menu a{display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:100px;font-size:14px;font-weight:700;color:#c9c9c9;transition:color .3s,background .3s;white-space:nowrap}
+.menu a svg{width:15px;height:15px;opacity:.7}
 .menu a:hover{color:#fff;background:rgba(255,255,255,.07)}
-.menu a.act{color:#fff;background:rgba(247,37,31,.22)}
-.nav-r{display:flex;gap:10px;align-items:center}
+.menu a.act{color:#fff;background:transparent}
+.menu a.act svg{opacity:1}
+.nav-r{display:flex;gap:8px;align-items:center;flex:none}
+.nav-st{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#cfcfcf;padding:0 6px;white-space:nowrap}
 .nav-r .btn-line{--chip:rgba(255,255,255,.06);--line2:rgba(255,255,255,.17);--fg:#fff}
-.burger{display:none;width:46px;height:46px;border-radius:50%;background:var(--red);position:relative}
-.burger i{position:absolute;left:14px;right:14px;height:2px;background:#fff;border-radius:2px;transition:.45s var(--ease)}
-.burger i:nth-child(1){top:18px}.burger i:nth-child(2){top:26px}
-.burger.on i:nth-child(1){top:22px;transform:rotate(45deg)}.burger.on i:nth-child(2){top:22px;transform:rotate(-45deg)}
-#mob{position:fixed;inset:0;z-index:150;background:#0e0e0e;clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--ease);display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) 40px}
+.nav-r .btn{height:48px}
+.burger{display:none;width:48px;height:48px;border-radius:50%;background:var(--red);position:relative}
+.burger i{position:absolute;left:15px;right:15px;height:2px;background:#fff;border-radius:2px;transition:.45s var(--ease)}
+.burger i:nth-child(1){top:19px}.burger i:nth-child(2){top:27px}
+.burger.on i:nth-child(1){top:23px;transform:rotate(45deg)}.burger.on i:nth-child(2){top:23px;transform:rotate(-45deg)}
+#mob{position:fixed;inset:0;z-index:150;background:#0e0e0e;clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--ease);display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) 110px;overflow:auto}
 #mob.on{clip-path:inset(0 0 0 0)}
-#mob a.ml{font-family:var(--disp);font-weight:900;font-size:clamp(46px,12vw,86px);line-height:1;text-transform:uppercase;display:flex;align-items:baseline;gap:14px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.09)}
-#mob a.ml small{font-family:var(--sans);font-size:13px;color:var(--red);font-weight:800}
-#mob .mb{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
-@media(max-width:1160px){.menu,.nav-r .btn{display:none}.burger{display:block}}
+#mob .mg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#mob a.ml{display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:110px;padding:18px;border-radius:22px;background:#171717;border:1px solid rgba(255,255,255,.08);font-family:var(--disp);font-weight:900;font-size:30px;line-height:1;text-transform:uppercase}
+#mob a.ml small{font-family:var(--sans);font-size:12px;color:var(--red);font-weight:800;letter-spacing:.1em}
+#mob a.ml.big{grid-column:span 2;background:var(--red);border-color:var(--red)}
+#mob a.ml.big small{color:#fff}
+#mob .mb{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+@media(max-width:1500px){.nav-r .tel{display:none}.menu a svg{display:none}}
+@media(max-width:1260px){.nav-st{display:none}.menu a{padding:9px 12px;font-size:13.5px}}
+@media(max-width:1100px){.menu,.nav-r .btn,.nav-st{display:none}.burger{display:block}.nav-bar{height:64px}}
 #dock{display:none}
-@media(max-width:760px){#dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:140;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:6px;border-radius:22px;transform:translateY(140%);transition:transform .6s var(--ease)}#dock.on{transform:none}#dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:52px;border-radius:16px;font-size:11.5px;font-weight:800}#dock a svg{width:19px;height:19px}#dock a.m{background:var(--red)}}
+@media(max-width:760px){#dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:160;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:6px;border-radius:22px;transform:translateY(140%);transition:transform .6s var(--ease)}#dock.on{transform:none}#dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:52px;border-radius:16px;font-size:11.5px;font-weight:800}#dock a svg{width:19px;height:19px}#dock a.m{background:var(--red)}}
 
 /* HERO */
 #hero{min-height:100svh;padding-top:150px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;padding-bottom:calc(var(--R) + 120px)}
@@ -545,19 +556,32 @@ html.tswitch *{transition:background-color .5s,color .5s,border-color .5s!import
 
 <nav id="nav"><div class="nav-in"><div class="nav-bar">
   <a href="#hero" class="logo" data-link aria-label="Fine Fitness"><svg viewBox="0 0 1167 638"><use href="#ff-fig" class="f"/><use href="#ff-txt" class="t"/></svg></a>
-  <ul class="menu">
-    <li><a href="#onas" data-link>O nás</a></li><li><a href="#sluzby" data-link>Služby</a></li><li><a href="#stroje" data-link>Stroje</a></li><li><a href="#cenik" data-link>Ceník</a></li><li><a href="#bar" data-link>Bar</a></li><li><a href="#treneri" data-link>Trenéři</a></li><li><a href="#recenze" data-link>Recenze</a></li><li><a href="#kontakt" data-link>Kontakt</a></li>
+  <ul class="menu" id="menu"><span class="ind" id="ind"></span>
+    <li><a href="#onas" data-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>O nás</a></li>
+    <li><a href="#stroje" data-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg>Stroje</a></li>
+    <li><a href="#cenik" data-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Ceník</a></li>
+    <li><a href="#bar" data-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h10l-1 18H8L7 3zM7.5 9h9"/></svg>Bar</a></li>
+    <li><a href="#treneri" data-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>Trenéři</a></li>
+    <li><a href="#galerie" data-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>Galerie</a></li>
+    <li><a href="#recenze" data-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 01-11.6 7.1L4 21l1.9-5.4A8 8 0 1121 12z"/></svg>Recenze</a></li>
+    <li><a href="#kontakt" data-link><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Kontakt</a></li>
   </ul>
   <div class="nav-r">
-    <a href="tel:+420775211250" class="btn btn-line btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>775 211 250</a>
-    <a href="#kontakt" data-link class="btn btn-red btn-sm">Jak se k nám dostat</a>
+    <span class="nav-st"><span class="dot" id="navDot"></span><span id="navSt">Otevřeno</span></span>
+    <a href="tel:+420775211250" class="btn btn-line btn-sm tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>775 211 250</a>
+    <a href="https://www.google.com/maps/dir/?api=1&destination=50.0346008,15.777615" target="_blank" rel="noopener" class="btn btn-red btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>Navigovat</a>
     <button id="theme" aria-label="Přepnout světlý / tmavý režim" title="Světlý / tmavý režim"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
   </div>
 </div></div></nav>
 <div id="mob">
-  <a class="ml" href="#onas" data-link><small>01</small>O nás</a><a class="ml" href="#stroje" data-link><small>02</small>Stroje</a><a class="ml" href="#cenik" data-link><small>03</small>Ceník</a><a class="ml" href="#bar" data-link><small>04</small>Bar</a><a class="ml" href="#treneri" data-link><small>05</small>Trenéři</a><a class="ml" href="#kontakt" data-link><small>06</small>Kontakt</a>
-  <div class="mb"><a href="tel:+420775211250" class="btn btn-red">Zavolat</a><a href="https://www.google.com/maps/dir/?api=1&destination=50.0346008,15.777615" target="_blank" rel="noopener" class="btn btn-line">Navigovat</a></div>
+  <div class="mg">
+    <a class="ml big" href="#stroje" data-link><small>01 · Vybavení</small>Stroje</a>
+    <a class="ml" href="#onas" data-link><small>02</small>O nás</a><a class="ml" href="#cenik" data-link><small>03</small>Ceník</a>
+    <a class="ml" href="#bar" data-link><small>04</small>Bar</a><a class="ml" href="#treneri" data-link><small>05</small>Trenéři</a>
+    <a class="ml" href="#galerie" data-link><small>06</small>Galerie</a><a class="ml" href="#recenze" data-link><small>07</small>Recenze</a>
+    <a class="ml big" href="#kontakt" data-link style="background:#171717;border-color:rgba(255,255,255,.08)"><small style="color:var(--red)">08 · Jindřišská 276</small>Kontakt & mapa</a>
+  </div>
 </div>
 <div id="dock" class="glass">
   <a href="tel:+420775211250"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>Zavolat</a>
@@ -978,6 +1002,11 @@ $('#theme').onclick=()=>{const h=document.documentElement;h.classList.add('tswit
  let k=0;const body=$('#hqBody'),dots=$$('#hqDots i');
  setInterval(()=>{k=(k+1)%Q.length;gsap.to(body,{opacity:0,y:-10,duration:.35,onComplete:()=>{body.innerHTML='<p>'+Q[k][0]+'</p><small>— '+Q[k][1]+'</small>';dots.forEach((d,i)=>d.classList.toggle('on',i===k));gsap.fromTo(body,{opacity:0,y:12},{opacity:1,y:0,duration:.5,ease:'power3.out'});}});},5000);
  if(matchMedia('(hover:hover)').matches){const hx=gsap.quickTo('#hSide','x',{duration:1,ease:'power3'}),hy=gsap.quickTo('#hSide','y',{duration:1,ease:'power3'});$('#hero').addEventListener('mousemove',e=>{hx(-(e.clientX/innerWidth-.5)*16);hy(-(e.clientY/innerHeight-.5)*12);});}})();
+
+/* ===== NAV INDIKÁTOR ===== */
+const ind=$('#ind'),menuEl=$('#menu');
+function moveInd(a){if(!a){ind.style.opacity=0;return;}const r=a.getBoundingClientRect(),m=menuEl.getBoundingClientRect();ind.style.opacity=1;ind.style.left=(r.left-m.left)+'px';ind.style.width=r.width+'px';}
+(function(){const a=$('#liveDot'),b=$('#navDot');if(a&&b){b.className=a.className;$('#navSt').textContent=a.classList.contains('off')?'Zavřeno':'Otevřeno teď';}})();
 /* ===== MENU ===== */
 const bgr=$('#burger'),mob=$('#mob');bgr.onclick=()=>{bgr.classList.toggle('on');mob.classList.toggle('on');};
 
@@ -1011,7 +1040,7 @@ gsap.timeline()
  .from('.h-side>*',{x:60,opacity:0,duration:1,stagger:.12,ease:'power3.out'},'<.1')
  .from('.plate',{scale:0,rotate:-180,duration:1.2,ease:'back.out(1.5)'},'<.1')
  .from('.h-tape',{yPercent:220,duration:1,ease:'power3.out'},'<.2')
- .from('nav',{yPercent:-160,duration:.9,ease:'power3.out'},'<')
+ .fromTo('.nav-in',{y:-110,opacity:0},{y:0,opacity:1,duration:.9,ease:'power3.out'},'<')
 ;
 gsap.to('.hs',{yPercent:18,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
 gsap.to('#hero>.wrap',{yPercent:-12,opacity:.2,ease:'none',scrollTrigger:{trigger:'#hero',start:'40% top',end:'bottom top',scrub:true}});
@@ -1020,9 +1049,10 @@ gsap.to('.plate',{y:120,ease:'none',scrollTrigger:{trigger:'#hero',start:'top to
 // nav + progress + totop
 gsap.to('#progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
 const nav=$('#nav'),ring=$('#totop .ring circle');let ly=0;
-lenis.on('scroll',({scroll,limit})=>{nav.classList.toggle('solid',scroll>40);nav.classList.toggle('hide',scroll>ly&&scroll>600&&!mob.classList.contains('on'));ly=scroll;
+lenis.on('scroll',({scroll,limit})=>{nav.classList.toggle('solid',scroll>40);ly=scroll;
  $('#totop').classList.toggle('on',scroll>900);ring.style.strokeDashoffset=157-157*(scroll/limit);});
-$$('main section[id]').forEach(s=>ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:st=>{if(st.isActive)$$('.menu a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+s.id));}}));
+$$('main section[id]').forEach(s=>ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:st=>{if(st.isActive){let f=null;$$('.menu a').forEach(a=>{const on=a.getAttribute('href')==='#'+s.id;a.classList.toggle('act',on);if(on)f=a;});moveInd(f);}else if(s.id==='hero')moveInd(null);}}));
+addEventListener('resize',()=>moveInd($('.menu a.act')));
 
 // reveals
 gsap.utils.toArray('.up').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%'}}));
