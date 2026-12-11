@@ -98,55 +98,102 @@ nav.solid .nav-bar{background:rgba(14,14,14,.7);border-color:var(--line);backdro
 @media(max-width:1120px){.menu,.nav-r .btn{display:none}.burger{display:block}}
 
 /* HERO */
-#hero{height:100svh;min-height:680px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end}
-.hero-media{position:absolute;inset:0;z-index:-1}
-.hero-media .im{position:absolute;inset:-4%;background-size:cover;background-position:center 60%}
-.hero-media .bw{filter:grayscale(1) contrast(1.15) brightness(.42)}
-.hero-media .col{filter:contrast(1.1) saturate(1.15) brightness(.85);-webkit-mask-image:radial-gradient(circle 300px at var(--mx,70%) var(--my,45%),#000 0%,rgba(0,0,0,.55) 45%,transparent 75%);mask-image:radial-gradient(circle 300px at var(--mx,70%) var(--my,45%),#000 0%,rgba(0,0,0,.55) 45%,transparent 75%)}
-.hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.7) 0%,rgba(11,11,11,0) 30%,rgba(11,11,11,.35) 60%,var(--bg) 100%),linear-gradient(90deg,rgba(11,11,11,.85) 0%,rgba(11,11,11,0) 60%)}
-.hero-lines{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:radial-gradient(ellipse at 30% 70%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 30% 70%,#000,transparent 70%)}
-.hero-beam{position:absolute;z-index:-1;left:-10%;top:58%;width:120%;height:2px;background:linear-gradient(90deg,transparent,var(--red) 50%,transparent);transform:rotate(-8deg);filter:drop-shadow(0 0 18px var(--red));opacity:.75}
-.hero-in{width:100%;padding-bottom:clamp(30px,6vh,70px)}
+#hero{min-height:100svh;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding-top:124px}
+.hero-media{position:absolute;inset:0;z-index:-2}
+.hero-media .im{position:absolute;inset:-4%;background-size:cover;background-position:center 60%;filter:grayscale(1) contrast(1.2) brightness(.22) blur(3px)}
+.hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.75) 0%,rgba(11,11,11,.2) 40%,var(--bg) 100%)}
+.hero-glow{position:absolute;z-index:-1;right:-8%;top:8%;width:62vw;height:62vw;max-width:980px;max-height:980px;border-radius:50%;background:radial-gradient(circle,rgba(247,37,31,.42),rgba(247,37,31,.08) 45%,transparent 68%);filter:blur(20px);animation:breathe 7s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.12) translate(-3%,3%);opacity:.75}}
+.hero-lines{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:radial-gradient(ellipse at 25% 60%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 25% 60%,#000,transparent 70%)}
+.hero-g{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(20px,3vw,50px);align-items:end;width:100%}
+.hero-l{position:relative;z-index:3}
 .hero-top{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
 .chip{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 16px 0 12px;border-radius:100px;font-size:13px;font-weight:700}
 .dot{width:9px;height:9px;border-radius:50%;background:#2fd36d;box-shadow:0 0 0 0 rgba(47,211,109,.7);animation:pulse 1.8s infinite}
 .dot.off{background:#777;animation:none}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(47,211,109,0)}100%{box-shadow:0 0 0 0 rgba(47,211,109,0)}}
 .stars{color:#ffc93c;letter-spacing:1px}
-.hero-h{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(64px,min(13.5vw,21vh),240px);line-height:.8;letter-spacing:-.01em}
-.hero-h .ln{display:block;overflow:hidden;padding:.16em 0 .02em;margin-top:-.16em}
+.hero-h{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(56px,min(8vw,17vh),150px);line-height:.82;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+.hero-h .ln{display:block;clip-path:inset(0 -100vw 0 -10px);padding:.16em 0 .02em;margin-top:-.16em}
 .hero-h .ln>span{display:inline-block}
 .hero-h .r{color:var(--red)}
-.hero-h .o{color:transparent;-webkit-text-stroke:2px #fff}
-.hero-row{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px;margin-top:34px}
-.hero-row p{max-width:520px;color:#cfcfcf;font-size:clamp(16px,1.3vw,19px)}
-.hero-row p b{color:#fff}
-.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero-info{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(30px,5vh,56px);border-radius:20px;overflow:hidden}
-.hero-info div{padding:18px 22px;border-right:1px solid var(--line)}
+.hero-h .o{color:transparent;-webkit-text-stroke:2px #fff;text-shadow:none}
+.hero-p{max-width:500px;color:#cfcfcf;font-size:clamp(16px,1.25vw,18.5px);margin-top:26px}
+.hero-p b{color:#fff}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero-r{position:relative;height:min(62vh,640px);min-height:430px}
+.hc{position:absolute;border-radius:28px;overflow:hidden;background:#141414;box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1)}
+.hc img{width:100%;height:100%;object-fit:cover}
+.hc-main{right:0;bottom:0;width:76%;height:100%;transform:rotate(2deg)}
+.hc-main img{object-position:50% 20%;filter:contrast(1.08) saturate(1.05)}
+.hc-main:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(11,11,11,.85) 100%)}
+.hc-cap{position:absolute;z-index:1;left:26%;right:14px;bottom:14px;border-radius:18px;padding:14px 18px}
+.hc-cap small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--red)}
+.hc-cap b{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(26px,2.4vw,36px);line-height:1;text-transform:uppercase;margin:3px 0}
+.hc-cap span{font-size:13px;color:#d0d0d0;font-weight:600}
+.hc-2{left:0;bottom:9%;width:44%;aspect-ratio:4/3;transform:rotate(-5deg);z-index:2}
+.hc-2 img{filter:grayscale(1) contrast(1.2) brightness(.8)}
+.hc-2 .lbl{position:absolute;left:10px;bottom:10px;height:30px;padding:0 12px;border-radius:100px;display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.hc-2 .lbl i{width:6px;height:6px;border-radius:50%;background:var(--red)}
+.hc-rev{position:absolute;z-index:3;left:-2%;top:7%;width:min(250px,60%);border-radius:20px;padding:16px 18px;transform:rotate(-2deg)}
+.hc-rev .stars{font-size:14px}
+.hc-rev p{font-size:14px;font-weight:600;line-height:1.45;margin:6px 0 8px;color:#fff}
+.hc-rev small{font-size:12px;color:#c4c4c4;font-weight:700;display:flex;align-items:center;gap:6px}
+.hc-badge{position:absolute;z-index:4;right:-18px;top:-22px;width:128px;height:128px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 14px 40px -8px rgba(247,37,31,.8)}
+.hc-badge svg.rt{position:absolute;inset:6px;animation:spin 16s linear infinite}
+.hc-badge b{font-family:var(--disp);font-weight:900;font-size:46px;line-height:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-info{display:grid;grid-template-columns:repeat(4,1fr);margin:clamp(26px,4vh,44px) 0 clamp(24px,4vh,44px);border-radius:20px;overflow:hidden}
+.hero-info div{padding:16px 22px;border-right:1px solid var(--line)}
 .hero-info div:last-child{border-right:0}
 .hero-info small{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-weight:800}
-.hero-info strong{font-family:var(--disp);font-size:clamp(24px,2.2vw,32px);font-weight:800;line-height:1.1}
+.hero-info strong{font-family:var(--disp);font-size:clamp(22px,2.1vw,30px);font-weight:800;line-height:1.1}
 .hero-info strong em{font-style:normal;color:var(--red)}
-@media(max-width:760px){#hero{height:auto;min-height:100svh;padding-top:104px}.hero-h{font-size:17.5vw}.hero-info strong{font-size:22px}.hero-info div{padding:14px 16px}}
-@media(max-width:860px){.hero-row{grid-template-columns:1fr}.hero-info{grid-template-columns:1fr 1fr}.hero-info div:nth-child(2){border-right:0}.hero-info div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:900px){.hero-g{grid-template-columns:1fr}.hero-h{font-size:clamp(54px,17vw,120px);white-space:normal}.hero-r{height:420px;min-height:0;margin-top:34px}.hc-badge{right:-6px;top:-28px;width:104px;height:104px}.hc-badge b{font-size:36px}.hero-info{grid-template-columns:1fr 1fr}.hero-info div:nth-child(2){border-right:0}.hero-info div:nth-child(-n+2){border-bottom:1px solid var(--line)}.hero-info div{padding:14px 16px}}
 
 /* MANIFEST */
-#manifest{padding:clamp(110px,14vw,200px) 0 clamp(60px,8vw,110px)}
-.mf{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:clamp(40px,6vw,92px);line-height:.98;max-width:1250px}
-.mf .mw{color:rgba(255,255,255,.12);transition:color .2s}
+#manifest{padding:clamp(110px,14vw,190px) 0 clamp(60px,8vw,110px);overflow-x:clip}
+.mf-g{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,44px);margin-top:30px}
+.mf-q{font-family:var(--disp);font-weight:900;font-size:clamp(120px,16vw,260px);line-height:.7;color:var(--red)}
+.mf{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:clamp(32px,4.5vw,70px);line-height:1.02}
+.mf .mw{color:rgba(255,255,255,.13);transition:color .25s}
 .mf .mw.on{color:#fff}
 .mf .mw.rr.on{color:var(--red)}
-.mf-foot{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:56px;flex-wrap:wrap}
+.mf-foot{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:44px;flex-wrap:wrap}
 .sig{display:flex;align-items:center;gap:16px}
 .sig img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 15%;border:2px solid var(--red)}
 .sig b{display:block;font-size:17px}.sig span{color:var(--mut);font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(70px,9vw,120px)}
-.stat{border-radius:var(--r);padding:30px 28px;background:var(--card);border:1px solid var(--line);overflow:hidden}
-.stat b{font-family:var(--disp);font-weight:900;font-size:clamp(64px,6.5vw,104px);line-height:.85;display:flex;align-items:flex-start;gap:4px}
-.stat b sup{font-size:.36em;color:var(--red);margin-top:.2em}
-.stat span{display:block;margin-top:14px;color:var(--mut);font-weight:600;font-size:14.5px}
-@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.mf-g{grid-template-columns:1fr}.mf-q{height:.45em}}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:clamp(70px,9vw,120px)}
+.bt{position:relative;border-radius:26px;padding:28px;background:var(--card);border:1px solid var(--line);overflow:hidden;min-height:250px;display:flex;flex-direction:column;justify-content:space-between}
+.bt small.k{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--mut)}
+.bt .n{font-family:var(--disp);font-weight:900;font-size:clamp(84px,9vw,140px);line-height:.8;display:flex;align-items:flex-start;gap:6px}
+.bt .n sup{font-size:.34em;color:var(--red);margin-top:.12em}
+.bt p{color:#b9b9b9;font-weight:600;font-size:15px;max-width:280px}
+.bt1{grid-column:span 4}.bt2{grid-column:span 4}.bt3{grid-column:span 4}
+.bt4{grid-column:span 7;min-height:290px}.bt5{grid-column:span 5;min-height:290px}
+.bt1:before{content:"";position:absolute;right:-30px;bottom:-30px;width:190px;height:190px;border:1px dashed rgba(255,255,255,.14);border-radius:20px;transform:rotate(12deg)}
+.bt1:after{content:"";position:absolute;right:20px;bottom:20px;width:110px;height:110px;border:1px solid rgba(247,37,31,.5);border-radius:14px;transform:rotate(12deg)}
+.days{display:flex;gap:6px}
+.days span{flex:1;height:44px;border-radius:12px;background:#1f1f1f;display:grid;place-items:center;font-size:12px;font-weight:800;color:#bdbdbd;border:1px solid var(--line)}
+.days span.td{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 8px 24px -8px rgba(247,37,31,.9)}
+.bt3{background:linear-gradient(150deg,#1d1513,#141414)}
+.bt3 .st{font-size:26px;letter-spacing:3px;color:#ffc93c}
+.bars{display:grid;gap:5px;width:100%;max-width:240px}
+.bars i{display:block;height:6px;border-radius:6px;background:#262626;position:relative;overflow:hidden}
+.bars i:after{content:"";position:absolute;inset:0;background:#ffc93c;border-radius:6px;transform-origin:left;transform:scaleX(var(--v))}
+.bt4{padding:0;background:#111}
+.bt4 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(.55);transition:filter .7s,transform 1.4s var(--ease)}
+.bt4:hover img{filter:grayscale(0) contrast(1.1) brightness(.7);transform:scale(1.05)}
+.bt4 .in{position:relative;padding:28px;display:flex;flex-direction:column;justify-content:space-between;height:100%;flex:1;background:linear-gradient(90deg,rgba(11,11,11,.85),transparent 75%)}
+.bt4 .n{font-size:clamp(64px,7vw,104px);text-transform:uppercase;display:block;line-height:.84}
+.bt4 .n em{font-style:normal;color:var(--red)}
+.bt5{background:var(--red);border-color:var(--red)}
+.bt5 small.k{color:rgba(255,255,255,.85)}
+.bt5 .n{font-size:clamp(60px,6vw,92px);text-transform:uppercase;display:block;line-height:.84}
+.bt5 p{color:#fff}
+.bt5 .btn{background:#0b0b0b;color:#fff;align-self:flex-start}
+@media(max-width:900px){.bt{grid-column:span 12!important;min-height:210px}}
 
 /* SERVICES */
 #sluzby{padding-top:clamp(70px,9vw,120px);overflow:hidden}
@@ -194,33 +241,51 @@ nav.solid .nav-bar{background:rgba(14,14,14,.7);border-color:var(--line);backdro
 .bb-card b em{font-style:normal;color:var(--red)}
 .bb-card p{color:var(--mut);font-size:15px}
 @media(max-width:900px){.brandbar{grid-template-columns:1fr}.bb-side{grid-template-rows:auto}}
-.ex{display:grid;grid-template-columns:300px 1fr;gap:clamp(24px,4vw,60px);align-items:start}
-.ex-nav{display:flex;flex-direction:column;gap:6px;position:sticky;top:110px}
-.ex-nav button{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:16px 20px;border-radius:16px;font-weight:800;font-size:16px;color:#bdbdbd;border:1px solid transparent;transition:.35s}
-.ex-nav button span{display:flex;align-items:center;gap:12px}
-.ex-nav button .ic{width:34px;height:34px;border-radius:10px;background:#1d1d1d;display:grid;place-items:center;font-size:16px;transition:.35s}
-.ex-nav button small{font-size:12px;font-weight:800;color:var(--mut);background:#1d1d1d;border-radius:100px;padding:3px 9px}
-.ex-nav button:hover{color:#fff;background:#151515}
-.ex-nav button.on{color:#fff;background:#181818;border-color:var(--line2)}
-.ex-nav button.on .ic{background:var(--red)}
-.ex-nav button.on small{background:rgba(247,37,31,.2);color:#fff}
-.ex-panel{display:grid;grid-template-columns:1fr 1fr;gap:20px;min-height:520px}
-.ex-photo{border-radius:28px;overflow:hidden;position:relative;min-height:420px;background:#111}
-.ex-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.1) saturate(.95) brightness(.85)}
-.ex-photo .cap{position:absolute;left:18px;bottom:18px;right:18px;padding:16px 18px;border-radius:18px}
-.ex-photo .cap b{font-family:var(--disp);font-size:34px;font-weight:900;text-transform:uppercase;line-height:1}
-.ex-photo .cap span{display:block;color:#cfcfcf;font-size:14px}
-.ex-list{list-style:none;display:flex;flex-direction:column;gap:8px}
-.ex-list li{display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:border-color .3s,transform .3s}
-.ex-list li:hover{border-color:rgba(247,37,31,.5);transform:translateX(4px)}
-.ex-list .n{font-family:var(--disp);font-weight:800;font-size:22px;color:var(--red);width:30px;flex:none}
-.ex-list .nm{flex:1;font-weight:700;font-size:15.5px;line-height:1.3}
-.ex-list .nm small{display:block;color:var(--mut);font-weight:600;font-size:13px}
-.ex-list .br{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:100px;background:#222;color:#cfcfcf;white-space:nowrap}
-.ex-list .br.hs{background:rgba(247,37,31,.15);color:#ff6a64}
-.ex-note{color:var(--mut);font-size:13.5px;margin-top:14px}
-@media(max-width:1000px){.ex{grid-template-columns:1fr}.ex-nav{position:relative;top:0;flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:0 var(--pad)}.ex-nav::-webkit-scrollbar{display:none}.ex-nav button{flex:none;padding:12px 16px}.ex-nav button small{display:none}.ex-panel{grid-template-columns:1fr}.ex-photo{min-height:300px}}
+.ex-tabs{display:flex;gap:clamp(18px,2.4vw,38px);border-bottom:1px solid var(--line2);overflow-x:auto;scrollbar-width:none;position:relative}
+.ex-tabs::-webkit-scrollbar{display:none}
+.ex-tabs button{position:relative;flex:none;padding:0 0 18px;font-family:var(--disp);font-weight:800;font-size:clamp(24px,2.3vw,34px);line-height:1;text-transform:uppercase;letter-spacing:.01em;color:#5d5d5d;transition:color .35s;display:flex;align-items:flex-start;gap:6px}
+.ex-tabs button sup{font-family:var(--sans);font-size:11px;font-weight:800;color:#5d5d5d;margin-top:2px;transition:color .35s}
+.ex-tabs button:hover{color:#bbb}
+.ex-tabs button.on{color:#fff}
+.ex-tabs button.on sup{color:var(--red)}
+.ex-tabs button:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.ex-tabs button.on:after{transform:scaleX(1)}
+.ex-panel{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);margin-top:40px;align-items:start}
+.ex-photo{border-radius:26px;overflow:hidden;position:relative;aspect-ratio:5/4;background:#111;position:sticky;top:100px}
+.ex-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.1) saturate(.9) brightness(.8)}
+.ex-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.5),transparent 35%,rgba(11,11,11,.75));pointer-events:none}
+.ex-photo .ix{position:absolute;z-index:1;left:22px;top:18px;font-family:var(--disp);font-weight:900;font-size:64px;line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.7)}
+.ex-photo .cap{position:absolute;z-index:1;left:22px;right:22px;bottom:20px}
+.ex-photo .cap b{display:block;font-family:var(--disp);font-size:clamp(38px,3.6vw,54px);font-weight:900;text-transform:uppercase;line-height:.95}
+.ex-photo .cap span{display:block;color:#d6d6d6;font-size:14.5px;font-weight:600;margin-top:4px}
+.ex-hd{display:grid;grid-template-columns:44px 1fr auto;gap:14px;padding:0 6px 12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:#6f6f6f;border-bottom:1px solid var(--line2)}
+.ex-list{list-style:none}
+.ex-list li{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:17px 6px;border-bottom:1px solid var(--line);transition:background .3s,padding .3s}
+.ex-list li:hover{background:rgba(255,255,255,.035);padding-left:14px;padding-right:14px}
+.ex-list .n{font-family:var(--disp);font-weight:800;font-size:20px;color:#6f6f6f;transition:color .3s}
+.ex-list li:hover .n{color:var(--red)}
+.ex-list .nm{font-weight:700;font-size:16px;line-height:1.3}
+.ex-list .nm small{display:block;color:var(--mut);font-weight:500;font-size:13.5px}
+.ex-list .br{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a;white-space:nowrap;text-align:right}
+.ex-list .br.hs{color:var(--red)}
+.ex-note{color:var(--mut);font-size:13.5px;margin-top:18px}
+@media(max-width:820px){.ex-panel{grid-template-columns:1fr}.ex-photo{position:relative;top:0;aspect-ratio:16/10}.ex-list .br{display:none}.ex-hd span:last-child{display:none}.ex-hd,.ex-list li{grid-template-columns:36px 1fr}}
 
+.bgw{position:absolute;left:0;top:clamp(20px,4vw,60px);z-index:0;pointer-events:none;white-space:nowrap;font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(160px,27vw,460px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.055)}
+.has-bgw{overflow-x:clip}.has-bgw>.wrap{position:relative;z-index:1}
+.sec-glow:before{content:"";position:absolute;pointer-events:none;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(247,37,31,.13),transparent 65%);right:-300px;top:-200px}
+.sec-glow.l:before{right:auto;left:-350px;top:30%}
+#mlight{position:fixed;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;pointer-events:none;z-index:250;background:radial-gradient(circle,rgba(247,37,31,.11),transparent 62%);mix-blend-mode:screen;opacity:0;transition:opacity .6s}
+@media(hover:none){#mlight{display:none}}
+.xtape{position:relative;height:clamp(170px,18vw,250px);overflow:hidden;background:var(--bg2)}
+.xtape .tp1,.xtape .tp2{position:absolute;left:-6%;right:-6%;top:50%;height:clamp(50px,5vw,68px);display:flex;align-items:center;overflow:hidden}
+.xtape .tp1{background:var(--red);transform:translateY(-50%) rotate(-3deg);z-index:2;box-shadow:0 20px 50px -14px rgba(0,0,0,.8)}
+.xtape .tp2{background:#161616;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);transform:translateY(-50%) rotate(3.5deg)}
+.xtape .tt{display:flex;width:max-content}
+.xtape span{font-family:var(--disp);font-weight:900;font-size:clamp(26px,2.8vw,38px);text-transform:uppercase;padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:44px}
+.xtape span:after{content:"";width:10px;height:10px;background:#0b0b0b;transform:rotate(45deg)}
+.xtape .tp2 span{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.5)}
+.xtape .tp2 span:after{background:var(--red)}
 /* PRICING */
 .pc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
 .seg{display:inline-flex;padding:5px;border-radius:100px;position:relative}
@@ -429,7 +494,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;color:var(--mut);fon
 </head>
 <body class="loading">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ff-fig" viewBox="0 0 1167 638"><path d="M52 629C49 627 48 624 49 620C51 616 53 615 61 615C72 615 76 612 79 603C79 600 81 596 83 595C84 593 87 590 88 587C90 585 91 583 92 583C93 583 94 582 94 580C105 556 106 550 104 527C103 507 101 498 99 492C98 489 96 482 95 476C94 468 93 463 91 459C90 456 88 452 88 450C87 447 86 443 84 440C82 438 81 433 80 430C79 428 77 422 75 419C73 415 71 411 71 410C71 409 70 406 68 403C65 400 64 396 62 386C61 378 60 371 59 368C57 362 56 347 56 336C56 326 55 323 51 317C50 315 48 310 47 305C45 294 39 281 35 276C33 275 32 272 32 270C31 268 29 264 28 261C26 258 24 253 24 250C23 246 22 239 20 234C18 228 17 222 16 212C15 203 14 196 13 190C7 171 7 157 12 145C14 141 16 137 16 136C16 136 17 134 19 132C20 130 22 126 24 122C26 119 27 116 28 116C28 115 30 112 31 109C32 106 34 103 35 102C36 100 38 97 39 95C41 90 45 86 54 77C62 68 67 64 80 56C84 54 90 48 97 41C118 19 121 17 135 13L146 8L182 8C214 8 220 9 227 10C232 11 239 13 244 13C260 15 261 22 244 23C241 24 236 25 235 26L233 27L236 31C239 33 239 34 238 35C236 37 233 37 229 35C227 35 220 33 214 31C196 28 192 30 197 41C200 48 202 58 202 59C201 61 200 61 198 61C195 61 194 60 192 56C188 49 187 49 183 52C179 55 177 55 173 51C171 49 169 48 169 48C159 47 140 47 138 48C135 50 128 59 126 65C125 68 123 72 122 72C121 73 119 77 118 79C117 82 116 86 114 88C113 89 111 93 110 97C110 100 108 104 106 106C105 108 103 111 103 114C102 116 101 119 99 121C97 123 95 127 94 129C93 132 91 134 91 135C90 136 88 138 87 141C86 143 82 149 78 153C66 166 66 175 78 176C83 177 92 182 97 186C102 191 109 203 110 208C113 221 113 221 120 226C125 229 129 231 131 231C133 232 137 234 139 236C141 237 144 239 145 239C145 239 148 240 150 242C156 248 162 252 164 252C165 252 168 251 170 249C176 245 177 240 175 230C175 225 174 219 174 216C174 212 173 209 172 206C170 204 168 200 167 197C167 194 165 189 163 187C161 181 160 166 162 158C163 155 165 149 166 145C168 139 169 138 171 136C173 135 177 131 179 128C192 114 202 106 210 103C213 102 218 101 220 99C229 95 246 96 265 101C273 103 282 106 286 107C290 109 294 111 296 111C303 113 305 120 302 130C299 139 299 140 301 144C302 147 303 150 303 151C303 152 305 155 306 158C311 165 311 166 311 180L310 191L316 198C320 202 323 206 324 207C327 210 325 213 321 215C317 217 317 218 316 225C315 232 311 244 308 248C307 249 306 252 306 255C306 260 303 267 300 269C299 270 295 271 283 271C264 271 263 271 260 274C258 278 261 285 267 288C270 289 272 291 274 292C275 293 279 295 283 296C292 298 297 297 303 292C305 290 308 287 310 287C312 286 315 284 316 283C319 281 336 277 344 277C350 277 372 280 375 282C380 285 387 282 391 276C394 272 402 265 406 264C407 264 415 264 422 264C433 264 436 264 438 265C439 266 442 268 444 270C449 273 457 273 461 270C464 266 464 264 460 255C457 246 456 233 458 219C459 211 459 208 458 200C457 195 456 182 455 172C454 151 453 148 449 140C445 132 439 128 430 127C426 127 423 126 421 124C413 119 412 119 400 118C389 118 388 117 386 115C384 112 384 108 387 106C389 104 391 104 397 104C407 104 408 103 408 92C407 87 407 83 406 82C405 81 403 77 401 75C399 72 397 69 396 69C395 68 392 65 389 61C386 58 382 53 379 51C375 46 374 42 376 40C378 38 381 39 386 43C394 51 398 54 402 55C403 56 408 60 412 64C416 68 420 71 420 71C421 71 423 73 425 74C427 76 430 78 432 79C434 80 437 82 439 84C441 86 444 89 446 91C449 93 452 95 454 96C458 98 469 107 471 110C472 112 474 115 475 117C477 119 478 122 479 124C479 126 481 128 482 130C484 132 486 136 487 139C488 142 490 145 490 146C491 147 493 150 494 153C495 156 497 160 499 161C500 163 502 167 503 169C503 171 505 175 506 176C508 178 509 182 510 185C511 188 513 192 515 195C516 197 518 202 519 208C519 212 521 219 522 223C524 227 525 235 526 241C527 247 528 254 529 256C533 270 533 287 528 300C526 306 525 307 519 313C515 316 510 320 508 322C506 323 502 326 500 327C497 329 495 330 495 331C495 331 493 333 490 334C485 336 483 338 469 350C455 362 452 364 448 367C446 367 443 370 441 371C439 373 436 374 434 375C432 376 430 377 429 378C426 382 421 383 400 384C387 385 374 389 370 393C367 396 359 412 358 416C358 418 357 422 355 424C354 426 352 430 351 432C350 435 348 439 347 440C345 441 344 444 343 446C342 448 340 452 338 454C336 457 334 460 334 460C334 461 333 463 331 465C330 467 327 470 327 473C326 475 324 478 323 479C321 480 320 483 319 484C318 485 315 490 311 494C307 499 303 503 302 505C300 510 296 528 294 543C294 553 292 562 291 564C282 590 281 593 283 601C285 610 286 613 289 614C290 615 464 615 723 615C1094 615 1156 615 1157 616C1159 619 1159 625 1158 627L1156 630L605 630C222 630 53 630 52 629Z"/></symbol><symbol id="ff-txt" viewBox="0 0 1167 638"><path d="M957 586C955 585 950 583 947 583C943 582 940 580 938 578C936 577 933 575 932 574C930 573 928 571 927 569C927 567 925 564 923 563C921 561 920 558 919 551C917 537 918 536 935 537C947 537 948 538 950 545C951 549 951 550 959 554C965 559 968 559 973 558C978 556 987 549 989 545C991 542 992 536 990 533C989 531 984 525 980 521C980 520 976 519 973 518C970 517 966 516 963 514C961 512 958 511 955 510C951 510 949 509 946 506C944 505 941 503 941 503C939 503 928 491 927 488C927 487 925 483 924 480C920 473 920 462 923 455C924 453 926 449 927 447C929 442 935 434 941 430C943 429 945 428 945 427C945 426 950 424 959 423C970 422 988 423 992 426C994 427 997 429 999 431C1004 434 1006 436 1012 446C1013 448 1014 452 1015 457C1015 468 1015 469 1001 469C990 469 987 468 985 464C984 462 983 459 983 458C981 454 969 451 963 453C959 455 953 462 953 466C953 470 959 479 963 480C965 481 969 483 971 484C974 486 978 487 982 488C986 489 988 490 990 492C992 493 995 495 997 495C1001 496 1014 507 1015 511C1015 513 1017 516 1018 519C1021 523 1021 524 1021 535C1021 546 1021 547 1018 552C1017 556 1015 560 1015 561C1014 563 1009 569 1000 578C997 580 994 582 990 583C987 583 983 585 981 586C976 589 962 589 957 586ZM1069 586C1067 585 1062 583 1059 582C1052 581 1042 573 1036 563C1031 555 1030 540 1034 537C1035 536 1041 536 1047 537C1060 537 1062 538 1062 544C1062 547 1065 552 1067 552C1068 552 1070 553 1072 555C1078 559 1085 559 1091 555C1106 545 1108 537 1097 525C1092 520 1091 519 1086 518C1083 517 1078 516 1076 514C1073 512 1069 511 1067 510C1063 510 1059 508 1057 505C1056 504 1054 503 1053 503C1050 503 1040 491 1039 486C1039 483 1037 480 1036 477C1034 475 1034 472 1034 467C1034 462 1034 459 1036 457C1037 454 1039 451 1039 448C1040 445 1041 442 1046 437C1049 434 1052 431 1052 431C1053 431 1055 430 1057 428C1060 425 1061 424 1071 423C1085 421 1101 423 1106 427C1108 428 1111 430 1113 431C1115 433 1118 435 1119 437C1120 439 1122 442 1123 443C1125 445 1128 457 1128 462C1128 463 1127 465 1126 467C1123 469 1122 469 1114 469C1102 469 1099 468 1096 462C1094 455 1093 454 1086 453C1077 451 1072 453 1069 460L1066 466L1069 472C1072 478 1072 479 1077 480C1080 481 1083 483 1084 484C1085 486 1091 488 1095 488C1097 488 1099 489 1101 491C1103 493 1107 495 1110 496C1113 496 1116 498 1117 499C1118 501 1120 502 1121 503C1123 504 1125 508 1127 510C1128 513 1130 517 1131 518C1133 521 1134 522 1134 535C1134 549 1133 550 1131 554C1129 556 1127 560 1127 562C1126 564 1121 569 1116 574C1109 581 1107 582 1103 583C1101 583 1096 584 1094 586C1088 589 1076 589 1069 586ZM401 582C399 580 399 427 401 425C403 423 477 423 480 426C482 427 482 428 482 438C482 448 482 449 480 452L477 454L455 454C428 454 430 453 430 471C430 484 430 484 432 487L435 489L455 489C470 488 476 489 477 490C478 491 479 493 479 502C479 519 481 518 455 518C435 518 434 518 432 520C430 522 430 523 430 551C430 572 430 581 429 582C427 584 403 584 401 582ZM505 582C503 580 503 427 505 425C507 423 531 423 533 425C535 427 535 580 533 582C531 584 507 584 505 582ZM583 581L581 580L581 520C581 487 581 459 580 458C579 455 574 454 564 454C556 454 554 454 553 452C551 450 551 426 553 425C554 424 572 424 596 424C646 424 641 422 640 439C640 454 639 454 626 454C619 454 617 454 615 456L613 458L613 518C613 578 613 579 611 581C608 584 587 584 583 581ZM657 582C655 580 655 427 657 425C658 424 662 424 673 424C691 424 692 424 694 432C695 435 697 438 698 439C700 440 702 443 702 446C703 449 705 452 707 453C708 454 709 457 710 459C711 461 713 464 714 466C716 468 717 471 718 473C719 475 720 479 722 480C724 482 726 485 726 487C727 490 729 493 730 494C732 496 734 500 735 502C736 504 738 508 739 510C741 513 742 515 742 516C742 521 752 526 753 522C754 522 754 500 754 475C754 436 754 428 755 426C758 424 780 423 784 426L786 428L786 504L786 580L784 581C782 583 780 583 767 583C753 583 753 583 750 580C748 579 746 575 744 572C743 568 740 565 739 564C738 563 737 560 736 558C735 555 734 552 732 550C730 549 728 545 728 543C727 541 725 537 724 536C722 535 720 531 719 529C718 526 716 522 715 521C713 519 712 517 712 516C712 515 710 512 708 510C706 508 704 504 704 502C703 500 702 497 700 495C698 493 697 489 696 487C695 482 693 480 691 480C686 480 686 481 686 533C686 569 686 581 685 582C683 584 659 583 657 582ZM817 582C815 580 815 427 817 425C819 423 899 423 901 425C903 428 903 450 900 452C899 454 895 454 874 454C844 454 846 452 846 472C846 490 844 489 873 489C896 489 898 489 900 494C901 495 901 501 901 506C901 515 901 516 899 517C898 518 888 518 874 518C844 518 846 517 846 535C846 548 847 552 850 554C851 554 862 554 875 554C904 554 902 553 902 569C902 577 902 581 901 582C899 584 819 584 817 582ZM574 381L572 380L572 275L572 170L575 168L577 166L629 166L681 166L683 168C686 171 686 171 685 186C685 199 685 202 683 204C681 205 680 206 649 206C621 206 618 206 616 208C613 210 613 251 616 254C618 256 619 256 648 256C675 256 678 256 679 258C682 261 682 290 679 292C678 294 674 294 648 294C619 294 618 294 616 296C614 298 614 299 614 339C614 370 614 381 613 382C612 383 606 383 594 383C579 383 576 383 574 381ZM715 382C713 381 713 374 713 275L713 170L715 168C717 166 719 166 734 166C751 166 755 167 756 170C757 171 757 219 757 276C757 377 757 379 755 381C753 383 752 383 735 383C722 383 716 383 715 382ZM799 381L797 380L797 275L797 170L800 168C802 166 804 166 821 166C842 166 844 166 847 171C848 173 850 176 851 178C853 179 854 182 855 184C855 186 856 189 858 191C860 192 862 196 862 198C863 200 865 203 866 204C867 206 869 209 870 211C871 214 873 217 874 219C876 220 877 224 878 226C879 229 881 232 883 233C884 234 886 237 886 239C887 242 888 245 890 247C892 248 894 252 894 254C895 256 897 259 898 260C899 262 901 265 902 268C903 270 905 274 906 275C908 276 909 279 910 281C911 283 913 287 915 289C916 291 918 294 918 295C918 298 920 302 923 304C924 304 926 307 927 310C929 314 932 316 934 313C934 312 934 280 934 241C934 171 934 170 936 168C938 166 939 166 954 166C968 166 971 166 972 168C974 169 974 180 974 272C974 329 974 377 974 378C974 383 973 383 951 383L930 383L926 379C924 376 921 372 919 369C918 366 916 362 915 361C913 359 912 357 912 356C912 355 910 352 909 350C907 348 905 344 904 341C903 339 901 335 899 334C898 332 896 329 895 327C895 324 893 321 892 320C891 319 889 316 887 313C886 311 885 308 884 307C883 307 882 304 880 301C879 297 876 294 875 293C874 292 873 289 872 287C871 284 870 281 868 279C866 278 864 275 864 272C863 270 861 266 859 264C857 262 856 260 856 260C856 259 854 256 853 253C851 250 849 246 848 245C847 238 843 235 840 239C838 241 838 247 838 310C838 362 838 381 837 382C835 384 802 384 799 381ZM1017 382C1016 380 1016 384 1016 272C1016 180 1016 169 1018 168C1019 166 1026 166 1075 166C1129 166 1130 166 1132 168C1134 170 1134 171 1134 186C1134 201 1134 201 1132 204L1129 206L1095 206C1062 206 1059 206 1057 209C1056 210 1056 220 1056 231C1056 251 1056 252 1058 254C1060 255 1063 256 1094 256C1124 256 1128 257 1130 258C1132 261 1132 289 1130 292C1128 293 1124 294 1094 294C1063 294 1060 295 1058 296C1056 298 1056 299 1056 319C1056 330 1056 340 1057 341C1059 344 1064 344 1097 344C1128 344 1131 344 1132 346C1135 348 1135 379 1132 381C1130 384 1019 384 1017 382Z"/></symbol></defs></svg>
-<div class="grain"></div>
+<div class="grain"></div><div id="mlight"></div>
 
 <div id="loader">
   <svg viewBox="0 0 1167 638"><path class="fg" d="M52 629C49 627 48 624 49 620C51 616 53 615 61 615C72 615 76 612 79 603C79 600 81 596 83 595C84 593 87 590 88 587C90 585 91 583 92 583C93 583 94 582 94 580C105 556 106 550 104 527C103 507 101 498 99 492C98 489 96 482 95 476C94 468 93 463 91 459C90 456 88 452 88 450C87 447 86 443 84 440C82 438 81 433 80 430C79 428 77 422 75 419C73 415 71 411 71 410C71 409 70 406 68 403C65 400 64 396 62 386C61 378 60 371 59 368C57 362 56 347 56 336C56 326 55 323 51 317C50 315 48 310 47 305C45 294 39 281 35 276C33 275 32 272 32 270C31 268 29 264 28 261C26 258 24 253 24 250C23 246 22 239 20 234C18 228 17 222 16 212C15 203 14 196 13 190C7 171 7 157 12 145C14 141 16 137 16 136C16 136 17 134 19 132C20 130 22 126 24 122C26 119 27 116 28 116C28 115 30 112 31 109C32 106 34 103 35 102C36 100 38 97 39 95C41 90 45 86 54 77C62 68 67 64 80 56C84 54 90 48 97 41C118 19 121 17 135 13L146 8L182 8C214 8 220 9 227 10C232 11 239 13 244 13C260 15 261 22 244 23C241 24 236 25 235 26L233 27L236 31C239 33 239 34 238 35C236 37 233 37 229 35C227 35 220 33 214 31C196 28 192 30 197 41C200 48 202 58 202 59C201 61 200 61 198 61C195 61 194 60 192 56C188 49 187 49 183 52C179 55 177 55 173 51C171 49 169 48 169 48C159 47 140 47 138 48C135 50 128 59 126 65C125 68 123 72 122 72C121 73 119 77 118 79C117 82 116 86 114 88C113 89 111 93 110 97C110 100 108 104 106 106C105 108 103 111 103 114C102 116 101 119 99 121C97 123 95 127 94 129C93 132 91 134 91 135C90 136 88 138 87 141C86 143 82 149 78 153C66 166 66 175 78 176C83 177 92 182 97 186C102 191 109 203 110 208C113 221 113 221 120 226C125 229 129 231 131 231C133 232 137 234 139 236C141 237 144 239 145 239C145 239 148 240 150 242C156 248 162 252 164 252C165 252 168 251 170 249C176 245 177 240 175 230C175 225 174 219 174 216C174 212 173 209 172 206C170 204 168 200 167 197C167 194 165 189 163 187C161 181 160 166 162 158C163 155 165 149 166 145C168 139 169 138 171 136C173 135 177 131 179 128C192 114 202 106 210 103C213 102 218 101 220 99C229 95 246 96 265 101C273 103 282 106 286 107C290 109 294 111 296 111C303 113 305 120 302 130C299 139 299 140 301 144C302 147 303 150 303 151C303 152 305 155 306 158C311 165 311 166 311 180L310 191L316 198C320 202 323 206 324 207C327 210 325 213 321 215C317 217 317 218 316 225C315 232 311 244 308 248C307 249 306 252 306 255C306 260 303 267 300 269C299 270 295 271 283 271C264 271 263 271 260 274C258 278 261 285 267 288C270 289 272 291 274 292C275 293 279 295 283 296C292 298 297 297 303 292C305 290 308 287 310 287C312 286 315 284 316 283C319 281 336 277 344 277C350 277 372 280 375 282C380 285 387 282 391 276C394 272 402 265 406 264C407 264 415 264 422 264C433 264 436 264 438 265C439 266 442 268 444 270C449 273 457 273 461 270C464 266 464 264 460 255C457 246 456 233 458 219C459 211 459 208 458 200C457 195 456 182 455 172C454 151 453 148 449 140C445 132 439 128 430 127C426 127 423 126 421 124C413 119 412 119 400 118C389 118 388 117 386 115C384 112 384 108 387 106C389 104 391 104 397 104C407 104 408 103 408 92C407 87 407 83 406 82C405 81 403 77 401 75C399 72 397 69 396 69C395 68 392 65 389 61C386 58 382 53 379 51C375 46 374 42 376 40C378 38 381 39 386 43C394 51 398 54 402 55C403 56 408 60 412 64C416 68 420 71 420 71C421 71 423 73 425 74C427 76 430 78 432 79C434 80 437 82 439 84C441 86 444 89 446 91C449 93 452 95 454 96C458 98 469 107 471 110C472 112 474 115 475 117C477 119 478 122 479 124C479 126 481 128 482 130C484 132 486 136 487 139C488 142 490 145 490 146C491 147 493 150 494 153C495 156 497 160 499 161C500 163 502 167 503 169C503 171 505 175 506 176C508 178 509 182 510 185C511 188 513 192 515 195C516 197 518 202 519 208C519 212 521 219 522 223C524 227 525 235 526 241C527 247 528 254 529 256C533 270 533 287 528 300C526 306 525 307 519 313C515 316 510 320 508 322C506 323 502 326 500 327C497 329 495 330 495 331C495 331 493 333 490 334C485 336 483 338 469 350C455 362 452 364 448 367C446 367 443 370 441 371C439 373 436 374 434 375C432 376 430 377 429 378C426 382 421 383 400 384C387 385 374 389 370 393C367 396 359 412 358 416C358 418 357 422 355 424C354 426 352 430 351 432C350 435 348 439 347 440C345 441 344 444 343 446C342 448 340 452 338 454C336 457 334 460 334 460C334 461 333 463 331 465C330 467 327 470 327 473C326 475 324 478 323 479C321 480 320 483 319 484C318 485 315 490 311 494C307 499 303 503 302 505C300 510 296 528 294 543C294 553 292 562 291 564C282 590 281 593 283 601C285 610 286 613 289 614C290 615 464 615 723 615C1094 615 1156 615 1157 616C1159 619 1159 625 1158 627L1156 630L605 630C222 630 53 630 52 629Z"/><path class="lt" d="M401 582C399 580 399 427 401 425C403 423 477 423 480 426C482 427 482 428 482 438C482 448 482 449 480 452L477 454L455 454C428 454 430 453 430 471C430 484 430 484 432 487L435 489L455 489C470 488 476 489 477 490C478 491 479 493 479 502C479 519 481 518 455 518C435 518 434 518 432 520C430 522 430 523 430 551C430 572 430 581 429 582C427 584 403 584 401 582Z"/><path class="lt" d="M505 582C503 580 503 427 505 425C507 423 531 423 533 425C535 427 535 580 533 582C531 584 507 584 505 582Z"/><path class="lt" d="M574 381L572 380L572 275L572 170L575 168L577 166L629 166L681 166L683 168C686 171 686 171 685 186C685 199 685 202 683 204C681 205 680 206 649 206C621 206 618 206 616 208C613 210 613 251 616 254C618 256 619 256 648 256C675 256 678 256 679 258C682 261 682 290 679 292C678 294 674 294 648 294C619 294 618 294 616 296C614 298 614 299 614 339C614 370 614 381 613 382C612 383 606 383 594 383C579 383 576 383 574 381Z"/><path class="lt" d="M583 581L581 580L581 520C581 487 581 459 580 458C579 455 574 454 564 454C556 454 554 454 553 452C551 450 551 426 553 425C554 424 572 424 596 424C646 424 641 422 640 439C640 454 639 454 626 454C619 454 617 454 615 456L613 458L613 518C613 578 613 579 611 581C608 584 587 584 583 581Z"/><path class="lt" d="M657 582C655 580 655 427 657 425C658 424 662 424 673 424C691 424 692 424 694 432C695 435 697 438 698 439C700 440 702 443 702 446C703 449 705 452 707 453C708 454 709 457 710 459C711 461 713 464 714 466C716 468 717 471 718 473C719 475 720 479 722 480C724 482 726 485 726 487C727 490 729 493 730 494C732 496 734 500 735 502C736 504 738 508 739 510C741 513 742 515 742 516C742 521 752 526 753 522C754 522 754 500 754 475C754 436 754 428 755 426C758 424 780 423 784 426L786 428L786 504L786 580L784 581C782 583 780 583 767 583C753 583 753 583 750 580C748 579 746 575 744 572C743 568 740 565 739 564C738 563 737 560 736 558C735 555 734 552 732 550C730 549 728 545 728 543C727 541 725 537 724 536C722 535 720 531 719 529C718 526 716 522 715 521C713 519 712 517 712 516C712 515 710 512 708 510C706 508 704 504 704 502C703 500 702 497 700 495C698 493 697 489 696 487C695 482 693 480 691 480C686 480 686 481 686 533C686 569 686 581 685 582C683 584 659 583 657 582Z"/><path class="lt" d="M715 382C713 381 713 374 713 275L713 170L715 168C717 166 719 166 734 166C751 166 755 167 756 170C757 171 757 219 757 276C757 377 757 379 755 381C753 383 752 383 735 383C722 383 716 383 715 382Z"/><path class="lt" d="M799 381L797 380L797 275L797 170L800 168C802 166 804 166 821 166C842 166 844 166 847 171C848 173 850 176 851 178C853 179 854 182 855 184C855 186 856 189 858 191C860 192 862 196 862 198C863 200 865 203 866 204C867 206 869 209 870 211C871 214 873 217 874 219C876 220 877 224 878 226C879 229 881 232 883 233C884 234 886 237 886 239C887 242 888 245 890 247C892 248 894 252 894 254C895 256 897 259 898 260C899 262 901 265 902 268C903 270 905 274 906 275C908 276 909 279 910 281C911 283 913 287 915 289C916 291 918 294 918 295C918 298 920 302 923 304C924 304 926 307 927 310C929 314 932 316 934 313C934 312 934 280 934 241C934 171 934 170 936 168C938 166 939 166 954 166C968 166 971 166 972 168C974 169 974 180 974 272C974 329 974 377 974 378C974 383 973 383 951 383L930 383L926 379C924 376 921 372 919 369C918 366 916 362 915 361C913 359 912 357 912 356C912 355 910 352 909 350C907 348 905 344 904 341C903 339 901 335 899 334C898 332 896 329 895 327C895 324 893 321 892 320C891 319 889 316 887 313C886 311 885 308 884 307C883 307 882 304 880 301C879 297 876 294 875 293C874 292 873 289 872 287C871 284 870 281 868 279C866 278 864 275 864 272C863 270 861 266 859 264C857 262 856 260 856 260C856 259 854 256 853 253C851 250 849 246 848 245C847 238 843 235 840 239C838 241 838 247 838 310C838 362 838 381 837 382C835 384 802 384 799 381Z"/><path class="lt" d="M817 582C815 580 815 427 817 425C819 423 899 423 901 425C903 428 903 450 900 452C899 454 895 454 874 454C844 454 846 452 846 472C846 490 844 489 873 489C896 489 898 489 900 494C901 495 901 501 901 506C901 515 901 516 899 517C898 518 888 518 874 518C844 518 846 517 846 535C846 548 847 552 850 554C851 554 862 554 875 554C904 554 902 553 902 569C902 577 902 581 901 582C899 584 819 584 817 582Z"/><path class="lt" d="M957 586C955 585 950 583 947 583C943 582 940 580 938 578C936 577 933 575 932 574C930 573 928 571 927 569C927 567 925 564 923 563C921 561 920 558 919 551C917 537 918 536 935 537C947 537 948 538 950 545C951 549 951 550 959 554C965 559 968 559 973 558C978 556 987 549 989 545C991 542 992 536 990 533C989 531 984 525 980 521C980 520 976 519 973 518C970 517 966 516 963 514C961 512 958 511 955 510C951 510 949 509 946 506C944 505 941 503 941 503C939 503 928 491 927 488C927 487 925 483 924 480C920 473 920 462 923 455C924 453 926 449 927 447C929 442 935 434 941 430C943 429 945 428 945 427C945 426 950 424 959 423C970 422 988 423 992 426C994 427 997 429 999 431C1004 434 1006 436 1012 446C1013 448 1014 452 1015 457C1015 468 1015 469 1001 469C990 469 987 468 985 464C984 462 983 459 983 458C981 454 969 451 963 453C959 455 953 462 953 466C953 470 959 479 963 480C965 481 969 483 971 484C974 486 978 487 982 488C986 489 988 490 990 492C992 493 995 495 997 495C1001 496 1014 507 1015 511C1015 513 1017 516 1018 519C1021 523 1021 524 1021 535C1021 546 1021 547 1018 552C1017 556 1015 560 1015 561C1014 563 1009 569 1000 578C997 580 994 582 990 583C987 583 983 585 981 586C976 589 962 589 957 586Z"/><path class="lt" d="M1017 382C1016 380 1016 384 1016 272C1016 180 1016 169 1018 168C1019 166 1026 166 1075 166C1129 166 1130 166 1132 168C1134 170 1134 171 1134 186C1134 201 1134 201 1132 204L1129 206L1095 206C1062 206 1059 206 1057 209C1056 210 1056 220 1056 231C1056 251 1056 252 1058 254C1060 255 1063 256 1094 256C1124 256 1128 257 1130 258C1132 261 1132 289 1130 292C1128 293 1124 294 1094 294C1063 294 1060 295 1058 296C1056 298 1056 299 1056 319C1056 330 1056 340 1057 341C1059 344 1064 344 1097 344C1128 344 1131 344 1132 346C1135 348 1135 379 1132 381C1130 384 1019 384 1017 382Z"/><path class="lt" d="M1069 586C1067 585 1062 583 1059 582C1052 581 1042 573 1036 563C1031 555 1030 540 1034 537C1035 536 1041 536 1047 537C1060 537 1062 538 1062 544C1062 547 1065 552 1067 552C1068 552 1070 553 1072 555C1078 559 1085 559 1091 555C1106 545 1108 537 1097 525C1092 520 1091 519 1086 518C1083 517 1078 516 1076 514C1073 512 1069 511 1067 510C1063 510 1059 508 1057 505C1056 504 1054 503 1053 503C1050 503 1040 491 1039 486C1039 483 1037 480 1036 477C1034 475 1034 472 1034 467C1034 462 1034 459 1036 457C1037 454 1039 451 1039 448C1040 445 1041 442 1046 437C1049 434 1052 431 1052 431C1053 431 1055 430 1057 428C1060 425 1061 424 1071 423C1085 421 1101 423 1106 427C1108 428 1111 430 1113 431C1115 433 1118 435 1119 437C1120 439 1122 442 1123 443C1125 445 1128 457 1128 462C1128 463 1127 465 1126 467C1123 469 1122 469 1114 469C1102 469 1099 468 1096 462C1094 455 1093 454 1086 453C1077 451 1072 453 1069 460L1066 466L1069 472C1072 478 1072 479 1077 480C1080 481 1083 483 1084 484C1085 486 1091 488 1095 488C1097 488 1099 489 1101 491C1103 493 1107 495 1110 496C1113 496 1116 498 1117 499C1118 501 1120 502 1121 503C1123 504 1125 508 1127 510C1128 513 1130 517 1131 518C1133 521 1134 522 1134 535C1134 549 1133 550 1131 554C1129 556 1127 560 1127 562C1126 564 1121 569 1116 574C1109 581 1107 582 1103 583C1101 583 1096 584 1094 586C1088 589 1076 589 1069 586Z"/></svg>
@@ -458,26 +523,31 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;color:var(--mut);fon
 <main>
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-media" id="heroMedia">
-    <div class="im bw" style="background-image:url(img/finefitness-pardubice-posilovna-1.jpg)"></div>
-    <div class="im col" style="background-image:url(img/finefitness-pardubice-posilovna-1.jpg)"></div>
-  </div>
+  <div class="hero-media"><div class="im" style="background-image:url(img/finefitness-pardubice-posilovna-13.jpg)"></div></div>
+  <div class="hero-glow"></div>
   <div class="hero-lines"></div>
-  <div class="hero-beam"></div>
-  <div class="wrap hero-in">
-    <div class="hero-top">
-      <span class="chip glass"><span class="dot" id="liveDot"></span><span id="liveTxt">Otevřeno</span></span>
-      <a class="chip glass" href="#recenze" data-link><span class="stars">★★★★★</span> 4,8 · 152 recenzí Google</a>
-    </div>
-    <h1 class="hero-h">
-      <span class="ln"><span>Žádné</span> <span class="o">výmluvy.</span></span>
-      <span class="ln"><span>Jen</span> <span class="r">výsledky.</span></span>
-    </h1>
-    <div class="hero-row">
-      <p class="hero-p">Posilovna v centru Pardubic, kterou postavil a vede <b>dvojnásobný Mr. Universe Slavoj Bednář</b>. 450 m² železa Hammer Strength a Life Fitness — pro úplné začátečníky i závodníky.</p>
-      <div class="hero-cta">
-        <a href="#cenik" data-link class="btn btn-red mag">Ceník a permanentky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#stroje" data-link class="btn btn-glass mag">Prohlédni si stroje</a>
+  <div class="wrap">
+    <div class="hero-g">
+      <div class="hero-l">
+        <div class="hero-top">
+          <span class="chip glass"><span class="dot" id="liveDot"></span><span id="liveTxt">Otevřeno</span></span>
+          <a class="chip glass" href="#recenze" data-link><span class="stars">★★★★★</span> 4,8 · 152 recenzí</a>
+        </div>
+        <h1 class="hero-h">
+          <span class="ln"><span>Žádné</span> <span class="o">výmluvy.</span></span>
+          <span class="ln"><span>Jen</span> <span class="r">výsledky.</span></span>
+        </h1>
+        <p class="hero-p">Posilovna v centru Pardubic, kterou vede <b>dvojnásobný Mr. Universe Slavoj Bednář</b>. 450 m² železa Hammer Strength a Life Fitness — pro začátečníky i závodníky.</p>
+        <div class="hero-cta">
+          <a href="#cenik" data-link class="btn btn-red mag">Ceník a permanentky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#stroje" data-link class="btn btn-glass mag">Prohlédni si stroje</a>
+        </div>
+      </div>
+      <div class="hero-r" id="heroR">
+        <div class="hc hc-main" data-d="10"><img src="img/finefitness-pardubice-slavoj-bednar-12.jpg" alt="Slavoj Bednář, majitel Fine Fitness"><div class="hc-cap glass"><small>Majitel & trenér</small><b>Slavoj Bednář</b><span>2× Mr. Universe · profesionál NABBA</span></div></div>
+        <div class="hc hc-2" data-d="26"><img src="img/finefitness-pardubice-posilovna-1.jpg" alt="Stroje Hammer Strength"><span class="lbl glass"><i></i>Hammer Strength</span></div>
+        <a class="hc-rev glass" data-d="38" href="#recenze" data-link><div class="stars">★★★★★</div><p>„Nejlepší fitko na světě. A že jsem cvičil i v Gold's gym v LA.“</p><small><svg width="14" height="14" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>John · recenze na Googlu</small></a>
+        <div class="hc-badge" data-d="50"><svg class="rt" viewBox="0 0 100 100"><defs><path id="bp" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs><text font-size="10.5" font-weight="800" letter-spacing="2.6" fill="#fff" font-family="Manrope,sans-serif"><textPath href="#bp">MR. UNIVERSE · 2012 · 2013 · MR. UNIVERSE ·</textPath></text></svg><b>2×</b></div>
       </div>
     </div>
     <div class="hero-info glass">
@@ -492,17 +562,23 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;color:var(--mut);fon
 <!-- MANIFEST -->
 <section id="manifest">
   <div class="wrap">
-    <span class="kicker"><i></i>O nás <b>/ 01</b></span>
-    <p class="mf" id="mf" style="margin-top:28px">Nejsme řetězec. Jsme <span class="rr">posilovna,</span> kterou postavil šampion pro lidi, co to myslí <span class="rr">vážně.</span> Ať jdeš poprvé, nebo se chystáš na soutěž — u nás tě nikdo nenechá ve štychu.</p>
-    <div class="mf-foot up">
-      <div class="sig"><img src="img/finefitness-pardubice-slavoj-bednar-12.jpg" alt="Slavoj Bednář"><div><b>Mgr. Slavoj Bednář</b><span>majitel, 2× Mr. Universe · Profi NABBA</span></div></div>
-      <a href="#treneri" data-link class="btn btn-glass mag">Poznej trenéry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <span class="kicker"><i></i>Slovo majitele <b>/ 01</b></span>
+    <div class="mf-g">
+      <div class="mf-q">„</div>
+      <div>
+        <p class="mf" id="mf">Fine Fitness přichází s myšlenkou vytvořit pro vás příjemné prostředí, kde budete moct <span class="rr">zdokonalit svoje tělo,</span> setkáte se s <span class="rr">fajn lidmi,</span> dáte si něco dobrého a hlavně na chvíli vypnete stresové buňky.</p>
+        <div class="mf-foot up">
+          <div class="sig"><img src="img/finefitness-pardubice-slavoj-bednar-5.jpg" alt="Slavoj Bednář"><div><b>Mgr. Slavoj Bednář</b><span>majitel a Mr. Universe</span></div></div>
+          <a href="#treneri" data-link class="btn btn-glass mag">Poznej trenéry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
     </div>
-    <div class="stats">
-      <div class="stat glow up"><b><span class="cnt" data-to="450">0</span><sup>m²</sup></b><span>klimatizované posilovny plné denního světla</span></div>
-      <div class="stat glow up"><b><span class="cnt" data-to="7">0</span><sup>/7</sup></b><span>otevřeno každý den — i v neděli ráno</span></div>
-      <div class="stat glow up"><b><span class="cnt" data-to="4.8" data-dec="1">0</span><sup>★</sup></b><span>hodnocení ze 152 recenzí na Googlu</span></div>
-      <div class="stat glow up"><b><span class="cnt" data-to="2">0</span><sup>×</sup></b><span>Mr. Universe — majitel trénuje přímo s vámi</span></div>
+    <div class="bento">
+      <div class="bt bt1 glow up"><small class="k">Prostor</small><div class="n"><span class="cnt" data-to="450">0</span><sup>m²</sup></div><p>klimatizované posilovny s vysokými stropy a denním světlem</p></div>
+      <div class="bt bt2 glow up"><small class="k">Otevřeno</small><div class="n"><span class="cnt" data-to="7">0</span><sup>/7</sup></div><div><div class="days" id="days"><span data-d="1">Po</span><span data-d="2">Út</span><span data-d="3">St</span><span data-d="4">Čt</span><span data-d="5">Pá</span><span data-d="6">So</span><span data-d="0">Ne</span></div><p style="margin-top:12px">každý den v týdnu — i v neděli dopoledne</p></div></div>
+      <a href="#recenze" data-link class="bt bt3 glow up"><small class="k">Hodnocení na Googlu</small><div class="n"><span class="cnt" data-to="4.8" data-dec="1">0</span><sup>★</sup></div><div><div class="st">★★★★★</div><p style="margin-top:8px">ze 152 recenzí — přečti si je →</p></div></a>
+      <div class="bt bt4 up"><img src="img/finefitness-pardubice-posilovna-13.jpg" alt="" loading="lazy"><div class="in"><small class="k" style="color:#fff">Vybavení</small><div class="n">Hammer<br>Strength <em>&</em><br>Life Fitness</div></div></div>
+      <div class="bt bt5 up"><small class="k">V čele</small><div class="n">2× Mr.<br>Universe</div><p>Slavoje Bednáře potkáš ve fitku prakticky denně.</p><a href="#treneri" data-link class="btn btn-sm">Trénuj s ním <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
   </div>
 </section>
@@ -519,47 +595,47 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;color:var(--mut);fon
       <a href="#stroje" data-link class="svc glow"><img src="img/finefitness-pardubice-posilovna-4.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">02</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Kardio zóna</h3><p>Řada běžeckých pásů, orbitreky, steppery a spinning. S výhledem na televizi.</p><div class="tg"><span>Hubnutí</span><span>Kondice</span></div></div></div></a>
       <a href="#treneri" data-link class="svc glow"><img src="img/finefitness-galerie-1.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">03</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Osobní trénink</h3><p>Trénuj s Mr. Universe nebo s kondičním trenérem. Plán na míru tvému cíli.</p><div class="tg"><span>1 na 1</span><span>Plán na míru</span></div></div></div></a>
       <a href="#bar" data-link class="svc glow"><img src="img/finefitness-pardubice-vyziva-1.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">04</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Výživa</h3><p>Vstupní konzultace, měření tělesné skladby a jídelníček, který zvládneš dodržet.</p><div class="tg"><span>Jídelníček</span><span>Měření</span></div></div></div></a>
-      <a href="#bar" data-link class="svc glow"><img src="img/finefitness-pardubice-posilovna-7.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">05</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Proteinový bar</h3><p>Shake po tréninku, káva, doplňky Extrifit a Wi-Fi. Místo, kde se rád zdržíš.</p><div class="tg"><span>Shaky</span><span>Káva</span><span>Wi-Fi</span></div></div></div></a>
+      <a href="#bar" data-link class="svc glow"><img src="img/finefitness-pardubice-posilovna-7.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">05</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Proteinový bar</h3><p>Shake po tréninku, káva, doplňky stravy a Wi-Fi. Místo, kde se rád zdržíš.</p><div class="tg"><span>Shaky</span><span>Káva</span><span>Wi-Fi</span></div></div></div></a>
       <a href="#stroje" data-link class="svc glow"><img src="img/finefitness-pardubice-posilovna-3.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">06</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Strečink & box</h3><p>Místnost s měkkou podlahou, boxovací pytel, TRX a žebřiny na protažení.</p><div class="tg"><span>Mobilita</span><span>Box</span><span>TRX</span></div></div></div></a>
       <a href="#cenik" data-link class="svc glow"><img src="img/finefitness-pardubice-posilovna-10.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">07</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Solárium</h3><p>Turbosolárium Ergoline 600. Trubice měníme ještě před koncem životnosti.</p><div class="tg"><span>12 Kč / min</span><span>Vitamin D</span></div></div></div></a>
-      <div class="svc cta"><span class="kicker" style="color:#fff"><i style="background:#fff"></i>První trénink</span><div><h3>Přijď to<br>zkusit.</h3><div class="pr">140<small> Kč</small></div><p style="color:#fff;opacity:.85;margin:10px 0 22px">Jednorázový vstup, žádná registrace. Personál ti rád všechno ukáže.</p><a href="#kontakt" data-link class="btn">Kde nás najdeš <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+      <div class="svc cta"><span class="kicker" style="color:#fff"><i style="background:#fff"></i>První trénink</span><div><h3>Přijď to<br>zkusit.</h3><div class="pr">140<small> Kč</small></div><p style="color:#fff;opacity:.85;margin:10px 0 22px">Jednorázový vstup. Personál ti rád všechno ukáže a poradí.</p><a href="#kontakt" data-link class="btn">Kde nás najdeš <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
     </div>
   </div>
 </section>
 
 <!-- MACHINES -->
-<section id="stroje" class="sec">
+<section id="stroje" class="sec has-bgw sec-glow">
+  <div class="bgw" data-bgw>Železo</div>
   <div class="wrap">
     <span class="kicker"><i></i>Vybavení <b>/ 03</b></span>
     <h2 class="h2 split">Železo, které <span class="r">funguje.</span></h2>
     <p class="lead up">Fitko skládal profík, který ví, co v posilovně nesmí chybět. Vyber si partii a uvidíš, na čem budeš makat.</p>
     <div class="brandbar">
-      <div class="bb-main up"><img src="img/finefitness-pardubice-posilovna-1.jpg" alt="Hammer Strength" loading="lazy"><div class="in"><span class="kicker">Oficiální vybavení</span><h3>Hammer Strength<br><span style="color:var(--red)">× Life Fitness</span></h3><p>Plate-loaded stroje s přirozenou dráhou pohybu. Stejné značky, na kterých trénují profesionálové po celém světě.</p></div></div>
+      <div class="bb-main up"><img src="img/finefitness-pardubice-posilovna-1.jpg" alt="Hammer Strength" loading="lazy"><div class="in"><span class="kicker"><i></i>Vybavení</span><h3>Hammer Strength<br><span style="color:var(--red)">× Life Fitness</span></h3><p>Plate-loaded stroje s přirozenou dráhou pohybu. Stejné značky, na kterých trénují profesionálové po celém světě.</p></div></div>
       <div class="bb-side">
         <div class="bb-card glow up"><b>Všechny <em>partie</em></b><p>Silové stroje, kladky, volné váhy, kardio i funkční zóna — od začátečníka po závodníka.</p></div>
         <div class="bb-card glow up"><b>Dřep. <em>Tah.</em> Bench.</b><p>Dřepovací klec, stojany, olympijské osy, kotouče a jednoručky v řadě.</p></div>
       </div>
     </div>
-    <div class="ex" id="ex">
-      <div class="ex-nav" id="exNav"></div>
-      <div class="ex-panel">
-        <div class="ex-photo"><img id="exImg" src="img/finefitness-pardubice-posilovna-4.jpg" alt=""><div class="cap glass"><b id="exCapT">Kardio</b><span id="exCapS"></span></div></div>
-        <div><ul class="ex-list" id="exList"></ul><p class="ex-note">Seznam podle aktuálního vybavení posilovny. Chybí ti nějaký stroj? Zeptej se na recepci.</p></div>
-      </div>
+    <div class="ex-tabs" id="exNav"></div>
+    <div class="ex-panel">
+      <div class="ex-photo"><img id="exImg" src="img/finefitness-pardubice-posilovna-4.jpg" alt=""><span class="ix" id="exIx">01</span><div class="cap"><b id="exCapT">Kardio</b><span id="exCapS"></span></div></div>
+      <div><div class="ex-hd"><span>č.</span><span>Stroj / vybavení</span><span>Značka / zóna</span></div><ul class="ex-list" id="exList"></ul><p class="ex-note">Nevíš si s některým strojem rady? Personál ti ho rád ukáže.</p></div>
     </div>
   </div>
 </section>
 
 <!-- PRICING -->
-<section id="cenik" class="sec">
+<section id="cenik" class="sec has-bgw sec-glow l">
+  <div class="bgw" data-bgw>Ceník</div>
   <div class="wrap">
     <div class="pc-top">
-      <div><span class="kicker"><i></i>Ceník <b>/ 04</b></span><h2 class="h2 split">Jasné ceny. <span class="o">Bez háčků.</span></h2><p class="lead up">Žádná registrace, žádné závazky ani skryté poplatky. Platíš kartou nebo MultiSportem.</p></div>
+      <div><span class="kicker"><i></i>Ceník <b>/ 04</b></span><h2 class="h2 split">Jasné ceny. <span class="o">Vyber si.</span></h2><p class="lead up">Jednorázové vstupy i permanentky. Platit můžeš kartou, přijímáme MultiSport.</p></div>
       <div class="seg glass up" id="seg"><span class="pill"></span><button class="on" data-t="z">Základní</button><button data-t="s">Student / senior</button></div>
     </div>
     <div class="pgrid">
-      <div class="pc glow up"><h4>Jednorázový vstup</h4><div class="pr"><span class="pv" data-z="140" data-s="120">140</span><small>Kč</small></div><div class="sub">Ideální na vyzkoušení</div><ul><li>Celá posilovna i kardio zóna</li><li>Rada od personálu zdarma</li><li>Bez registrace</li></ul><a href="#kontakt" data-link class="btn btn-glass">Přijít zkusit</a></div>
-      <div class="pc feat glow up"><span class="badge">Doporučujeme</span><h4>Permanentka 1 měsíc</h4><div class="pr"><span class="pv" data-z="890" data-s="790">890</span><small>Kč</small></div><div class="sub">Při 3 trénincích týdně jen <b id="perVisit">69 Kč</b> za trénink</div><ul><li>Neomezené vstupy 7 dní v týdnu</li><li>Silová, kardio i funkční zóna</li><li>Konzultace k tréninku na baru</li></ul><a href="#kontakt" data-link class="btn btn-red">Chci permanentku</a></div>
+      <div class="pc glow up"><h4>Jednorázový vstup</h4><div class="pr"><span class="pv" data-z="140" data-s="120">140</span><small>Kč</small></div><div class="sub">Ideální na vyzkoušení</div><ul><li>Celá posilovna i kardio zóna</li><li>Rada od personálu zdarma</li><li>Proteinový bar s Wi-Fi</li></ul><a href="#kontakt" data-link class="btn btn-glass">Přijít zkusit</a></div>
+      <div class="pc feat glow up"><span class="badge">Doporučujeme</span><h4>Permanentka 1 měsíc</h4><div class="pr"><span class="pv" data-z="890" data-s="790">890</span><small>Kč</small></div><div class="sub">Při 3 trénincích týdně jen <b id="perVisit">69 Kč</b> za trénink</div><ul><li>Neomezené vstupy 7 dní v týdnu</li><li>Silová, kardio i funkční zóna</li><li>Personál vždy ochotně poradí</li></ul><a href="#kontakt" data-link class="btn btn-red">Chci permanentku</a></div>
       <div class="pc glow up"><h4>Permanentka 12 měsíců</h4><div class="pr"><span class="pv" data-z="8200" data-s="7400">8200</span><small>Kč</small></div><div class="sub">Vychází na <b id="perMonth">683 Kč</b> měsíčně</div><ul><li>Nejvýhodnější cena za měsíc</li><li>Celý rok bez starostí</li><li>Skvělý dárek pro parťáka</li></ul><a href="#kontakt" data-link class="btn btn-glass">Celý rok makat</a></div>
     </div>
     <div class="pmore">
@@ -583,6 +659,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;color:var(--mut);fon
 </section>
 
 <!-- BAR -->
+<div class="xtape"><div class="tp2"><div class="tt" id="xt2"><span>Protein</span><span>Káva</span><span>Regenerace</span><span>Solárium</span><span>Výživa na míru</span><span>Wi-Fi</span></div></div><div class="tp1"><div class="tt" id="xt1"><span>Hammer Strength</span><span>Life Fitness</span><span>Osobní trénink</span><span>Mr. Universe</span><span>Pardubice</span><span>7 dní v týdnu</span></div></div></div>
 <section id="bar" class="sec">
   <div class="wrap bar-g">
     <div>
@@ -596,13 +673,14 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;color:var(--mut);fon
         <button class="on" data-k="shake">Shaky & dávky</button><button data-k="napoje">Nápoje</button><button data-k="baleni">Celá balení</button><button data-k="snack">Svačina & pomůcky</button>
       </div>
       <ul class="menu-list" id="barList"></ul>
-      <div class="bar-foot"><span>🥤 Shake hotový za minutu</span><span>💬 Poradíme s výběrem</span><span>📶 Wi-Fi zdarma</span></div>
+      <div class="bar-foot"><span>Shake namícháme na počkání</span><span>Poradíme s výběrem</span><span>Wi-Fi</span></div>
     </div>
   </div>
 </section>
 
 <!-- TRAINERS -->
-<section id="treneri" class="sec" style="background:var(--bg2)">
+<section id="treneri" class="sec has-bgw sec-glow" style="background:var(--bg2)">
+  <div class="bgw" data-bgw>Trenéři</div>
   <div class="wrap">
     <div class="tr-g">
       <div>
@@ -618,8 +696,8 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;color:var(--mut);fon
         <img src="img/finefitness-pardubice-slavoj-bednar-12.jpg" alt="Slavoj Bednář" data-i="0">
         <img src="img/michal-vrany-1.jpg" alt="Michal Vraný" data-i="1" class="off">
         <div class="tr-info glass">
-          <div class="tr-p on" data-i="0"><q>Člověk může dokázat prakticky cokoli, když opravdu chce. Většinou jsme my sami tou největší překážkou.</q><div class="chips"><span>Mgr. farmacie</span><span>Certifikovaný trenér</span><span>Výživový poradce</span><span>Profi NABBA</span></div><a href="tel:+420775211250" class="btn btn-red btn-sm">Domluvit trénink se Slavojem</a></div>
-          <div class="tr-p" data-i="1"><q>Po malých krocích k vysněnému cíli. Jen na kvalitních základech jde postavit tvoje nové já.</q><div class="chips"><span>Mgr. tělovýchovy</span><span>Kondiční trénink</span><span>Core & držení těla</span><span>Skupiny & firmy</span></div><a href="tel:+420775211250" class="btn btn-red btn-sm">Domluvit trénink s Michalem</a></div>
+          <div class="tr-p on" data-i="0"><q>Člověk může dokázat prakticky cokoli, když opravdu chce. Většinou jsme my sami tou největší překážkou na cestě za svými sny.</q><div class="chips"><span>Mgr. farmacie</span><span>Certifikovaný trenér</span><span>Výživový poradce</span><span>Profi NABBA</span></div><a href="tel:+420775211250" class="btn btn-red btn-sm">Domluvit trénink se Slavojem</a></div>
+          <div class="tr-p" data-i="1"><q>Po malých krocích k vysněnému cíli. Jen na kvalitních základech jde stavět Vaše nové já.</q><div class="chips"><span>Mgr. tělovýchovy</span><span>Kondiční trénink</span><span>Core & držení těla</span><span>Skupiny & firmy</span></div><a href="tel:+420775211250" class="btn btn-red btn-sm">Domluvit trénink s Michalem</a></div>
         </div>
       </div>
     </div>
@@ -637,7 +715,7 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;color:var(--mut);fon
 <section id="recenze" class="sec">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <div class="wrap rv-head">
-    <div><span class="kicker" style="color:#fff"><i style="background:#fff"></i>Recenze <b style="color:#ffb3b0">/ 07</b></span><h2 class="h2 split">Lidi to tu <span class="o">milujou.</span></h2><p class="lead up" style="color:#d8d8d8">Skutečná hodnocení lidí, kteří u nás trénují. Bez úprav, přímo z Googlu.</p></div>
+    <div><span class="kicker" style="color:#fff"><i style="background:#fff"></i>Recenze <b style="color:#ffb3b0">/ 07</b></span><h2 class="h2 split">Lidi to tu <span class="o">milujou.</span></h2><p class="lead up" style="color:#d8d8d8">Skutečná hodnocení z Googlu. Delší recenze jsou zkrácené, vynechaná místa značí tři tečky.</p></div>
     <div class="score glass up"><b>4,8</b><div><div class="st stars">★★★★★</div><span>152 recenzí</span><span class="g-logo"><svg width="16" height="16" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google</span></div></div>
   </div>
   <div class="rv-rows"><div class="rv-row" id="rvRow1"></div><div class="rv-row" id="rvRow2"></div></div>
@@ -645,7 +723,8 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;color:var(--mut);fon
 </section>
 
 <!-- GALLERY -->
-<section id="galerie" class="sec">
+<section id="galerie" class="sec has-bgw">
+  <div class="bgw" data-bgw>Galerie</div>
   <div class="wrap">
     <span class="kicker"><i></i>Galerie <b>/ 08</b></span>
     <h2 class="h2 split">Mrkni <span class="r">dovnitř.</span></h2>
@@ -666,7 +745,8 @@ footer{border-top:1px solid var(--line);padding:70px 0 30px;color:var(--mut);fon
 <div id="lb"><button class="x glass" aria-label="Zavřít">×</button><button class="pv glass" aria-label="Předchozí">‹</button><img alt=""><button class="nx glass" aria-label="Další">›</button></div>
 
 <!-- CONTACT -->
-<section id="kontakt" class="sec">
+<section id="kontakt" class="sec has-bgw sec-glow l">
+  <div class="bgw" data-bgw>Pardubice</div>
   <div class="wrap">
     <span class="kicker"><i></i>Kontakt <b>/ 09</b></span>
     <h2 class="h2 split">Najdeš nás <span class="r">tady.</span></h2>
@@ -734,28 +814,28 @@ const ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 
 /* ===== STROJE ===== */
 const EX=[
- {k:'kardio',ic:'🏃',t:'Kardio',s:'Spálit, rozehřát, zlepšit kondici',img:'finefitness-pardubice-posilovna-4.jpg',it:[
+ {k:'kardio',t:'Kardio',s:'Spálit, rozehřát, zlepšit kondici',img:'finefitness-pardubice-posilovna-4.jpg',it:[
   ['Běžecké pásy','řada profesionálních pásů','Life Fitness'],['Eliptické trenažéry (orbitreky)','šetrné ke kloubům','Life Fitness'],['Steppery','schody bez schodů','Life Fitness'],['Rotopedy','sed i stoj','Kardio'],['Spinningové kolo','intervaly a HIIT','Kardio']]},
- {k:'zada',ic:'🦾',t:'Záda',s:'Šířka a tloušťka zad',img:'finefitness-pardubice-posilovna-1.jpg',it:[
+ {k:'zada',t:'Záda',s:'Šířka a tloušťka zad',img:'finefitness-pardubice-posilovna-1.jpg',it:[
   ['ISO-Lateral stahování','plate-loaded, každá ruka zvlášť','Hammer Strength'],['ISO-Lateral veslování','tloušťka zad','Hammer Strength'],['Horní kladka','stahování k hrudníku','Life Fitness'],['Spodní kladka','přítahy vsedě','Life Fitness'],['Hrazda & bradla','shyby a kliky na bradlech','Volná zóna'],['Mrtvý tah','olympijská osa + kotouče','Volné váhy']]},
- {k:'hrudnik',ic:'💪',t:'Hrudník',s:'Tlaky, rozpažování, síla',img:'finefitness-pardubice-posilovna-13.jpg',it:[
+ {k:'hrudnik',t:'Hrudník',s:'Tlaky, rozpažování, síla',img:'finefitness-pardubice-posilovna-13.jpg',it:[
   ['ISO-Lateral bench press','tlak na rovině','Hammer Strength'],['ISO-Lateral šikmý tlak','horní hrudník','Hammer Strength'],['Bench lavice','rovná i šikmá','Volné váhy'],['Kabelový crossover','rozpažování na kladkách','Life Fitness'],['Bradla','dipy na hrudník a triceps','Volná zóna']]},
- {k:'nohy',ic:'🦵',t:'Nohy & zadek',s:'Dřep, tlak, izolace',img:'finefitness-pardubice-posilovna-14.jpg',it:[
+ {k:'nohy',t:'Nohy',s:'Dřep, tlak, izolace',img:'finefitness-pardubice-posilovna-14.jpg',it:[
   ['Leg press','tlak nohama','Hammer Strength'],['Dřepovací klec & stojan','těžký dřep bezpečně','Volné váhy'],['Předkopávání','izolace stehen','Life Fitness'],['Zakopávání','hamstringy','Life Fitness'],['Lýtka','vestoje i vsedě','Stroj'],['Kladka na hýždě','zanožování a abdukce','Life Fitness']]},
- {k:'ruce',ic:'🏋️',t:'Ramena & ruce',s:'Tlaky nad hlavu, biceps, triceps',img:'finefitness-pardubice-posilovna-6.jpg',it:[
+ {k:'ruce',t:'Ramena & paže',s:'Tlaky nad hlavu, biceps, triceps',img:'finefitness-pardubice-posilovna-6.jpg',it:[
   ['ISO-Lateral tlak na ramena','plate-loaded','Hammer Strength'],['Kladky & lana','triceps, biceps, upažování','Life Fitness'],['EZ & olympijské osy','bicepsové a tricepsové cviky','Volné váhy'],['Jednoručky','od lehkých po těžké','Volné váhy']]},
- {k:'volne',ic:'⚡',t:'Volné váhy & funkční',s:'Klasika, která nikdy nezklame',img:'finefitness-pardubice-posilovna-11.jpg',it:[
+ {k:'volne',t:'Volné váhy',s:'Klasika, která nikdy nezklame',img:'finefitness-pardubice-posilovna-11.jpg',it:[
   ['Řada jednoruček','velký rozsah vah','Volné váhy'],['Kettlebelly','swingy, dřepy, funkční trénink','Funkční'],['Olympijské osy & kotouče','na dřep, bench i mrtvý tah','Volné váhy'],['Boxovací pytel','vybít se po práci','Funkční'],['TRX','cviky s vlastní vahou','Funkční'],['Strečinková zóna','měkká podlaha, žebřiny, míče','Mobilita']]},
- {k:'wellness',ic:'☀️',t:'Wellness & zázemí',s:'Regenerace a pohodlí',img:'finefitness-pardubice-posilovna-10.jpg',it:[
+ {k:'wellness',t:'Zázemí',s:'Regenerace a pohodlí',img:'finefitness-pardubice-posilovna-10.jpg',it:[
   ['Turbosolárium Ergoline 600','12 Kč / minuta','Ergoline'],['Proteinový bar','shaky, káva, Wi-Fi','Bar'],['Šatny se skříňkami','prostorné','Zázemí'],['Sprchy','čisté, po tréninku rovnou dál','Zázemí'],['Klimatizace','v celé posilovně','Zázemí']]}
 ];
 const exNav=$('#exNav'),exList=$('#exList'),exImg=$('#exImg');
-exNav.innerHTML=EX.map((c,i)=>`<button class="${i?'':'on'}" data-i="${i}"><span><span class="ic">${c.ic}</span>${c.t}</span><small>${c.it.length}</small></button>`).join('');
+exNav.innerHTML=EX.map((c,i)=>`<button class="${i?'':'on'}" data-i="${i}">${c.t}<sup>${c.it.length}</sup></button>`).join('');
 function showEx(i,anim){const c=EX[i];
   $$('button',exNav).forEach((b,j)=>b.classList.toggle('on',j==i));
-  const render=()=>{exList.innerHTML=c.it.map((m,j)=>`<li><span class="n">${String(j+1).padStart(2,'0')}</span><span class="nm">${m[0]}<small>${m[1]}</small></span><span class="br ${m[2]==='Hammer Strength'?'hs':''}">${m[2]}</span></li>`).join('');
-    exImg.src='img/'+c.img;$('#exCapT').textContent=c.t;$('#exCapS').textContent=c.s+' · '+c.it.length+' položek';
-    if(anim&&window.gsap){gsap.fromTo('#exList li',{x:30,opacity:0},{x:0,opacity:1,duration:.5,stagger:.05,ease:'power3.out'});gsap.fromTo(exImg,{scale:1.1,opacity:.3},{scale:1,opacity:1,duration:.8,ease:'power3.out'});}};
+  const render=()=>{exList.innerHTML=c.it.map((m,j)=>`<li><span class="n">${String(j+1).padStart(2,'0')}</span><span class="nm">${m[0]}<small>${m[1]}</small></span><span class="br ${m[2]==='Hammer Strength'?'hs':''}">${m[2]}</span></li>`).join('');$('#exIx').textContent=String(i+1).padStart(2,'0');
+    exImg.src='img/'+c.img;$('#exCapT').textContent=c.t;$('#exCapS').textContent=c.s;
+    if(anim&&window.gsap){gsap.fromTo('#exList li',{y:18,opacity:0},{y:0,opacity:1,duration:.5,stagger:.05,ease:'power3.out',clearProps:'transform'});gsap.fromTo(exImg,{scale:1.1,opacity:.3},{scale:1,opacity:1,duration:.8,ease:'power3.out'});}};
   render();}
 exNav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showEx(+b.dataset.i,true)});
 showEx(0,false);
@@ -775,22 +855,22 @@ showBar('shake');
 
 /* ===== RECENZE (skutečné z Google) ===== */
 const RV=[
- ['Libor M.','Místní průvodce',5,'Příjemná posilovna, která má snad jediná v neděli dopoledne otevřeno. Navíc příjemná obsluha a hlavně možnost platit kartou. Je tu hodně místa, takže se dá příjemně posilovat.'],
- ['John','před 4 lety',5,'Nejlepší fitko na světě. A že jsem cvičil i v Gold\'s Gym v LA.'],
- ['Petr M.','před 8 lety',5,'Prostředí i personál na 10 hvězd. Musím vyzdvihnout trénink s trenérem Slavojem Bednářem, který byl luxus a prostě perfektní. Poradil a byl i kamarádský.'],
- ['Nikola H.','před rokem',5,'Moc příjemné, hezké a praktické. Sortiment opravdu bohatý a každý si vybere dle svých preferencí. Moc příjemná obsluha! Těším se na další návštěvu. ❤️'],
- ['Martin V.','před 6 lety',5,'Chodím sem už 8 let a měnit nechci. 😎'],
- ['Oldřich K.','před 3 lety',5,'Skvěle vybavená posilovna s dobrou dostupností a parkovištěm. Profesionální přístup trenérů, doplňky od Extrifitu, příjemná obsluha.'],
- ['Patrik Š.','před 4 lety',4,'V Pardubicích jedno z těch lepších gymů, potahat se tu dá celkem dobře a ještě na vás přitom dohlíží samotný Slavoj Bednář, co víc si přát? :-)'],
- ['Gabriela V.','před 4 lety',5,'První dojem velmi dobrý, na recepci ochotný personál vše vysvětlil. Oceňuji, že se dá platit kartou. Dost místa. Za mě pecka.'],
- ['Martin','Místní průvodce',4,'Zázemí se stroji na všechny partie. Dřepovací klec a stojan, opravdu velký výběr kardio strojů. Personál perfektní. Čistota fitka taky na 1.'],
- ['Jens L.','před rokem',5,'Byl jsem zde během dovolené – dobře udržované, dobré vybavení a přátelský personál. Vřele doporučuji!'],
+ ['Libor M.','Místní průvodce',5,'Příjemná posilovna, která má snad jediná v neděli dopoledne otevřeno. Navíc příjemná obsluha a hlavně možnost platit kartou. … Navíc je tu hodně místa, takže se dá příjemně posilovat.'],
+ ['John','před 4 lety',5,'Nejlepší fitko na světě. A že jsem cvičil i v Gold\'s gym v LA'],
+ ['Petr M.','před 8 lety',5,'… prostředí i personál na 10 hvězd. … Dále musím vyzdvihnout trénink s trenérem Slavojem Bednářem, který byl luxus a prostě perfektní. Poradil a byl i kamarádský …'],
+ ['Nikola H.','před rokem',5,'Moc příjemné, hezké a praktické. Sortiment opravdu bohatý a každý člověk si vybere dle svých preferencí. Moc příjemná obsluha! Nikča byla moc milá. Těším se na další návštěvu.❤️'],
+ ['Martin V.','před 6 lety',5,'Chodim sem už 8 let a měnit nechci. …'],
+ ['Oldřich K.','před 3 lety',5,'Skvěle vybavená posilovna s dobrou dostupností, parkovištěm v blízké vzdálenosti. Profesionální přístup trenérů, veškeré doplňky od firmy extrifit, příjemná obsluha.'],
+ ['Patrik Š.','před 4 lety',4,'V Pardubicích jedno z těch lepších gymu, potahat se tu dá celkem dobře a ještě na vás přitom dohlíží samotný Slavoj Bednář, co víc si přát? :-)'],
+ ['Gabriela V.','před 4 lety',5,'Prvni dojem velmi dobrý, na recepci ochotný personál vše vysvětlil, oceňuji, že se dá platit kartou. Stroje dostačující, dost místa. Určitě se sem ještě vrátim. … Za mě pecka.'],
+ ['Martin','Místní průvodce',4,'Skvělé fitko. Zázemí se stroji na všechny partie. Dřepovací klec a stojan. Mají zde opravdu velký výběr kardio strojů. … Personál perfektní. Čistota fitka taky na 1.'],
+ ['Jens L.','před rokem',5,'Byl jsem zde během dovolené, dobře udržované, dobré vybavení a přátelský personál. Vřele doporučuji!'],
  ['Peter H.','před 4 lety',5,'Bomba posilka. Super ochotný personál! Doporučuji a určitě zopakuji návštěvu!'],
- ['Antonín H.','před rokem',5,'Skvělá atmosféra, vynikající trenér i obsluha. 👍💪'],
- ['Renata L.','před 4 měsíci',5,'Je to tam pěkné a příjemné. Byla jsem tam s přítelem poprvé a rozhodli jsme se, že tam budeme chodit cvičit.'],
+ ['Antonín H.','před rokem',5,'Skvělá atmosféra, vynikající trenér i obsluha 👍💪'],
+ ['Jan N.','před 9 lety',5,'Fajn tělocvična - mají všechno potřebné, příjemní lidé a dobrá muzika.'],
  ['Veronika S.','před 9 lety',5,'Rodinná atmosféra, kvalifikovaný personál, skvěle vybavené.'],
- ['tkout70','před rokem',5,'Příjemné prostředí, rozumné ceny a Sláva tam snad bydlí, protože je tam pořád. 😉👍🥇'],
- ['Martin B.','před rokem',5,'Super fitko a hlavně Slavoj super trenér.']
+ ['tkout70','před rokem',5,'Příjemné prostředí rozumné ceny a Sláva tam snad bydlí, protože je tam pořád 😉👍🥇'],
+ ['Martin B.','před rokem',5,'Super fitko a hlavně Slavoj super trenér']
 ];
 const rvCard=r=>`<div class="rv glass"><div class="hd"><span class="av">${r[0].split(/[ .]/).filter(Boolean).map(x=>x[0]).join('').slice(0,2).toUpperCase()}</span><div><b>${r[0]}</b><small>${r[1]}</small></div><span class="st">${'★'.repeat(r[2])}<span style="opacity:.3">${'★'.repeat(5-r[2])}</span></span></div><p>${r[3]}</p></div>`;
 $('#rvRow1').innerHTML=RV.slice(0,8).map(rvCard).join('');
@@ -875,20 +955,26 @@ tl.to(figP,{strokeDashoffset:0,duration:1.6,ease:'power2.inOut'})
  .to('.wipe',{scaleY:0,duration:.75,ease:'power4.inOut'})
  .add(()=>{document.body.classList.remove('loading');lenis.start();})
  .from('.hero-media .im',{scale:1.25,duration:2.2,ease:'power3.out'},'<')
- .from('.hero-beam',{scaleX:0,transformOrigin:'left',duration:1.4,ease:'power3.inOut'},'<.2')
- .from('.hero-h .ln>span',{yPercent:110,duration:1.15,stagger:.1,ease:'power4.out'},'<.05')
+ .from('.hc-main',{clipPath:'inset(100% 0 0 0 round 28px)',duration:1.3,ease:'power4.inOut'},'<.05')
+ .from('.hc-main img',{scale:1.35,duration:1.9,ease:'power3.out'},'<')
+ .from('.hc-2',{y:90,opacity:0,rotate:8,duration:1.1,ease:'power3.out'},'<.45')
+ .from('.hc-rev',{y:-50,opacity:0,duration:1,ease:'power3.out'},'<.15')
+ .from('.hc-badge',{scale:0,rotate:-120,duration:1,ease:'back.out(1.6)'},'<.15')
+ .from('.hero-h .ln>span',{yPercent:110,duration:1.15,stagger:.1,ease:'power4.out'},'<-.9')
  .from('.hero-top>*,.hero-p,.hero-cta>*',{y:30,opacity:0,duration:.8,stagger:.07,ease:'power3.out'},'<.35')
  .from('.hero-info',{y:40,opacity:0,duration:.9,ease:'power3.out'},'<.2')
  .from('nav',{yPercent:-160,duration:.9,ease:'power3.out'},'<');
 
-// hero spotlight + parallax
-const hm=$('#heroMedia');let mx=70,my=45,tx=70,ty=45,auto=true;
-$('#hero').addEventListener('mousemove',e=>{const r=hm.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*100;ty=(e.clientY-r.top)/r.height*100;auto=false;});
-$('#hero').addEventListener('mouseleave',()=>auto=true);
-gsap.ticker.add(t=>{if(auto){tx=60+18*Math.sin(t*.45);ty=45+14*Math.cos(t*.6);}mx+=(tx-mx)*.08;my+=(ty-my)*.08;hm.style.setProperty('--mx',mx+'%');hm.style.setProperty('--my',my+'%');});
-gsap.to('.hero-media',{yPercent:16,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
-gsap.to('.hero-in',{y:-60,opacity:.15,ease:'none',scrollTrigger:{trigger:'#hero',start:'45% top',end:'bottom top',scrub:true}});
-gsap.to('.hero-beam',{rotate:-2,yPercent:-400,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+// hero collage: mouse depth + scroll parallax
+const hr=$('#heroR'),layers=$$('[data-d]',hr).map(el=>({el,d:+el.dataset.d,x:gsap.quickTo(el,'x',{duration:.9,ease:'power3'}),y:gsap.quickTo(el,'y',{duration:.9,ease:'power3'})}));
+if(matchMedia('(hover:hover)').matches)$('#hero').addEventListener('mousemove',e=>{const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;layers.forEach(l=>{l.x(-nx*l.d);l.y(-ny*l.d);});});
+gsap.to('.hero-media',{yPercent:14,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('#heroR',{yPercent:-10,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.hero-l',{yPercent:-4,opacity:.25,ease:'none',scrollTrigger:{trigger:'#hero',start:'50% top',end:'bottom top',scrub:true}});
+// background words + crossed tapes + mouse light
+$$('[data-bgw]').forEach((el,i)=>gsap.fromTo(el,{xPercent:i%2?-30:8},{xPercent:i%2?6:-32,ease:'none',scrollTrigger:{trigger:el.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
+const ml=$('#mlight');if(matchMedia('(hover:hover)').matches){const lx=gsap.quickTo(ml,'x',{duration:.6,ease:'power3'}),ly2=gsap.quickTo(ml,'y',{duration:.6,ease:'power3'});addEventListener('pointermove',e=>{ml.style.opacity=1;lx(e.clientX);ly2(e.clientY);});}
+(function(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Prague'})).getDay();const t=$('#days span[data-d="'+d+'"]');t&&t.classList.add('td');})();
 
 // nav + progress + totop
 gsap.to('#progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
@@ -918,6 +1004,7 @@ ScrollTrigger.matchMedia({
 function loop(el,dur,dir){el.innerHTML+=el.innerHTML;const tw=gsap.fromTo(el,{xPercent:dir>0?0:-50},{xPercent:dir>0?-50:0,duration:dur,ease:'none',repeat:-1});
  el.addEventListener('mouseenter',()=>gsap.to(tw,{timeScale:.15,duration:.5}));el.addEventListener('mouseleave',()=>gsap.to(tw,{timeScale:1,duration:.5}));return tw;}
 loop($('#rvRow1'),70,1);loop($('#rvRow2'),80,-1);loop($('#tape'),22,1);
+const x1=loop($('#xt1'),26,1),x2=loop($('#xt2'),30,-1);let xk;ScrollTrigger.create({trigger:'.xtape',start:'top bottom',end:'bottom top',onUpdate:st=>{const v=1+Math.min(Math.abs(st.getVelocity())/300,6);gsap.to([x1,x2],{timeScale:v,duration:.2,overwrite:true});clearTimeout(xk);xk=setTimeout(()=>gsap.to([x1,x2],{timeScale:1,duration:.8}),140);}});
 
 // glow follow + magnetic
 addEventListener('pointermove',e=>{const g=e.target.closest&&e.target.closest('.glow');if(g){const r=g.getBoundingClientRect();g.style.setProperty('--x',e.clientX-r.left+'px');g.style.setProperty('--y',e.clientY-r.top+'px');}});
