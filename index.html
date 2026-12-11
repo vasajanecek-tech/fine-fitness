@@ -110,64 +110,49 @@ nav.solid .nav-bar{background:rgba(14,14,14,.78);border-color:rgba(255,255,255,.
 @media(max-width:760px){#dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:140;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:6px;border-radius:22px;transform:translateY(140%);transition:transform .6s var(--ease)}#dock.on{transform:none}#dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:52px;border-radius:16px;font-size:11.5px;font-weight:800}#dock a svg{width:19px;height:19px}#dock a.m{background:var(--red)}}
 
 /* HERO */
-#hero{min-height:100svh;display:flex;flex-direction:column;padding:118px 0 calc(var(--R) + 6px);overflow:hidden;isolation:isolate}
-.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.hero-bg:before{content:"";position:absolute;left:-12%;bottom:-30%;width:70vw;height:70vw;border-radius:50%;background:radial-gradient(circle,rgba(247,37,31,.3),transparent 62%)}
-.hero-bg:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:88px 88px;-webkit-mask-image:radial-gradient(ellipse at 20% 50%,#000,transparent 65%);mask-image:radial-gradient(ellipse at 20% 50%,#000,transparent 65%)}
-#hero>.wrap{flex:1;display:flex;flex-direction:column;width:100%}
-.hero-g{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(40px,6vw,120px);align-items:stretch}
-.hero-l{display:flex;flex-direction:column;justify-content:center;padding:16px 0}
-.chip{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 16px 0 12px;border-radius:100px;font-size:13px;font-weight:700;align-self:flex-start}
-.chip.ln{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+#hero{height:100svh;min-height:700px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;padding-bottom:calc(var(--R) + 70px)}
+.hs{position:absolute;inset:0;z-index:-2;background:#0c0c0c}
+.hs .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.hs .sl.on{opacity:1}
+.hs .sl img{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;filter:contrast(1.12) saturate(1.05) brightness(.62)}
+.hs .sl.on img{animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.14) translate(1.5%,1%)}to{transform:scale(1) translate(0,0)}}
+.hs:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.7) 38%,rgba(10,10,10,.1) 75%),linear-gradient(0deg,rgba(10,10,10,.95) 0%,transparent 45%),linear-gradient(180deg,rgba(10,10,10,.6),transparent 22%)}
+.hs:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(60% 70% at 0% 100%,rgba(247,37,31,.38),transparent 60%);mix-blend-mode:screen;pointer-events:none}
+#hero>.wrap{width:100%}
+.h-top{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.chip{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 16px 0 12px;border-radius:100px;font-size:13px;font-weight:700}
 .dot{width:9px;height:9px;border-radius:50%;background:#2fd36d;box-shadow:0 0 0 0 rgba(47,211,109,.7);animation:pulse 1.8s infinite}
 .dot.off{background:#777;animation:none}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(47,211,109,0)}100%{box-shadow:0 0 0 0 rgba(47,211,109,0)}}
-.hero-h{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(54px,min(6.5vw,15vh),132px);line-height:.83;letter-spacing:-.01em;margin-top:26px;white-space:nowrap}
-.hero-h .ln{display:block;clip-path:inset(0 -50vw 0 -10px);padding:.16em 0 .02em;margin-top:-.16em}
+.h-kick{font-family:var(--disp);font-weight:800;font-size:clamp(18px,1.6vw,24px);letter-spacing:.2em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:14px}
+.h-kick:before{content:"";width:46px;height:3px;background:var(--red)}
+.hero-h{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(70px,min(12vw,22vh),230px);line-height:.8;letter-spacing:-.012em;margin-top:clamp(26px,3vw,44px);white-space:nowrap}
+.hero-h .ln{display:block;overflow:hidden;padding:.15em 0 .02em;margin-top:-.15em}
 .hero-h .ln>span{display:inline-block}
 .hero-h .r{color:var(--red)}
 .hero-h .o{color:transparent;-webkit-text-stroke:2px #fff}
-.hero-p{max-width:520px;color:#cfcfcf;font-size:clamp(16.5px,1.3vw,19.5px);line-height:1.7;margin-top:34px}
+.h-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;margin-top:32px}
+.hero-p{max-width:540px;color:#d6d6d6;font-size:clamp(16.5px,1.3vw,19.5px);line-height:1.65}
 .hero-p b{color:#fff}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
-.hero-f{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;font-size:13.5px;font-weight:700;color:#a9a9a9}
-.hero-f span{display:flex;align-items:center;gap:8px}
-.hero-f span:before{content:"";width:16px;height:16px;border-radius:50%;background:rgba(247,37,31,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F7251F' stroke-width='4'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/9px no-repeat}
-.hero-r{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:20px;min-height:min(58vh,680px)}
-.ht{position:relative;border-radius:28px;overflow:hidden;background:#161616}
-.ht img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ht-main{grid-row:1/3}
-.ht-main img{object-position:50% 22%;filter:contrast(1.08);transform:scale(1.06)}
-.ht-main:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,12,.35) 0%,transparent 25%,transparent 55%,rgba(12,12,12,.9) 100%)}
-.ht-tag{position:absolute;z-index:1;left:16px;top:16px;height:34px;padding:0 14px;border-radius:100px;display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.ht-tag i{width:7px;height:7px;border-radius:50%;background:var(--red)}
-.ht-cap{position:absolute;z-index:1;left:22px;right:22px;bottom:20px}
-.ht-cap b{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(34px,3.4vw,54px);line-height:.92;text-transform:uppercase}
-.ht-cap span{display:block;font-size:14px;color:#dcdcdc;font-weight:600;margin-top:6px}
-.ht-a{background:var(--red);padding:22px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;transition:transform .5s var(--ease)}
-.ht-a:hover{transform:translateY(-4px)}
-.ht-a .top{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.ht-a .top svg{width:34px;height:34px;padding:8px;border-radius:50%;background:#0c0c0c}
-.ht-a b{font-family:var(--disp);font-weight:900;font-size:clamp(72px,7.4vw,118px);line-height:.8;display:block}
-.ht-a .st{font-size:17px;letter-spacing:2px;color:#0c0c0c;margin-top:8px}
-.ht-a span{font-size:13.5px;font-weight:700;display:block}
-.ht-b img{filter:grayscale(1) contrast(1.2) brightness(.6);transition:filter .7s,transform 1.4s var(--ease)}
-.ht-b:hover img{filter:grayscale(0) contrast(1.1) brightness(.72);transform:scale(1.06)}
-.ht-b .in{position:absolute;inset:0;padding:20px 22px;display:flex;flex-direction:column;justify-content:space-between}
-.ht-b .top{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.ht-b .top svg{width:34px;height:34px;padding:8px;border-radius:50%;background:var(--red);transition:transform .5s var(--ease)}
-.ht-b:hover .top svg{transform:rotate(-45deg)}
-.ht-b b{font-family:var(--disp);font-weight:900;font-size:clamp(28px,2.6vw,40px);line-height:.92;text-transform:uppercase}
-.hero-strip{display:grid;grid-template-columns:repeat(4,1fr) auto;align-items:center;margin-top:clamp(28px,4.5vh,64px);border-top:1px solid rgba(255,255,255,.14)}
-.hero-strip div{padding:24px 20px 20px 0}
-.hero-strip small{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#8f8f8f;font-weight:800}
-.hero-strip strong{font-family:var(--disp);font-size:clamp(22px,2.1vw,30px);font-weight:800;line-height:1.15}
-.hero-strip strong em{font-style:normal;color:var(--red)}
-.scr{display:flex;align-items:center;gap:12px;font-size:11.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#8f8f8f}
-.scr i{width:1px;height:44px;background:rgba(255,255,255,.2);position:relative;overflow:hidden}
-.scr i:after{content:"";position:absolute;left:0;top:0;width:100%;height:50%;background:var(--red);animation:scr 1.6s var(--ease) infinite}
-@keyframes scr{0%{transform:translateY(-100%)}100%{transform:translateY(200%)}}
-@media(max-width:900px){#hero{padding-top:96px}.hero-g{grid-template-columns:1fr}.hero-h{font-size:clamp(52px,17vw,120px)}.hero-r{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;min-height:0;margin-top:14px}.ht-main{grid-row:auto;grid-column:1/3;aspect-ratio:4/4.4}.ht-a,.ht-b{aspect-ratio:1/1.05}.hero-strip{grid-template-columns:1fr 1fr}.hero-strip .scr{display:none}.hero-strip div{padding:14px 10px 12px 0}}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.h-nav{display:flex;flex-direction:column;gap:2px;min-width:260px}
+.h-nav button{display:grid;grid-template-columns:34px 1fr;align-items:center;text-align:left;padding:12px 0;border-top:1px solid rgba(255,255,255,.14);font-size:14px;font-weight:700;color:#8f8f8f;position:relative;transition:color .4s}
+.h-nav button b{font-family:var(--disp);font-size:18px;font-weight:800}
+.h-nav button:after{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
+.h-nav button.on{color:#fff}
+.h-nav button.on:after{animation:prog 6s linear forwards}
+@keyframes prog{to{transform:scaleX(1)}}
+.plate{position:absolute;right:calc(var(--pad) + 10px);top:118px;width:clamp(130px,11vw,180px);aspect-ratio:1;z-index:2}
+.plate svg{width:100%;height:100%;animation:spin 22s linear infinite;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}
+.plate b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:var(--disp);font-weight:900;font-size:clamp(26px,2.3vw,36px);line-height:.85;text-align:center;color:#fff}
+.plate b small{display:block;font-size:.45em;letter-spacing:.14em;color:var(--red)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.h-tape{position:absolute;left:-4%;right:-4%;bottom:calc(var(--R) + 8px);height:52px;background:var(--red);transform:rotate(-1.6deg);display:flex;align-items:center;overflow:hidden;z-index:3;box-shadow:0 18px 40px -12px rgba(0,0,0,.7)}
+.h-tape .tt{display:flex;width:max-content}
+.h-tape span{font-family:var(--disp);font-weight:900;font-size:27px;text-transform:uppercase;padding:0 20px;white-space:nowrap;display:flex;align-items:center;gap:40px;color:#fff}
+.h-tape span:after{content:"";width:9px;height:9px;background:#0c0c0c;transform:rotate(45deg)}
+@media(max-width:900px){#hero{height:auto;min-height:100svh;padding-top:130px}.hero-h{font-size:clamp(62px,19vw,140px);white-space:normal}.h-row{grid-template-columns:1fr}.h-nav{display:none}.plate{top:96px;width:104px}.hs:after{background:linear-gradient(0deg,rgba(10,10,10,.96) 10%,rgba(10,10,10,.55) 60%,rgba(10,10,10,.6))}}
 
 /* MANIFEST */
 .mf-g{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,44px)}
@@ -564,37 +549,32 @@ html.tswitch *{transition:background-color .5s,color .5s,border-color .5s!import
 <main>
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-bg"></div>
+  <div class="hs" id="hs">
+    <div class="sl on"><img src="img/finefitness-pardubice-slavoj-bednar-12.jpg" alt="Slavoj Bednář při tréninku" style="object-position:60% 25%"></div>
+    <div class="sl"><img src="img/finefitness-pardubice-posilovna-1.jpg" alt="Stroje Hammer Strength"></div>
+    <div class="sl"><img src="img/finefitness-galerie-9.jpg" alt="Osobní trénink" style="object-position:70% 40%"></div>
+    <div class="sl"><img src="img/finefitness-pardubice-posilovna-11.jpg" alt="Jednoručky"></div>
+  </div>
+  <div class="plate" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="pc" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="98" fill="#141414" stroke="rgba(255,255,255,.18)" stroke-width="2"/><circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/><circle cx="100" cy="100" r="56" fill="#1d1d1d" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="100" cy="100" r="44" fill="none" stroke="#F7251F" stroke-width="2" stroke-dasharray="4 6"/><text font-family="Manrope,sans-serif" font-size="12" font-weight="800" letter-spacing="3.2" fill="#fff"><textPath href="#pc">FINE FITNESS · PARDUBICE · HAMMER STRENGTH ·</textPath></text></svg><b>20<small>KG</small></b></div>
   <div class="wrap">
-    <div class="hero-g">
-      <div class="hero-l">
-        <span class="chip ln"><span class="dot" id="liveDot"></span><span id="liveTxt">Otevřeno</span></span>
-        <h1 class="hero-h">
-          <span class="ln"><span>Žádné</span></span>
-          <span class="ln"><span class="o">výmluvy.</span></span>
-          <span class="ln"><span>Jen</span> <span class="r">výsledky.</span></span>
-        </h1>
-        <p class="hero-p">Posilovna v centru Pardubic, kterou vede <b>dvojnásobný Mr. Universe Slavoj Bednář</b>. 450 m² železa Hammer Strength a Life Fitness — pro začátečníky i závodníky.</p>
+    <div class="h-top"><span class="chip glass"><span class="dot" id="liveDot"></span><span id="liveTxt">Otevřeno</span></span><a class="chip glass" href="#recenze" data-link><span class="stars">★★★★★</span> 4,8 · 152 recenzí Google</a></div>
+    <div class="h-kick">Posilovna Pardubice</div>
+    <h1 class="hero-h">
+      <span class="ln"><span>Žádné</span> <span class="o">výmluvy.</span></span>
+      <span class="ln"><span>Jen</span> <span class="r">výsledky.</span></span>
+    </h1>
+    <div class="h-row">
+      <div>
+        <p class="hero-p">450 m² železa <b>Hammer Strength a Life Fitness</b> v centru Pardubic. Fitko, které vede <b>dvojnásobný Mr. Universe Slavoj Bednář</b> — pro začátečníky i závodníky.</p>
         <div class="hero-cta">
           <a href="#cenik" data-link class="btn btn-red mag">Ceník a permanentky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a href="#stroje" data-link class="btn btn-line mag">Prohlédni si stroje</a>
         </div>
-        <div class="hero-f"><span>Otevřeno 7 dní v týdnu</span><span>Platba kartou</span><span>MultiSport</span></div>
       </div>
-      <div class="hero-r">
-        <div class="ht ht-main"><img id="heroImg" src="img/finefitness-pardubice-slavoj-bednar-12.jpg" alt="Slavoj Bednář, majitel Fine Fitness"><span class="ht-tag glass"><i></i>Majitel & trenér</span><div class="ht-cap"><b>Slavoj<br>Bednář</b><span>2× Mr. Universe · profesionál NABBA</span></div></div>
-        <a class="ht ht-a" href="#recenze" data-link><div class="top"><span>Google</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M7 17L17 7M9 7h8v8"/></svg></div><div><b>4,8</b><div class="st">★★★★★</div><span>ze 152 recenzí</span></div></a>
-        <a class="ht ht-b" href="#stroje" data-link><img src="img/finefitness-pardubice-posilovna-13.jpg" alt="Posilovna Fine Fitness"><div class="in"><div class="top"><span>Vybavení</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><b>450 m²<br>železa</b></div></a>
-      </div>
-    </div>
-    <div class="hero-strip">
-      <div><small>Po – Pá</small><strong>6:30 – 21:00</strong></div>
-      <div><small>So – Ne</small><strong>9–13 <em>/</em> 16–20</strong></div>
-      <div><small>Vstup od</small><strong>120 Kč</strong></div>
-      <div><small>Adresa</small><strong>Jindřišská 276</strong></div>
-      <span class="scr">Scroll<i></i></span>
+      <div class="h-nav" id="hNav"><button class="on" data-i="0"><b>01</b>Slavoj Bednář · 2× Mr. Universe</button><button data-i="1"><b>02</b>Stroje Hammer Strength</button><button data-i="2"><b>03</b>Osobní trénink</button><button data-i="3"><b>04</b>Volné váhy</button></div>
     </div>
   </div>
+  <div class="h-tape"><div class="tt" id="htape"><span>Po–Pá 6:30–21:00</span><span>So–Ne 9–13 · 16–20</span><span>Vstup od 120 Kč</span><span>MultiSport</span><span>Jindřišská 276</span><span>Hammer Strength</span><span>Life Fitness</span></div></div>
 </section>
 
 <!-- O NÁS -->
@@ -1000,14 +980,21 @@ gsap.timeline()
  .set('#loader',{display:'none'}).set('.wipe',{transformOrigin:'top'})
  .to('.wipe',{scaleY:0,duration:.75,ease:'power4.inOut'})
  .add(()=>{document.body.classList.remove('loading');lenis.start();$('#dock').classList.add('on');})
- .from('.hero-h .ln>span',{yPercent:112,duration:1.15,stagger:.09,ease:'power4.out'},'<.1')
- .from('.ht',{clipPath:'inset(100% 0 0 0 round 28px)',duration:1.2,stagger:.12,ease:'power4.inOut'},'<')
- .from('#heroImg',{scale:1.4,duration:2,ease:'power3.out'},'<')
- .from('.hero-l .chip,.hero-p,.hero-cta>*,.hero-f',{y:30,opacity:0,duration:.8,stagger:.07,ease:'power3.out'},'<.4')
- .from('.hero-strip>*',{y:24,opacity:0,duration:.7,stagger:.06,ease:'power3.out'},'<.2')
- .from('nav',{yPercent:-160,duration:.9,ease:'power3.out'},'<');
-if(matchMedia('(hover:hover)').matches){const hx=gsap.quickTo('#heroImg','x',{duration:1,ease:'power3'}),hy=gsap.quickTo('#heroImg','y',{duration:1,ease:'power3'});$('#hero').addEventListener('mousemove',e=>{hx(-(e.clientX/innerWidth-.5)*18);hy(-(e.clientY/innerHeight-.5)*18);});}
-gsap.to('.hero-g',{yPercent:-5,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+ .from('.hs .sl.on img',{scale:1.35,duration:2.2,ease:'power3.out'},'<')
+ .from('.hero-h .ln>span',{yPercent:112,duration:1.15,stagger:.1,ease:'power4.out'},'<.1')
+ .from('.h-kick,.h-top>*,.hero-p,.hero-cta>*,.h-nav button',{y:30,opacity:0,duration:.8,stagger:.06,ease:'power3.out'},'<.35')
+ .from('.plate',{scale:0,rotate:-180,duration:1.2,ease:'back.out(1.5)'},'<.1')
+ .from('.h-tape',{yPercent:220,duration:1,ease:'power3.out'},'<.2')
+ .from('nav',{yPercent:-160,duration:.9,ease:'power3.out'},'<')
+ .add(()=>startSlides());
+// hero slideshow
+const sls=$$('#hs .sl'),hb=$$('#hNav button');let si=0,st;
+function goSlide(i){sls[si].classList.remove('on');hb[si].classList.remove('on');si=(i+sls.length)%sls.length;sls[si].classList.add('on');void hb[si].offsetWidth;hb[si].classList.add('on');clearTimeout(st);st=setTimeout(()=>goSlide(si+1),6000);}
+function startSlides(){hb[0].classList.remove('on');void hb[0].offsetWidth;hb[0].classList.add('on');st=setTimeout(()=>goSlide(1),6000);}
+hb.forEach(b=>b.onclick=()=>goSlide(+b.dataset.i));
+gsap.to('.hs',{yPercent:18,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('#hero>.wrap',{yPercent:-12,opacity:.2,ease:'none',scrollTrigger:{trigger:'#hero',start:'40% top',end:'bottom top',scrub:true}});
+gsap.to('.plate',{y:120,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
 
 // nav + progress + totop
 gsap.to('#progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
@@ -1035,7 +1022,7 @@ ScrollTrigger.matchMedia({'(min-width:901px)':()=>{const dist=()=>svTrack.scroll
 // marquees
 function loop(el,dur,dir){el.innerHTML+=el.innerHTML;const tw=gsap.fromTo(el,{xPercent:dir>0?0:-50},{xPercent:dir>0?-50:0,duration:dur,ease:'none',repeat:-1});return tw;}
 [[$('#rvRow1'),70,1],[$('#rvRow2'),80,-1]].forEach(a=>{const tw=loop(...a);a[0].addEventListener('mouseenter',()=>gsap.to(tw,{timeScale:.15,duration:.5}));a[0].addEventListener('mouseleave',()=>gsap.to(tw,{timeScale:1,duration:.5}));});
-loop($('#tape'),22,1);
+loop($('#tape'),22,1);loop($('#htape'),30,1);
 const x1=loop($('#xt1'),26,1),x2=loop($('#xt2'),30,-1);let xk;ScrollTrigger.create({trigger:'.xtape',start:'top bottom',end:'bottom top',onUpdate:st=>{gsap.to([x1,x2],{timeScale:1+Math.min(Math.abs(st.getVelocity())/300,6),duration:.2,overwrite:true});clearTimeout(xk);xk=setTimeout(()=>gsap.to([x1,x2],{timeScale:1,duration:.8}),140);}});
 
 // glow, magnetic, mouse light
