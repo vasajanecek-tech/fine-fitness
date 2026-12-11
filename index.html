@@ -3,463 +3,526 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fine Fitness Pardubice — posilovna od Mr. Universe</title>
-<meta name="description" content="Fine Fitness Pardubice: 450 m² posilovna se stroji Hammer Strength a Life Fitness, kardio zóna, solárium, proteinový bar a osobní trénink s Mr. Universe Slavojem Bednářem.">
-<meta name="theme-color" content="#0a0a0a">
+<title>Fine Fitness Pardubice | Posilovna Mr. Universe Slavoje Bednáře</title>
+<meta name="description" content="Fine Fitness Pardubice – 450 m² posilovna se stroji Hammer Strength a Life Fitness, kardio zóna, osobní trénink s Mr. Universe Slavojem Bednářem, proteinový bar a solárium. Otevřeno 7 dní v týdnu. 4,8 ★ na Googlu.">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F7251F'/%3E%3Ctext x='16' y='23' font-family='Arial Black' font-size='19' text-anchor='middle' fill='white'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --red:#F7251F; --red2:#c8140f; --black:#0a0a0a; --ink:#111; --dark:#161616; --card:#1b1b1b;
-  --line:rgba(255,255,255,.09); --grey:#9a9a9a; --light:#dfdfdf; --white:#fff;
-  --disp:'Bebas Neue',Impact,sans-serif; --sans:'Inter',system-ui,sans-serif;
-  --r:18px; --pad:clamp(20px,5vw,80px);
+  --red:#F7251F;--red-d:#b5110c;--bg:#0b0b0b;--bg2:#101010;--card:#151515;--card2:#1c1c1c;
+  --line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--mut:#9b9b9b;--txt:#ececec;
+  --disp:'Big Shoulders Display',Impact,sans-serif;--sans:'Manrope',system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px);--ease:cubic-bezier(.7,0,.2,1);--r:22px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-body{background:var(--black);color:var(--white);font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body.loading{overflow:hidden}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ::selection{background:var(--red);color:#fff}
-.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
 section{position:relative}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
-.eyebrow:before{content:"";width:28px;height:2px;background:var(--red)}
-.h2{font-family:var(--disp);font-weight:400;font-size:clamp(52px,8vw,120px);line-height:.9;letter-spacing:.01em;text-transform:uppercase;margin:14px 0 20px}
-.h2 em{font-style:normal;color:var(--red)}
-.lead{color:#bdbdbd;font-size:clamp(16px,1.3vw,19px);max-width:620px}
-.sec{padding:clamp(90px,12vw,170px) 0}
-.line-mask{overflow:hidden;display:block}
-.line-mask>span{display:block}
+.sec{padding:clamp(100px,13vw,180px) 0}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;z-index:300;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* type */
+.kicker{display:inline-flex;align-items:center;gap:12px;font-size:12.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--red)}
+.kicker i{display:inline-block;width:8px;height:8px;background:var(--red);transform:rotate(45deg)}
+.kicker b{color:var(--mut);font-weight:700}
+.h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(56px,8.4vw,132px);line-height:.86;letter-spacing:-.005em;margin:18px 0 22px}
+.h2 .r{color:var(--red)}
+.h2 .o{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
+.lead{color:#b9b9b9;font-size:clamp(16px,1.25vw,19px);max-width:600px}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.16em 0 .04em;margin:-.16em 0 0}
+.split .w>span{display:inline-block}
+.up{opacity:0;transform:translateY(40px)}
 
 /* buttons */
-.btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:17px 30px;border-radius:100px;font-weight:700;font-size:15px;letter-spacing:.02em;overflow:hidden;isolation:isolate;transition:color .35s}
-.btn-red{background:var(--red);color:#fff}
-.btn-red:after{content:"";position:absolute;inset:0;background:#fff;transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1;border-radius:inherit}
-.btn-red:hover{color:var(--black)}
-.btn-red:hover:after{transform:none}
-.btn-ghost{border:1.5px solid rgba(255,255,255,.35);color:#fff}
-.btn-ghost:after{content:"";position:absolute;inset:0;background:var(--red);transform:scale(0);border-radius:inherit;transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1}
-.btn-ghost:hover{border-color:var(--red)}
-.btn-ghost:hover:after{transform:scale(1)}
-.btn svg{width:18px;height:18px;transition:transform .35s}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 28px;border-radius:100px;font-weight:800;font-size:15px;overflow:hidden;isolation:isolate;transition:color .4s,border-color .4s;white-space:nowrap}
+.btn svg{width:18px;height:18px;transition:transform .4s}
 .btn:hover svg{transform:translateX(4px)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 40px -10px rgba(247,37,31,.7)}
+.btn-red:before{content:"";position:absolute;inset:0;background:#fff;transform:translateY(102%);border-radius:inherit;transition:transform .5s var(--ease);z-index:-1}
+.btn-red:hover{color:#0b0b0b}.btn-red:hover:before{transform:none}
+.btn-glass{background:rgba(255,255,255,.06);border:1px solid var(--line2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn-glass:before{content:"";position:absolute;inset:0;background:var(--red);transform:scale(0);border-radius:inherit;transition:transform .5s var(--ease);z-index:-1}
+.btn-glass:hover{border-color:var(--red)}.btn-glass:hover:before{transform:scale(1)}
+.btn-sm{height:46px;padding:0 20px;font-size:14px}
 
-/* preloader */
-#loader{position:fixed;inset:0;z-index:999;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
-#loader .lw{font-family:var(--disp);font-size:clamp(60px,12vw,170px);line-height:.85;display:flex;overflow:hidden}
-#loader .lw span{display:inline-block;transform:translateY(110%)}
-#loader .lw .r{color:var(--red)}
-#loader .bar{width:min(320px,60vw);height:2px;background:#222;position:relative;overflow:hidden}
-#loader .bar i{position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(0)}
-#loader .num{font-family:var(--disp);font-size:22px;color:var(--grey);letter-spacing:.1em}
-.curtain{position:fixed;inset:0;z-index:998;background:var(--red);transform:scaleY(0);transform-origin:bottom;pointer-events:none}
+/* glass + glow */
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 20px 60px -20px rgba(0,0,0,.6)}
+.glow{position:relative}
+.glow:after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;padding:1px;background:radial-gradient(380px circle at var(--x,50%) var(--y,0%),rgba(247,37,31,.85),transparent 45%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s}
+.glow:hover:after{opacity:1}
 
-/* progress + cursor */
-#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:200}
-#cursor{position:fixed;top:0;left:0;width:10px;height:10px;border-radius:50%;background:var(--red);pointer-events:none;z-index:1000;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .3s,height .3s,background .3s}
-#cursor.big{width:70px;height:70px;background:#fff}
-@media (hover:none){#cursor{display:none}}
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:999;background:var(--bg);display:grid;place-items:center}
+#loader svg{width:min(440px,70vw);overflow:visible}
+#loader .fg{fill:transparent;stroke:#fff;stroke-width:3;stroke-dasharray:6000;stroke-dashoffset:6000}
+#loader .lt{fill:#fff;opacity:0}
+#loader .ld-bot{position:absolute;bottom:40px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:700}
+#loader .ld-num{font-family:var(--disp);font-size:clamp(60px,9vw,120px);line-height:.8;color:#fff;letter-spacing:0}
+#loader .ld-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
+.wipe{position:fixed;inset:0;z-index:998;background:var(--red);transform:scaleY(0);transform-origin:bottom;pointer-events:none}
 
-/* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:transform .5s cubic-bezier(.7,0,.2,1),background .4s}
-nav.scrolled{background:rgba(10,10,10,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav.hide{transform:translateY(-100%)}
-.nav-in{display:flex;align-items:center;justify-content:space-between;height:78px}
-.logo{font-family:var(--disp);font-size:31px;letter-spacing:.04em;line-height:1;display:flex;align-items:center;gap:10px}
-.logo b{font-weight:400;color:var(--red)}
-.logo .dot{width:34px;height:34px;border-radius:9px;background:var(--red);display:grid;place-items:center;font-size:22px;color:#fff}
-.menu{display:flex;gap:30px;list-style:none}
-.menu a{font-size:14px;font-weight:600;color:#cfcfcf;position:relative;padding:6px 0;transition:color .3s}
-.menu a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .4s}
-.menu a:hover,.menu a.act{color:#fff}
-.menu a:hover:after,.menu a.act:after{transform:scaleX(1);transform-origin:left}
-.nav-r{display:flex;align-items:center;gap:14px}
-.nav-r .btn{padding:12px 22px;font-size:14px}
-.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);position:relative}
-.burger i{position:absolute;left:13px;right:13px;height:2px;background:#fff;transition:.4s}
-.burger i:nth-child(1){top:17px}.burger i:nth-child(2){top:26px}
-.burger.on i:nth-child(1){top:22px;transform:rotate(45deg)}
-.burger.on i:nth-child(2){top:22px;transform:rotate(-45deg)}
-#mob{position:fixed;inset:0;z-index:90;background:var(--red);clip-path:circle(0 at calc(100% - 45px) 40px);transition:clip-path .8s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;justify-content:center;padding:var(--pad)}
-#mob.on{clip-path:circle(150% at calc(100% - 45px) 40px)}
-#mob a{font-family:var(--disp);font-size:clamp(44px,11vw,80px);line-height:1.05;display:block;color:#fff}
-#mob a:hover{color:var(--black)}
-#mob .mc{margin-top:30px;font-weight:600;font-size:15px;opacity:.9}
-@media(max-width:1080px){.menu,.nav-r .btn{display:none}.burger{display:block}}
+/* NAV */
+#progress{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:210}
+nav{position:fixed;top:14px;left:0;right:0;z-index:200;transition:transform .6s var(--ease)}
+nav.hide{transform:translateY(-130%)}
+.nav-in{max-width:1360px;margin:0 auto;padding:0 calc(var(--pad) - 8px)}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;height:66px;padding:0 10px 0 22px;border-radius:100px;transition:background .5s,border-color .5s,backdrop-filter .5s;border:1px solid transparent}
+nav.solid .nav-bar{background:rgba(14,14,14,.7);border-color:var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.logo{display:flex;align-items:center;height:36px;color:#fff}
+.logo svg{height:100%;width:auto}
+.logo .f{fill:var(--red)}
+.logo .t{fill:#fff}
+.menu{display:flex;gap:4px;list-style:none}
+.menu a{display:block;padding:9px 15px;border-radius:100px;font-size:14px;font-weight:700;color:#c9c9c9;transition:.3s}
+.menu a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.menu a.act{color:#fff;background:rgba(247,37,31,.16)}
+.nav-r{display:flex;gap:10px;align-items:center}
+.burger{display:none;width:46px;height:46px;border-radius:50%;background:var(--red);position:relative}
+.burger i{position:absolute;left:14px;right:14px;height:2px;background:#fff;border-radius:2px;transition:.45s var(--ease)}
+.burger i:nth-child(1){top:18px}.burger i:nth-child(2){top:26px}
+.burger.on i:nth-child(1){top:22px;transform:rotate(45deg)}.burger.on i:nth-child(2){top:22px;transform:rotate(-45deg)}
+#mob{position:fixed;inset:0;z-index:150;background:#0e0e0e;clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--ease);display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--pad) 40px}
+#mob.on{clip-path:inset(0 0 0 0)}
+#mob a.ml{font-family:var(--disp);font-weight:900;font-size:clamp(46px,12vw,86px);line-height:1;text-transform:uppercase;display:flex;align-items:baseline;gap:14px;padding:4px 0;border-bottom:1px solid var(--line)}
+#mob a.ml small{font-family:var(--sans);font-size:13px;color:var(--red);font-weight:800}
+#mob .mb{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+@media(max-width:1120px){.menu,.nav-r .btn{display:none}.burger{display:block}}
 
-/* hero */
-#hero{isolation:isolate;height:100svh;min-height:640px;display:flex;align-items:flex-end;overflow:hidden}
-.hero-bg{position:absolute;inset:-6% 0 0 0;z-index:-2}
-.hero-bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.1) brightness(.7)}
-.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.25) 35%,rgba(10,10,10,.92) 82%,var(--black) 100%),radial-gradient(70% 60% at 15% 85%,rgba(247,37,31,.28),transparent 70%)}
-.hero-in{width:100%;padding-bottom:clamp(40px,7vh,90px)}
-.hero-tag{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border:1px solid var(--line);border-radius:100px;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);font-size:13px;font-weight:600;margin-bottom:26px}
-.live{width:9px;height:9px;border-radius:50%;background:#2bd46b;box-shadow:0 0 0 0 rgba(43,212,107,.7);animation:pulse 1.8s infinite}
-.live.off{background:var(--grey);animation:none}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(43,212,107,0)}100%{box-shadow:0 0 0 0 rgba(43,212,107,0)}}
-.hero-h{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(58px,13.5vw,230px);overflow-wrap:anywhere;line-height:.84;letter-spacing:.005em}
-.hero-h .ln{display:block;overflow:hidden}
-.hero-h .ln span{display:inline-block}
-.hero-h .red{color:var(--red)}
-.hero-h .out{-webkit-text-stroke:2px #fff;color:transparent}
-.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:34px;flex-wrap:wrap}
-.hero-row p{max-width:470px;color:#cfcfcf;font-size:clamp(16px,1.25vw,19px)}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
-.hero-strip{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(36px,6vh,70px);border-top:1px solid var(--line)}
-.hero-strip div{padding:20px 20px 0 0}
-.hero-strip small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);font-weight:600}
-.hero-strip strong{font-size:clamp(15px,1.3vw,18px);font-weight:700}
-@media(max-width:760px){.hero-strip{grid-template-columns:1fr 1fr;gap:6px}}
-.scroll-ind{position:absolute;right:var(--pad);bottom:clamp(40px,7vh,90px);width:96px;height:96px;display:none}
-@media(min-width:1100px){.scroll-ind{display:block}}
-.scroll-ind svg{width:100%;height:100%;animation:spin 14s linear infinite}
-.scroll-ind:after{content:"↓";position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:var(--red)}
-@keyframes spin{to{transform:rotate(360deg)}}
+/* HERO */
+#hero{height:100svh;min-height:680px;overflow:hidden;isolation:isolate;display:flex;align-items:flex-end}
+.hero-media{position:absolute;inset:0;z-index:-1}
+.hero-media .im{position:absolute;inset:-4%;background-size:cover;background-position:center 60%}
+.hero-media .bw{filter:grayscale(1) contrast(1.15) brightness(.42)}
+.hero-media .col{filter:contrast(1.1) saturate(1.15) brightness(.85);-webkit-mask-image:radial-gradient(circle 300px at var(--mx,70%) var(--my,45%),#000 0%,rgba(0,0,0,.55) 45%,transparent 75%);mask-image:radial-gradient(circle 300px at var(--mx,70%) var(--my,45%),#000 0%,rgba(0,0,0,.55) 45%,transparent 75%)}
+.hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.7) 0%,rgba(11,11,11,0) 30%,rgba(11,11,11,.35) 60%,var(--bg) 100%),linear-gradient(90deg,rgba(11,11,11,.85) 0%,rgba(11,11,11,0) 60%)}
+.hero-lines{position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:radial-gradient(ellipse at 30% 70%,#000,transparent 70%);mask-image:radial-gradient(ellipse at 30% 70%,#000,transparent 70%)}
+.hero-beam{position:absolute;z-index:-1;left:-10%;top:58%;width:120%;height:2px;background:linear-gradient(90deg,transparent,var(--red) 50%,transparent);transform:rotate(-8deg);filter:drop-shadow(0 0 18px var(--red));opacity:.75}
+.hero-in{width:100%;padding-bottom:clamp(30px,6vh,70px)}
+.hero-top{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 16px 0 12px;border-radius:100px;font-size:13px;font-weight:700}
+.dot{width:9px;height:9px;border-radius:50%;background:#2fd36d;box-shadow:0 0 0 0 rgba(47,211,109,.7);animation:pulse 1.8s infinite}
+.dot.off{background:#777;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(47,211,109,0)}100%{box-shadow:0 0 0 0 rgba(47,211,109,0)}}
+.stars{color:#ffc93c;letter-spacing:1px}
+.hero-h{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(64px,min(13.5vw,21vh),240px);line-height:.8;letter-spacing:-.01em}
+.hero-h .ln{display:block;overflow:hidden;padding:.16em 0 .02em;margin-top:-.16em}
+.hero-h .ln>span{display:inline-block}
+.hero-h .r{color:var(--red)}
+.hero-h .o{color:transparent;-webkit-text-stroke:2px #fff}
+.hero-row{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px;margin-top:34px}
+.hero-row p{max-width:520px;color:#cfcfcf;font-size:clamp(16px,1.3vw,19px)}
+.hero-row p b{color:#fff}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-info{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(30px,5vh,56px);border-radius:20px;overflow:hidden}
+.hero-info div{padding:18px 22px;border-right:1px solid var(--line)}
+.hero-info div:last-child{border-right:0}
+.hero-info small{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-weight:800}
+.hero-info strong{font-family:var(--disp);font-size:clamp(24px,2.2vw,32px);font-weight:800;line-height:1.1}
+.hero-info strong em{font-style:normal;color:var(--red)}
+@media(max-width:760px){#hero{height:auto;min-height:100svh;padding-top:104px}.hero-h{font-size:17.5vw}.hero-info strong{font-size:22px}.hero-info div{padding:14px 16px}}
+@media(max-width:860px){.hero-row{grid-template-columns:1fr}.hero-info{grid-template-columns:1fr 1fr}.hero-info div:nth-child(2){border-right:0}.hero-info div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 
-/* marquee */
-.marquee{background:var(--red);padding:20px 0;overflow:hidden;transform:rotate(-2deg) scale(1.04);margin:40px 0 10px}
-.marquee.dark{background:var(--dark);transform:rotate(1.5deg) scale(1.04);margin:-60px 0 0;position:relative;z-index:-1}
-.mq-track{display:flex;width:max-content}
-.mq-track span{font-family:var(--disp);font-size:clamp(30px,4vw,52px);line-height:1;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
-.mq-track span:after{content:"✦";font-size:.6em}
-.marquee.dark span{color:transparent;-webkit-text-stroke:1px #555}
+/* MANIFEST */
+#manifest{padding:clamp(110px,14vw,200px) 0 clamp(60px,8vw,110px)}
+.mf{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:clamp(40px,6vw,92px);line-height:.98;max-width:1250px}
+.mf .mw{color:rgba(255,255,255,.12);transition:color .2s}
+.mf .mw.on{color:#fff}
+.mf .mw.rr.on{color:var(--red)}
+.mf-foot{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:56px;flex-wrap:wrap}
+.sig{display:flex;align-items:center;gap:16px}
+.sig img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 15%;border:2px solid var(--red)}
+.sig b{display:block;font-size:17px}.sig span{color:var(--mut);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(70px,9vw,120px)}
+.stat{border-radius:var(--r);padding:30px 28px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.stat b{font-family:var(--disp);font-weight:900;font-size:clamp(64px,6.5vw,104px);line-height:.85;display:flex;align-items:flex-start;gap:4px}
+.stat b sup{font-size:.36em;color:var(--red);margin-top:.2em}
+.stat span{display:block;margin-top:14px;color:var(--mut);font-weight:600;font-size:14.5px}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
 
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stat{padding:clamp(30px,4vw,56px) 24px;border-right:1px solid var(--line)}
-.stat:last-child{border-right:0}
-.stat b{font-family:var(--disp);font-weight:400;font-size:clamp(60px,7vw,110px);line-height:.9;display:block}
-.stat b i{font-style:normal;color:var(--red)}
-.stat span{color:var(--grey);font-size:14px;font-weight:500}
-@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+/* SERVICES */
+#sluzby{padding-top:clamp(70px,9vw,120px);overflow:hidden}
+.sv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.sv-ctrl{display:flex;align-items:center;gap:18px;color:var(--mut);font-weight:700;font-size:14px}
+.sv-ctrl .num{font-family:var(--disp);font-size:44px;color:#fff;line-height:1}
+.sv-ctrl .num span{color:var(--mut);font-size:.55em}
+.sv-ctrl .pb{width:160px;height:3px;background:var(--line2);border-radius:3px;overflow:hidden}
+.sv-ctrl .pb i{display:block;height:100%;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
+.sv-pin{padding:50px 0 clamp(90px,10vw,140px)}
+.sv-track{display:flex;gap:20px;padding:0 var(--pad);width:max-content}
+.svc{width:clamp(300px,31vw,440px);height:clamp(460px,64vh,600px);border-radius:28px;overflow:hidden;position:relative;flex:none;background:var(--card);display:block}
+.svc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.85) contrast(1.15) brightness(.55);transform:scale(1.04);transition:transform 1.2s var(--ease),filter .7s}
+.svc:hover img{transform:scale(1.12);filter:grayscale(0) contrast(1.1) brightness(.6)}
+.svc .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.35) 0%,transparent 35%,rgba(11,11,11,.95) 100%)}
+.svc .tint{position:absolute;inset:0;background:radial-gradient(120% 80% at 0% 100%,rgba(247,37,31,.45),transparent 60%);mix-blend-mode:screen;opacity:.8}
+.svc .in{position:absolute;inset:0;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.svc .top{display:flex;justify-content:space-between;align-items:center}
+.svc .no{font-family:var(--disp);font-weight:900;font-size:64px;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.6)}
+.svc .ar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;transition:.5s var(--ease)}
+.svc:hover .ar{background:var(--red);border-color:var(--red);transform:rotate(-45deg)}
+.svc .ar svg{width:20px;height:20px}
+.svc h3{font-family:var(--disp);font-weight:900;font-size:clamp(46px,4vw,62px);line-height:.88;text-transform:uppercase}
+.svc p{color:#cfcfcf;font-size:15px;margin-top:12px;max-width:340px}
+.svc .tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.svc .tg span{font-size:12px;font-weight:700;padding:6px 11px;border-radius:100px;background:rgba(255,255,255,.1);backdrop-filter:blur(8px)}
+.svc.cta{background:var(--red);display:flex;flex-direction:column;justify-content:space-between;padding:32px}
+.svc.cta h3{font-size:clamp(54px,4.6vw,74px)}
+.svc.cta .pr{font-family:var(--disp);font-weight:900;font-size:120px;line-height:.8}
+.svc.cta .pr small{font-size:.3em}
+.svc.cta .btn{background:#0b0b0b;color:#fff;align-self:flex-start}
+@media(max-width:900px){.sv-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:none}.sv-track::-webkit-scrollbar{display:none}.svc{scroll-snap-align:center;width:82vw;height:520px}.sv-ctrl .pb{display:none}}
 
-/* about */
-.about{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,6vw,100px);align-items:center}
-.about-img{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
-.about-img img{width:100%;height:120%;object-fit:cover}
-.about-img .badge{position:absolute;left:22px;bottom:22px;background:var(--red);border-radius:14px;padding:16px 20px;font-weight:700;line-height:1.25}
-.about-img .badge b{font-family:var(--disp);font-weight:400;font-size:44px;display:block;line-height:1}
-blockquote.q{font-size:clamp(20px,2vw,28px);line-height:1.35;font-weight:600;margin:24px 0;position:relative;padding-left:26px;border-left:3px solid var(--red)}
-.q-auth{color:var(--grey);font-size:14px;margin-bottom:28px}
-.q-auth b{color:#fff}
-.ticks{list-style:none;display:grid;gap:12px;margin:26px 0 36px}
-.ticks li{display:flex;gap:12px;align-items:center;font-weight:500;color:#ddd}
-.ticks li:before{content:"";width:22px;height:22px;flex:none;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
-@media(max-width:900px){.about{grid-template-columns:1fr}}
+/* MACHINES */
+#stroje{background:var(--bg2)}
+.brandbar{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin:50px 0 60px}
+.bb-main{border-radius:28px;overflow:hidden;position:relative;min-height:380px}
+.bb-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.3) contrast(1.15) brightness(.6)}
+.bb-main .in{position:absolute;inset:0;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(0deg,rgba(11,11,11,.9),transparent 70%)}
+.bb-main h3{font-family:var(--disp);font-weight:900;font-size:clamp(46px,4.6vw,72px);line-height:.88;text-transform:uppercase}
+.bb-main p{color:#cfcfcf;max-width:440px;margin-top:10px}
+.bb-side{display:grid;grid-template-rows:1fr 1fr;gap:20px}
+.bb-card{border-radius:28px;padding:28px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}
+.bb-card b{font-family:var(--disp);font-weight:900;font-size:clamp(40px,3.6vw,56px);line-height:.9;text-transform:uppercase}
+.bb-card b em{font-style:normal;color:var(--red)}
+.bb-card p{color:var(--mut);font-size:15px}
+@media(max-width:900px){.brandbar{grid-template-columns:1fr}.bb-side{grid-template-rows:auto}}
+.ex{display:grid;grid-template-columns:300px 1fr;gap:clamp(24px,4vw,60px);align-items:start}
+.ex-nav{display:flex;flex-direction:column;gap:6px;position:sticky;top:110px}
+.ex-nav button{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:16px 20px;border-radius:16px;font-weight:800;font-size:16px;color:#bdbdbd;border:1px solid transparent;transition:.35s}
+.ex-nav button span{display:flex;align-items:center;gap:12px}
+.ex-nav button .ic{width:34px;height:34px;border-radius:10px;background:#1d1d1d;display:grid;place-items:center;font-size:16px;transition:.35s}
+.ex-nav button small{font-size:12px;font-weight:800;color:var(--mut);background:#1d1d1d;border-radius:100px;padding:3px 9px}
+.ex-nav button:hover{color:#fff;background:#151515}
+.ex-nav button.on{color:#fff;background:#181818;border-color:var(--line2)}
+.ex-nav button.on .ic{background:var(--red)}
+.ex-nav button.on small{background:rgba(247,37,31,.2);color:#fff}
+.ex-panel{display:grid;grid-template-columns:1fr 1fr;gap:20px;min-height:520px}
+.ex-photo{border-radius:28px;overflow:hidden;position:relative;min-height:420px;background:#111}
+.ex-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.1) saturate(.95) brightness(.85)}
+.ex-photo .cap{position:absolute;left:18px;bottom:18px;right:18px;padding:16px 18px;border-radius:18px}
+.ex-photo .cap b{font-family:var(--disp);font-size:34px;font-weight:900;text-transform:uppercase;line-height:1}
+.ex-photo .cap span{display:block;color:#cfcfcf;font-size:14px}
+.ex-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.ex-list li{display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:border-color .3s,transform .3s}
+.ex-list li:hover{border-color:rgba(247,37,31,.5);transform:translateX(4px)}
+.ex-list .n{font-family:var(--disp);font-weight:800;font-size:22px;color:var(--red);width:30px;flex:none}
+.ex-list .nm{flex:1;font-weight:700;font-size:15.5px;line-height:1.3}
+.ex-list .nm small{display:block;color:var(--mut);font-weight:600;font-size:13px}
+.ex-list .br{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:100px;background:#222;color:#cfcfcf;white-space:nowrap}
+.ex-list .br.hs{background:rgba(247,37,31,.15);color:#ff6a64}
+.ex-note{color:var(--mut);font-size:13.5px;margin-top:14px}
+@media(max-width:1000px){.ex{grid-template-columns:1fr}.ex-nav{position:relative;top:0;flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:0 var(--pad)}.ex-nav::-webkit-scrollbar{display:none}.ex-nav button{flex:none;padding:12px 16px}.ex-nav button small{display:none}.ex-panel{grid-template-columns:1fr}.ex-photo{min-height:300px}}
 
-/* services horizontal */
-#sluzby{overflow:hidden;padding-top:clamp(90px,12vw,170px)}
-.svc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:50px}
-.svc-track{display:flex;gap:22px;padding:0 var(--pad);width:max-content}
-.svc{width:clamp(290px,30vw,420px);height:clamp(420px,58vh,560px);border-radius:var(--r);overflow:hidden;position:relative;flex:none;background:var(--card)}
-.svc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.6) brightness(.55);transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .6s}
-.svc:hover img{transform:scale(1.08);filter:grayscale(0) brightness(.6)}
-.svc .in{position:absolute;inset:0;padding:28px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.85))}
-.svc .n{font-family:var(--disp);font-size:24px;color:var(--red)}
-.svc h3{font-family:var(--disp);font-weight:400;font-size:clamp(40px,3.6vw,56px);line-height:.92;text-transform:uppercase}
-.svc p{color:#cfcfcf;font-size:15px;margin-top:10px;max-width:340px}
-.svc .arr{position:absolute;right:24px;top:24px;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;transition:.4s}
-.svc:hover .arr{background:var(--red);border-color:var(--red);transform:rotate(-45deg)}
-@media(max-width:900px){.svc-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:20px}.svc{scroll-snap-align:start}}
+/* PRICING */
+.pc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.seg{display:inline-flex;padding:5px;border-radius:100px;position:relative}
+.seg button{position:relative;z-index:1;height:46px;padding:0 22px;font-weight:800;font-size:14px;color:#aaa;border-radius:100px;transition:color .3s}
+.seg button.on{color:#fff}
+.seg .pill{position:absolute;top:5px;bottom:5px;left:5px;border-radius:100px;background:var(--red);transition:all .55s var(--ease);box-shadow:0 6px 24px -6px rgba(247,37,31,.8)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:54px}
+.pc{border-radius:28px;padding:34px 30px 30px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.pc h4{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:800}
+.pc .pr{font-family:var(--disp);font-weight:900;font-size:clamp(84px,7.4vw,120px);line-height:.85;margin:22px 0 6px;display:flex;align-items:flex-start;gap:6px}
+.pc .pr small{font-family:var(--sans);font-size:17px;font-weight:800;margin-top:12px;color:#ddd}
+.pc .sub{color:var(--mut);font-size:14px;font-weight:600}
+.pc .sub b{color:#36d877}
+.pc ul{list-style:none;margin:26px 0 30px;display:grid;gap:12px;flex:1}
+.pc li{display:flex;gap:12px;font-size:15px;color:#d0d0d0;align-items:flex-start}
+.pc li:before{content:"";width:20px;height:20px;flex:none;margin-top:2px;border-radius:50%;background:rgba(247,37,31,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F7251F' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+.pc.feat{background:radial-gradient(120% 80% at 100% 0%,rgba(247,37,31,.35),transparent 55%),linear-gradient(180deg,#1c0c0b,#120808);border-color:rgba(247,37,31,.5);transform:translateY(-14px)}
+.pc .badge{align-self:flex-start;margin-bottom:18px;font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:100px;background:var(--red)}
+@media(max-width:1000px){.pgrid{grid-template-columns:1fr}.pc.feat{transform:none}}
+.pmore{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:18px}
+.plist{border-radius:28px;padding:10px 30px;background:var(--card);border:1px solid var(--line)}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:19px 0;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.prow span{font-weight:700}.prow span small{display:block;color:var(--mut);font-weight:600;font-size:13px}
+.prow b{font-family:var(--disp);font-weight:800;font-size:32px;white-space:nowrap}
+.calc{border-radius:28px;padding:30px;position:relative;overflow:hidden;background:linear-gradient(160deg,#1a1a1a,#121212);border:1px solid var(--line)}
+.calc:before{content:"";position:absolute;width:320px;height:320px;right:-120px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(247,37,31,.35),transparent 70%)}
+.calc h4{font-family:var(--disp);font-weight:900;font-size:40px;text-transform:uppercase;line-height:.95;position:relative}
+.calc p.q{color:var(--mut);font-size:14.5px;margin:8px 0 24px;position:relative}
+.calc .val{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;position:relative}
+.calc .val b{font-family:var(--disp);font-size:56px;line-height:1;color:var(--red)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--red) var(--p,40%),#2a2a2a var(--p,40%));margin:14px 0 26px;position:relative}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid var(--red);cursor:grab;box-shadow:0 0 0 6px rgba(247,37,31,.2)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:6px solid var(--red);cursor:grab}
+.rec{position:relative;border-radius:18px;padding:18px 20px;background:rgba(247,37,31,.1);border:1px solid rgba(247,37,31,.35)}
+.rec small{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#ff7b75}
+.rec b{display:block;font-size:20px;margin:4px 0 2px}
+.rec span{color:#cfcfcf;font-size:14px}
+.pnote{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;color:var(--mut);font-size:13.5px;font-weight:600}
+.pnote span:before{content:"✦ ";color:var(--red)}
+@media(max-width:1000px){.pmore{grid-template-columns:1fr}}
 
-/* machines */
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:36px 0 40px}
-.tab{padding:11px 22px;border-radius:100px;border:1px solid var(--line);font-weight:600;font-size:14px;color:#cfcfcf;transition:.3s}
-.tab:hover{border-color:#555;color:#fff}
-.tab.on{background:var(--red);border-color:var(--red);color:#fff}
-.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.mach{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s}
-.mach:hover{transform:translateY(-8px);border-color:rgba(247,37,31,.6)}
-.mach .ph{aspect-ratio:16/11;overflow:hidden;position:relative}
-.mach .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1);filter:grayscale(.2)}
-.mach:hover .ph img{transform:scale(1.07)}
-.mach .brand{position:absolute;top:14px;left:14px;background:rgba(10,10,10,.75);backdrop-filter:blur(6px);padding:6px 12px;border-radius:100px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.mach .bd{padding:22px 24px 26px}
-.mach h4{font-size:20px;font-weight:800;margin-bottom:6px}
-.mach p{color:var(--grey);font-size:14.5px}
-.mach .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.mach .tags span{font-size:12px;font-weight:600;padding:5px 11px;border-radius:100px;background:#252525;color:#cfcfcf}
-.mach.hidden{display:none}
-@media(max-width:1000px){.mgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:640px){.mgrid{grid-template-columns:1fr}}
-.brands{display:flex;justify-content:center;gap:clamp(30px,6vw,90px);flex-wrap:wrap;margin-top:70px;padding-top:50px;border-top:1px solid var(--line)}
-.brands span{font-family:var(--disp);font-size:clamp(28px,3vw,42px);color:#3d3d3d;letter-spacing:.04em;transition:color .3s}
-.brands span:hover{color:#fff}
+/* BAR */
+#bar{background:var(--bg2)}
+.bar-g{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:start}
+.bar-ph{border-radius:28px;overflow:hidden;position:relative;aspect-ratio:4/5}
+.bar-ph img{width:100%;height:100%;object-fit:cover;filter:contrast(1.1) brightness(.8)}
+.bar-ph .cap{position:absolute;left:18px;right:18px;bottom:18px;padding:18px 20px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.bar-ph .cap b{font-family:var(--disp);font-size:28px;font-weight:900;text-transform:uppercase;line-height:1}
+.bar-ph .cap span{color:#cfcfcf;font-size:13.5px}
+.bar-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:30px 0 22px}
+.bar-tabs button{height:42px;padding:0 18px;border-radius:100px;font-weight:800;font-size:14px;color:#bbb;border:1px solid var(--line2);transition:.3s}
+.bar-tabs button:hover{color:#fff;border-color:#555}
+.bar-tabs button.on{background:#fff;color:#0b0b0b;border-color:#fff}
+.menu-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 34px}
+.menu-list li{display:flex;align-items:baseline;gap:10px;padding:13px 0;border-bottom:1px dashed rgba(255,255,255,.1)}
+.menu-list .nm{font-weight:700;font-size:15.5px}
+.menu-list .nm small{display:block;font-size:11.5px;color:var(--red);font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.menu-list .lead2{flex:1;border-bottom:2px dotted rgba(255,255,255,.12);transform:translateY(-4px)}
+.menu-list .pp{font-family:var(--disp);font-weight:800;font-size:24px;white-space:nowrap}
+.menu-list .pp small{font-family:var(--sans);font-size:12px;color:var(--mut);font-weight:700}
+.bar-foot{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+.bar-foot span{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:100px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700;color:#cfcfcf}
+@media(max-width:1000px){.bar-g{grid-template-columns:1fr}.bar-ph{aspect-ratio:16/11}}
+@media(max-width:600px){.menu-list{grid-template-columns:1fr}}
 
-/* pricing */
-#cenik{background:var(--ink)}
-.p-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
-.switch{display:inline-flex;background:#1f1f1f;border:1px solid var(--line);border-radius:100px;padding:5px;position:relative}
-.switch button{position:relative;z-index:1;padding:11px 22px;font-weight:700;font-size:14px;border-radius:100px;color:#aaa;transition:color .3s}
-.switch button.on{color:#fff}
-.switch .pill{position:absolute;top:5px;bottom:5px;left:5px;background:var(--red);border-radius:100px;transition:all .5s cubic-bezier(.7,0,.2,1)}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px;align-items:stretch}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px 30px;display:flex;flex-direction:column;position:relative;overflow:hidden}
-.pc.feat{background:linear-gradient(160deg,#2a0c0b,#140606 60%);border-color:rgba(247,37,31,.55)}
-.pc .pop{position:absolute;top:0;right:26px;border-radius:0 0 10px 10px!important;background:var(--red);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:100px}
-.pc h4{margin-top:14px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:700}
-.pc .pr{font-family:var(--disp);font-size:clamp(70px,6vw,96px);line-height:1;margin:18px 0 4px;display:flex;align-items:flex-start;gap:8px}
-.pc .pr small{font-family:var(--sans);font-size:18px;font-weight:700;margin-top:14px;color:#ddd}
-.pc .per{color:var(--grey);font-size:14px;min-height:22px}
-.pc .per b{color:#2bd46b}
-.pc ul{list-style:none;margin:26px 0 30px;display:grid;gap:10px;flex:1}
-.pc li{font-size:15px;color:#cfcfcf;display:flex;gap:10px}
-.pc li:before{content:"→";color:var(--red);font-weight:800}
-.pc .btn{justify-content:center}
-.plist{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:0 50px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 34px}
-.prow{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);gap:20px}
-.prow:nth-last-child(-n+2){border-bottom:0}
-.prow span{font-weight:600}
-.prow span small{display:block;color:var(--grey);font-weight:500;font-size:13px}
-.prow b{font-family:var(--disp);font-size:34px;font-weight:400;white-space:nowrap}
-.pnote{display:flex;gap:24px;flex-wrap:wrap;margin-top:22px;color:var(--grey);font-size:14px}
-.pnote span{display:flex;align-items:center;gap:8px}
-.pnote span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
-@media(max-width:1000px){.pgrid{grid-template-columns:1fr}.plist{grid-template-columns:1fr}.prow:nth-last-child(2){border-bottom:1px solid var(--line)}}
+/* TRAINERS */
+.tr-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(30px,5vw,80px);align-items:center;margin-top:30px}
+.tr-pick{display:flex;flex-direction:column;gap:0;margin-top:30px;border-top:1px solid var(--line)}
+.tr-pick button{display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;padding:24px 0;border-bottom:1px solid var(--line);transition:.4s}
+.tr-pick .nm{font-family:var(--disp);font-weight:900;font-size:clamp(44px,5vw,78px);line-height:.92;text-transform:uppercase;color:rgba(255,255,255,.2);transition:color .4s}
+.tr-pick .rl{font-size:13px;font-weight:800;color:var(--mut);letter-spacing:.08em;text-transform:uppercase;text-align:right}
+.tr-pick button.on .nm,.tr-pick button:hover .nm{color:#fff}
+.tr-pick button.on .rl{color:var(--red)}
+.tr-card{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:4/5;min-height:560px;width:100%;background:#111}
+.tr-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:opacity .6s,transform 1.4s var(--ease)}
+.tr-card img.off{opacity:0;transform:scale(1.08)}
+.tr-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(11,11,11,.92) 100%);pointer-events:none}
+.tr-info{position:absolute;left:20px;right:20px;bottom:20px;z-index:1;border-radius:22px;padding:22px 24px}
+.tr-info q{display:block;font-size:17px;font-weight:600;line-height:1.45;quotes:"„" "“"}
+.tr-info .chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px}
+.tr-info .chips span{font-size:12px;font-weight:700;padding:6px 11px;border-radius:100px;background:rgba(255,255,255,.1)}
+.tr-p{display:none}.tr-p.on{display:block}
+.trophy{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:clamp(60px,8vw,100px)}
+.tp{border-radius:20px;padding:22px 20px;background:var(--card);border:1px solid var(--line)}
+.tp b{font-family:var(--disp);font-weight:900;font-size:46px;line-height:.9;color:var(--red);display:block}
+.tp span{font-weight:700;font-size:14.5px;display:block;margin-top:8px;line-height:1.35}
+@media(max-width:1000px){.tr-g{grid-template-columns:1fr}.trophy{grid-template-columns:1fr 1fr}}
 
-/* shop */
-.shop{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,80px)}
-.shop-img{border-radius:var(--r);overflow:hidden;position:sticky;top:110px;height:fit-content}
-.shop-img img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.shop-img .cap{position:absolute;left:0;right:0;bottom:0;padding:26px;background:linear-gradient(transparent,rgba(0,0,0,.9))}
-.shop-img .cap b{font-family:var(--disp);font-size:40px;font-weight:400;line-height:1}
-.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.prod{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;display:flex;flex-direction:column;gap:6px;transition:border-color .3s,transform .4s;min-height:140px}
-.prod:hover{border-color:rgba(247,37,31,.6);transform:translateY(-4px)}
-.prod .cat{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
-.prod h5{font-size:17px;font-weight:800;line-height:1.2;flex:1}
-.prod .pp{font-family:var(--disp);font-size:30px;line-height:1}
-.prod .pp small{font-family:var(--sans);font-size:13px;color:var(--grey);font-weight:600}
-.prod.hidden{display:none}
-@media(max-width:1000px){.shop{grid-template-columns:1fr}.shop-img{position:relative;top:0}.shop-img img{aspect-ratio:16/10}}
-@media(max-width:560px){.prod-grid{grid-template-columns:1fr 1fr}}
+/* REVIEWS */
+#recenze{overflow:hidden;background:#0d0606}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none}
+.b1{width:560px;height:560px;background:#F7251F;left:-160px;top:60px;animation:fl1 16s ease-in-out infinite alternate}
+.b2{width:460px;height:460px;background:#ff7a1a;right:-120px;bottom:40px;opacity:.28;animation:fl2 19s ease-in-out infinite alternate}
+.b3{width:380px;height:380px;background:#8a0d0a;left:45%;top:30%;animation:fl1 22s ease-in-out infinite alternate-reverse}
+@keyframes fl1{to{transform:translate(160px,90px) scale(1.15)}}
+@keyframes fl2{to{transform:translate(-140px,-120px) scale(.9)}}
+.rv-head{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;position:relative;z-index:1}
+.score{border-radius:28px;padding:26px 30px;display:flex;gap:22px;align-items:center}
+.score b{font-family:var(--disp);font-weight:900;font-size:96px;line-height:.8}
+.score .st{font-size:22px}
+.score span{display:block;color:#d8d8d8;font-size:14px;font-weight:600}
+.g-logo{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;margin-top:8px;color:#fff}
+.rv-rows{position:relative;z-index:1;margin-top:60px;display:flex;flex-direction:column;gap:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.rv-row{display:flex;gap:18px;width:max-content}
+.rv{width:380px;flex:none;border-radius:24px;padding:24px 26px;display:flex;flex-direction:column;gap:14px}
+.rv .hd{display:flex;align-items:center;gap:12px}
+.rv .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;background:linear-gradient(135deg,var(--red),#7a0a07);flex:none}
+.rv .hd b{display:block;font-size:15px}
+.rv .hd small{color:#bdbdbd;font-size:12.5px;font-weight:600}
+.rv .st{margin-left:auto;color:#ffc93c;font-size:14px;letter-spacing:1px}
+.rv p{font-size:15px;line-height:1.55;color:#ececec}
+.rv-cta{position:relative;z-index:1;display:flex;gap:12px;flex-wrap:wrap;margin-top:50px;justify-content:center}
+@media(max-width:860px){.rv-head{grid-template-columns:1fr}.rv{width:300px}}
 
-/* trainers */
-.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:50px}
-.tr{position:relative;border-radius:24px;overflow:hidden;background:var(--card);min-height:640px;display:flex;align-items:flex-end}
-.tr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.tr:hover img{transform:scale(1.05)}
-.tr:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(10,10,10,.96) 85%)}
-.tr .bd{position:relative;z-index:1;padding:clamp(24px,3vw,40px)}
-.tr .role{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
-.tr h3{font-family:var(--disp);font-weight:400;font-size:clamp(54px,5.5vw,86px);line-height:.9;margin:8px 0 12px}
-.tr p{color:#cfcfcf;max-width:480px;font-size:15.5px}
-.tr .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
-.tr .chips span{font-size:12.5px;font-weight:600;padding:6px 12px;border:1px solid rgba(255,255,255,.18);border-radius:100px;background:rgba(0,0,0,.35)}
-@media(max-width:900px){.tgrid{grid-template-columns:1fr}.tr{min-height:560px}}
-.timeline{margin-top:80px;display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--line);position:relative}
-.timeline .tl-fill{position:absolute;top:-1px;left:0;height:2px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
-.tl{padding:26px 18px 0 0;position:relative}
-.tl:before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--black);border:2px solid var(--red)}
-.tl b{font-family:var(--disp);font-size:42px;font-weight:400;line-height:1;color:var(--red);display:block}
-.tl span{font-weight:600;font-size:15px}
-@media(max-width:900px){.timeline{grid-template-columns:1fr 1fr;row-gap:30px}}
-
-/* reviews */
-#recenze{background:var(--red);color:#fff;overflow:hidden}
-#recenze .eyebrow{color:#fff}#recenze .eyebrow:before{background:#fff}
-.rv{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:center}
-.rv-big{font-family:var(--disp);font-size:clamp(46px,5.4vw,84px);line-height:.95;text-transform:uppercase}
-.rv-card{background:var(--black);border-radius:24px;padding:clamp(28px,3.5vw,48px);position:relative}
-.rv-card .qm{font-family:var(--disp);font-size:140px;line-height:.6;color:var(--red);height:60px}
-.rv-card p{font-size:clamp(18px,1.6vw,22px);line-height:1.5;font-weight:500;margin:10px 0 26px}
-.rv-who{display:flex;align-items:center;gap:14px}
-.rv-who .av{width:50px;height:50px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-weight:800}
-.rv-who small{display:block;color:var(--grey)}
-.stars{color:#ffc83d;letter-spacing:3px;font-size:18px;margin-bottom:6px}
-.rv-dots{display:flex;gap:8px;margin-top:26px}
-.rv-dots button{width:34px;height:4px;border-radius:4px;background:#333;transition:.3s}
-.rv-dots button.on{background:var(--red);width:54px}
-.rv-slide{display:none}.rv-slide.on{display:block}
-.rv-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
-.rv-actions .btn-red{background:#fff;color:var(--black)}
-.rv-actions .btn-red:after{background:var(--black)}
-.rv-actions .btn-red:hover{color:#fff}
-@media(max-width:900px){.rv{grid-template-columns:1fr}}
-
-/* gallery */
-.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:14px;margin-top:50px}
-.gal a{border-radius:14px;overflow:hidden;position:relative}
-.gal a:nth-child(1){grid-column:span 2;grid-row:span 2}
-.gal a:nth-child(6){grid-column:span 2}
-.gal img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s;filter:grayscale(.5)}
-.gal a:hover img{transform:scale(1.07);filter:none}
-@media(max-width:800px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.gal a:nth-child(6){grid-column:span 1}}
-#lb{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:40px}
+/* GALLERY */
+.gal-wrap{position:relative;margin-top:60px}
+.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.gi{position:relative;border-radius:26px;overflow:hidden;cursor:zoom-in;background:#111}
+.gi img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.75);transform:scale(1.15);transition:filter .7s,transform 1.2s var(--ease)}
+.gi:hover img{filter:grayscale(0) contrast(1.08) brightness(.9);transform:scale(1.05)}
+.gi .lbl{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:100px;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.gi .lbl i{width:7px;height:7px;border-radius:50%;background:var(--red)}
+.gi:after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,rgba(247,37,31,.35),transparent 40%);mix-blend-mode:screen;opacity:0;transition:opacity .6s}
+.gi:hover:after{opacity:1}
+.g1{grid-column:span 7;height:520px}.g2{grid-column:span 5;height:520px}
+.g3{grid-column:span 4;height:380px}.g4{grid-column:span 4;height:380px}.g5{grid-column:span 4;height:380px}
+.g6{grid-column:span 5;height:440px}.g7{grid-column:span 7;height:440px}
+.gal-tape{position:absolute;left:-5%;right:-5%;top:50%;height:58px;background:var(--red);transform:translateY(-50%) rotate(-4deg);display:flex;align-items:center;overflow:hidden;z-index:2;box-shadow:0 20px 50px -10px rgba(0,0,0,.7);pointer-events:none}
+.gal-tape .tt{display:flex;width:max-content}
+.gal-tape span{font-family:var(--disp);font-weight:900;font-size:30px;text-transform:uppercase;padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:44px}
+.gal-tape span:after{content:"";width:10px;height:10px;background:#0b0b0b;transform:rotate(45deg)}
+@media(max-width:860px){.gal{grid-template-columns:1fr 1fr}.gi{grid-column:span 1!important;height:220px!important}.g1,.g7{grid-column:span 2!important;height:280px!important}}
+#lb{position:fixed;inset:0;z-index:500;background:rgba(5,5,5,.94);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:30px}
 #lb.on{display:flex}
-#lb img{max-height:86vh;border-radius:12px}
-#lb button{position:absolute;color:#fff;font-size:30px;width:56px;height:56px;border-radius:50%;border:1px solid #444}
-#lb .x{top:24px;right:24px}#lb .pv{left:24px}#lb .nx{right:24px}
+#lb img{max-width:100%;max-height:84vh;border-radius:18px}
+#lb button{position:absolute;width:54px;height:54px;border-radius:50%;font-size:26px;display:grid;place-items:center}
+#lb .x{top:22px;right:22px}#lb .pv{left:22px;top:50%}#lb .nx{right:22px;top:50%}
 
-/* contact */
-.ct{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px)}
-.ct-info{display:grid;gap:14px;margin-top:34px}
-.ci{display:flex;gap:18px;align-items:flex-start;padding:22px 24px;background:var(--card);border:1px solid var(--line);border-radius:16px;transition:border-color .3s}
-a.ci:hover{border-color:var(--red)}
-.ci .ic{width:46px;height:46px;flex:none;border-radius:12px;background:rgba(247,37,31,.12);color:var(--red);display:grid;place-items:center}
-.ci .ic svg{width:22px;height:22px}
-.ci small{display:block;color:var(--grey);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
-.ci b{font-size:17px}
-.hours{width:100%;border-collapse:collapse;margin-top:4px}
-.hours td{padding:5px 0;font-size:15px;color:#cfcfcf}
-.hours td:last-child{text-align:right;font-weight:700;color:#fff}
-.hours tr.today td{color:var(--red)}
-.map{border-radius:20px;overflow:hidden;border:1px solid var(--line);height:300px;margin-bottom:20px;filter:grayscale(1) invert(.92) contrast(.9)}
-.map iframe{width:100%;height:100%;border:0}
-form.f{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px;display:grid;gap:14px}
-.f h4{font-family:var(--disp);font-size:40px;font-weight:400;line-height:1}
-.f .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.f input,.f textarea,.f select{width:100%;background:#121212;border:1px solid #2a2a2a;border-radius:12px;padding:15px 16px;color:#fff;font:inherit;font-size:15px;transition:border-color .3s}
-.f input:focus,.f textarea:focus,.f select:focus{outline:0;border-color:var(--red)}
+/* CONTACT */
+#kontakt{padding-top:clamp(80px,10vw,130px)}
+.ct-map{position:relative;border-radius:32px;overflow:hidden;height:min(78vh,720px);min-height:600px;margin-top:50px;border:1px solid var(--line)}
+.ct-map iframe{position:absolute;top:0;left:0;width:130%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(.88) brightness(.95)}
+.ct-map .pin{position:absolute;left:65%;top:50%;transform:translate(-50%,-100%);pointer-events:none;z-index:1}
+.ct-map .pin .pp{width:64px;height:64px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--red);display:grid;place-items:center;box-shadow:0 10px 30px rgba(247,37,31,.6)}
+.ct-map .pin .pp span{transform:rotate(45deg);font-family:var(--disp);font-weight:900;font-size:30px}
+.ct-map .pin:after{content:"";position:absolute;left:50%;bottom:-14px;width:80px;height:20px;transform:translateX(-50%);border-radius:50%;background:rgba(247,37,31,.4);animation:ring 2s infinite}
+@keyframes ring{from{transform:translateX(-50%) scale(.4);opacity:1}to{transform:translateX(-50%) scale(1.6);opacity:0}}
+.ct-card{position:absolute;left:24px;top:24px;bottom:24px;width:min(440px,calc(100% - 48px));border-radius:26px;padding:28px;display:flex;flex-direction:column;gap:16px;overflow:auto;background:linear-gradient(160deg,rgba(18,18,18,.82),rgba(14,14,14,.72))}
+.ct-card h3{font-family:var(--disp);font-weight:900;font-size:44px;line-height:.9;text-transform:uppercase}
+.ct-card .adr{font-size:16px;font-weight:700}
+.ct-card .adr small{display:block;color:var(--mut);font-weight:600;font-size:13.5px;margin-top:4px}
+.nav-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.nav-btns a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:74px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line2);font-size:12.5px;font-weight:800;transition:.3s}
+.nav-btns a:hover{border-color:var(--red);background:rgba(247,37,31,.12)}
+.nav-btns a svg{width:22px;height:22px}
+.nav-btns a.main{grid-column:span 3;flex-direction:row;height:56px;background:var(--red);border-color:var(--red);font-size:15px;box-shadow:0 10px 30px -10px rgba(247,37,31,.8)}
+.nav-btns a.main:hover{background:#ff3a33}
+.dist{font-size:13.5px;color:#cfcfcf;font-weight:600;min-height:20px}
+.hrs{width:100%;border-collapse:collapse}
+.hrs td{padding:6px 0;font-size:14.5px;color:#bdbdbd;border-bottom:1px solid rgba(255,255,255,.06)}
+.hrs td:last-child{text-align:right;font-weight:800;color:#fff}
+.hrs tr.today td{color:var(--red)}
+.hrs tr.today td:first-child:after{content:" • dnes";font-size:12px;font-weight:800}
+.ct-row{display:flex;gap:8px}
+.ct-row a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line2);font-weight:800;font-size:14px;transition:.3s}
+.ct-row a:hover{border-color:var(--red)}
+.ct-row svg{width:17px;height:17px}
+@media(max-width:760px){.ct-map{height:auto;min-height:0;display:flex;flex-direction:column}.ct-map iframe{position:relative;height:320px;width:100%}.ct-map .pin{left:50%;top:160px}.ct-card{position:relative;inset:auto;width:auto;margin:0;border-radius:0}}
+.ct-form{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,5vw,70px);margin-top:clamp(70px,9vw,120px);align-items:start}
+.f{border-radius:28px;padding:30px;background:var(--card);border:1px solid var(--line);display:grid;gap:12px}
+.f .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f input,.f textarea{width:100%;background:#0f0f0f;border:1px solid #262626;border-radius:14px;padding:16px;color:#fff;font:inherit;font-size:15px;transition:border-color .3s}
+.f input:focus,.f textarea:focus{outline:0;border-color:var(--red)}
 .f textarea{min-height:110px;resize:vertical}
-.chk{display:flex;gap:8px;flex-wrap:wrap}
-.chk label{cursor:pointer}
+.chk{display:flex;gap:6px;flex-wrap:wrap}
 .chk input{display:none}
-.chk span{display:block;padding:9px 15px;border-radius:100px;border:1px solid #2f2f2f;font-size:13.5px;font-weight:600;color:#bbb;transition:.25s}
+.chk span{display:block;padding:10px 15px;border-radius:100px;border:1px solid #2c2c2c;font-size:13.5px;font-weight:700;color:#bbb;cursor:pointer;transition:.25s}
 .chk input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
-.f .btn{justify-content:center}
-.f .ok{display:none;color:#2bd46b;font-weight:600}
-@media(max-width:900px){.ct{grid-template-columns:1fr}.f .row{grid-template-columns:1fr}}
+.f .ok{display:none;color:#36d877;font-weight:700;font-size:14px}
+@media(max-width:900px){.ct-form{grid-template-columns:1fr}.f .row{grid-template-columns:1fr}}
 
-/* cta + footer */
-.bigcta{text-align:center;padding:clamp(100px,14vw,200px) 0;overflow:hidden}
-.bigcta h2{font-family:var(--disp);font-weight:400;font-size:clamp(80px,17vw,280px);line-height:.82;text-transform:uppercase}
-.bigcta h2 .out{color:transparent;-webkit-text-stroke:2px var(--red)}
-.bigcta .btn{margin-top:40px}
-footer{border-top:1px solid var(--line);padding:60px 0 30px;color:var(--grey);font-size:14px}
-.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
-.ft h6{color:#fff;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}
-.ft a{display:block;padding:3px 0;transition:color .3s}
-.ft a:hover{color:var(--red)}
-.soc{display:flex;gap:10px;margin-top:18px}
-.soc a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.3s}
+/* FINAL */
+.final{position:relative;overflow:hidden;padding:clamp(110px,14vw,200px) 0;text-align:center}
+.final .big{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(90px,19vw,330px);line-height:.78;letter-spacing:-.01em}
+.final .big .o{color:transparent;-webkit-text-stroke:2px var(--red)}
+.final p{color:#bdbdbd;margin:30px auto 34px;max-width:520px;font-size:18px}
+footer{border-top:1px solid var(--line);padding:70px 0 30px;color:var(--mut);font-size:14px}
+.ft{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+.ft h6{color:#fff;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
+.ft a{display:block;padding:4px 0;transition:color .3s}.ft a:hover{color:#fff}
+.ft .logo{height:54px;margin-bottom:18px}
+.soc{display:flex;gap:8px;margin-top:20px}
+.soc a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;padding:0;transition:.3s}
 .soc a:hover{background:var(--red);border-color:var(--red);color:#fff}
 .soc svg{width:18px;height:18px}
-.fb{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:50px;padding-top:24px;border-top:1px solid var(--line);font-size:13px}
+.fb{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:13px}
 @media(max-width:900px){.ft{grid-template-columns:1fr 1fr}}
-
-.rv-up{opacity:0;transform:translateY(50px)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv-up{opacity:1;transform:none}}
+#totop{position:fixed;right:22px;bottom:22px;z-index:120;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;opacity:0;transform:translateY(20px);transition:.4s;pointer-events:none}
+#totop.on{opacity:1;transform:none;pointer-events:auto}
+#totop svg{width:20px;height:20px}
+#totop .ring{position:absolute;inset:0;transform:rotate(-90deg)}
+#totop .ring circle{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:157;stroke-dashoffset:157}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.up{opacity:1;transform:none}}
 </style>
 </head>
 <body class="loading">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ff-fig" viewBox="0 0 1167 638"><path d="M52 629C49 627 48 624 49 620C51 616 53 615 61 615C72 615 76 612 79 603C79 600 81 596 83 595C84 593 87 590 88 587C90 585 91 583 92 583C93 583 94 582 94 580C105 556 106 550 104 527C103 507 101 498 99 492C98 489 96 482 95 476C94 468 93 463 91 459C90 456 88 452 88 450C87 447 86 443 84 440C82 438 81 433 80 430C79 428 77 422 75 419C73 415 71 411 71 410C71 409 70 406 68 403C65 400 64 396 62 386C61 378 60 371 59 368C57 362 56 347 56 336C56 326 55 323 51 317C50 315 48 310 47 305C45 294 39 281 35 276C33 275 32 272 32 270C31 268 29 264 28 261C26 258 24 253 24 250C23 246 22 239 20 234C18 228 17 222 16 212C15 203 14 196 13 190C7 171 7 157 12 145C14 141 16 137 16 136C16 136 17 134 19 132C20 130 22 126 24 122C26 119 27 116 28 116C28 115 30 112 31 109C32 106 34 103 35 102C36 100 38 97 39 95C41 90 45 86 54 77C62 68 67 64 80 56C84 54 90 48 97 41C118 19 121 17 135 13L146 8L182 8C214 8 220 9 227 10C232 11 239 13 244 13C260 15 261 22 244 23C241 24 236 25 235 26L233 27L236 31C239 33 239 34 238 35C236 37 233 37 229 35C227 35 220 33 214 31C196 28 192 30 197 41C200 48 202 58 202 59C201 61 200 61 198 61C195 61 194 60 192 56C188 49 187 49 183 52C179 55 177 55 173 51C171 49 169 48 169 48C159 47 140 47 138 48C135 50 128 59 126 65C125 68 123 72 122 72C121 73 119 77 118 79C117 82 116 86 114 88C113 89 111 93 110 97C110 100 108 104 106 106C105 108 103 111 103 114C102 116 101 119 99 121C97 123 95 127 94 129C93 132 91 134 91 135C90 136 88 138 87 141C86 143 82 149 78 153C66 166 66 175 78 176C83 177 92 182 97 186C102 191 109 203 110 208C113 221 113 221 120 226C125 229 129 231 131 231C133 232 137 234 139 236C141 237 144 239 145 239C145 239 148 240 150 242C156 248 162 252 164 252C165 252 168 251 170 249C176 245 177 240 175 230C175 225 174 219 174 216C174 212 173 209 172 206C170 204 168 200 167 197C167 194 165 189 163 187C161 181 160 166 162 158C163 155 165 149 166 145C168 139 169 138 171 136C173 135 177 131 179 128C192 114 202 106 210 103C213 102 218 101 220 99C229 95 246 96 265 101C273 103 282 106 286 107C290 109 294 111 296 111C303 113 305 120 302 130C299 139 299 140 301 144C302 147 303 150 303 151C303 152 305 155 306 158C311 165 311 166 311 180L310 191L316 198C320 202 323 206 324 207C327 210 325 213 321 215C317 217 317 218 316 225C315 232 311 244 308 248C307 249 306 252 306 255C306 260 303 267 300 269C299 270 295 271 283 271C264 271 263 271 260 274C258 278 261 285 267 288C270 289 272 291 274 292C275 293 279 295 283 296C292 298 297 297 303 292C305 290 308 287 310 287C312 286 315 284 316 283C319 281 336 277 344 277C350 277 372 280 375 282C380 285 387 282 391 276C394 272 402 265 406 264C407 264 415 264 422 264C433 264 436 264 438 265C439 266 442 268 444 270C449 273 457 273 461 270C464 266 464 264 460 255C457 246 456 233 458 219C459 211 459 208 458 200C457 195 456 182 455 172C454 151 453 148 449 140C445 132 439 128 430 127C426 127 423 126 421 124C413 119 412 119 400 118C389 118 388 117 386 115C384 112 384 108 387 106C389 104 391 104 397 104C407 104 408 103 408 92C407 87 407 83 406 82C405 81 403 77 401 75C399 72 397 69 396 69C395 68 392 65 389 61C386 58 382 53 379 51C375 46 374 42 376 40C378 38 381 39 386 43C394 51 398 54 402 55C403 56 408 60 412 64C416 68 420 71 420 71C421 71 423 73 425 74C427 76 430 78 432 79C434 80 437 82 439 84C441 86 444 89 446 91C449 93 452 95 454 96C458 98 469 107 471 110C472 112 474 115 475 117C477 119 478 122 479 124C479 126 481 128 482 130C484 132 486 136 487 139C488 142 490 145 490 146C491 147 493 150 494 153C495 156 497 160 499 161C500 163 502 167 503 169C503 171 505 175 506 176C508 178 509 182 510 185C511 188 513 192 515 195C516 197 518 202 519 208C519 212 521 219 522 223C524 227 525 235 526 241C527 247 528 254 529 256C533 270 533 287 528 300C526 306 525 307 519 313C515 316 510 320 508 322C506 323 502 326 500 327C497 329 495 330 495 331C495 331 493 333 490 334C485 336 483 338 469 350C455 362 452 364 448 367C446 367 443 370 441 371C439 373 436 374 434 375C432 376 430 377 429 378C426 382 421 383 400 384C387 385 374 389 370 393C367 396 359 412 358 416C358 418 357 422 355 424C354 426 352 430 351 432C350 435 348 439 347 440C345 441 344 444 343 446C342 448 340 452 338 454C336 457 334 460 334 460C334 461 333 463 331 465C330 467 327 470 327 473C326 475 324 478 323 479C321 480 320 483 319 484C318 485 315 490 311 494C307 499 303 503 302 505C300 510 296 528 294 543C294 553 292 562 291 564C282 590 281 593 283 601C285 610 286 613 289 614C290 615 464 615 723 615C1094 615 1156 615 1157 616C1159 619 1159 625 1158 627L1156 630L605 630C222 630 53 630 52 629Z"/></symbol><symbol id="ff-txt" viewBox="0 0 1167 638"><path d="M957 586C955 585 950 583 947 583C943 582 940 580 938 578C936 577 933 575 932 574C930 573 928 571 927 569C927 567 925 564 923 563C921 561 920 558 919 551C917 537 918 536 935 537C947 537 948 538 950 545C951 549 951 550 959 554C965 559 968 559 973 558C978 556 987 549 989 545C991 542 992 536 990 533C989 531 984 525 980 521C980 520 976 519 973 518C970 517 966 516 963 514C961 512 958 511 955 510C951 510 949 509 946 506C944 505 941 503 941 503C939 503 928 491 927 488C927 487 925 483 924 480C920 473 920 462 923 455C924 453 926 449 927 447C929 442 935 434 941 430C943 429 945 428 945 427C945 426 950 424 959 423C970 422 988 423 992 426C994 427 997 429 999 431C1004 434 1006 436 1012 446C1013 448 1014 452 1015 457C1015 468 1015 469 1001 469C990 469 987 468 985 464C984 462 983 459 983 458C981 454 969 451 963 453C959 455 953 462 953 466C953 470 959 479 963 480C965 481 969 483 971 484C974 486 978 487 982 488C986 489 988 490 990 492C992 493 995 495 997 495C1001 496 1014 507 1015 511C1015 513 1017 516 1018 519C1021 523 1021 524 1021 535C1021 546 1021 547 1018 552C1017 556 1015 560 1015 561C1014 563 1009 569 1000 578C997 580 994 582 990 583C987 583 983 585 981 586C976 589 962 589 957 586ZM1069 586C1067 585 1062 583 1059 582C1052 581 1042 573 1036 563C1031 555 1030 540 1034 537C1035 536 1041 536 1047 537C1060 537 1062 538 1062 544C1062 547 1065 552 1067 552C1068 552 1070 553 1072 555C1078 559 1085 559 1091 555C1106 545 1108 537 1097 525C1092 520 1091 519 1086 518C1083 517 1078 516 1076 514C1073 512 1069 511 1067 510C1063 510 1059 508 1057 505C1056 504 1054 503 1053 503C1050 503 1040 491 1039 486C1039 483 1037 480 1036 477C1034 475 1034 472 1034 467C1034 462 1034 459 1036 457C1037 454 1039 451 1039 448C1040 445 1041 442 1046 437C1049 434 1052 431 1052 431C1053 431 1055 430 1057 428C1060 425 1061 424 1071 423C1085 421 1101 423 1106 427C1108 428 1111 430 1113 431C1115 433 1118 435 1119 437C1120 439 1122 442 1123 443C1125 445 1128 457 1128 462C1128 463 1127 465 1126 467C1123 469 1122 469 1114 469C1102 469 1099 468 1096 462C1094 455 1093 454 1086 453C1077 451 1072 453 1069 460L1066 466L1069 472C1072 478 1072 479 1077 480C1080 481 1083 483 1084 484C1085 486 1091 488 1095 488C1097 488 1099 489 1101 491C1103 493 1107 495 1110 496C1113 496 1116 498 1117 499C1118 501 1120 502 1121 503C1123 504 1125 508 1127 510C1128 513 1130 517 1131 518C1133 521 1134 522 1134 535C1134 549 1133 550 1131 554C1129 556 1127 560 1127 562C1126 564 1121 569 1116 574C1109 581 1107 582 1103 583C1101 583 1096 584 1094 586C1088 589 1076 589 1069 586ZM401 582C399 580 399 427 401 425C403 423 477 423 480 426C482 427 482 428 482 438C482 448 482 449 480 452L477 454L455 454C428 454 430 453 430 471C430 484 430 484 432 487L435 489L455 489C470 488 476 489 477 490C478 491 479 493 479 502C479 519 481 518 455 518C435 518 434 518 432 520C430 522 430 523 430 551C430 572 430 581 429 582C427 584 403 584 401 582ZM505 582C503 580 503 427 505 425C507 423 531 423 533 425C535 427 535 580 533 582C531 584 507 584 505 582ZM583 581L581 580L581 520C581 487 581 459 580 458C579 455 574 454 564 454C556 454 554 454 553 452C551 450 551 426 553 425C554 424 572 424 596 424C646 424 641 422 640 439C640 454 639 454 626 454C619 454 617 454 615 456L613 458L613 518C613 578 613 579 611 581C608 584 587 584 583 581ZM657 582C655 580 655 427 657 425C658 424 662 424 673 424C691 424 692 424 694 432C695 435 697 438 698 439C700 440 702 443 702 446C703 449 705 452 707 453C708 454 709 457 710 459C711 461 713 464 714 466C716 468 717 471 718 473C719 475 720 479 722 480C724 482 726 485 726 487C727 490 729 493 730 494C732 496 734 500 735 502C736 504 738 508 739 510C741 513 742 515 742 516C742 521 752 526 753 522C754 522 754 500 754 475C754 436 754 428 755 426C758 424 780 423 784 426L786 428L786 504L786 580L784 581C782 583 780 583 767 583C753 583 753 583 750 580C748 579 746 575 744 572C743 568 740 565 739 564C738 563 737 560 736 558C735 555 734 552 732 550C730 549 728 545 728 543C727 541 725 537 724 536C722 535 720 531 719 529C718 526 716 522 715 521C713 519 712 517 712 516C712 515 710 512 708 510C706 508 704 504 704 502C703 500 702 497 700 495C698 493 697 489 696 487C695 482 693 480 691 480C686 480 686 481 686 533C686 569 686 581 685 582C683 584 659 583 657 582ZM817 582C815 580 815 427 817 425C819 423 899 423 901 425C903 428 903 450 900 452C899 454 895 454 874 454C844 454 846 452 846 472C846 490 844 489 873 489C896 489 898 489 900 494C901 495 901 501 901 506C901 515 901 516 899 517C898 518 888 518 874 518C844 518 846 517 846 535C846 548 847 552 850 554C851 554 862 554 875 554C904 554 902 553 902 569C902 577 902 581 901 582C899 584 819 584 817 582ZM574 381L572 380L572 275L572 170L575 168L577 166L629 166L681 166L683 168C686 171 686 171 685 186C685 199 685 202 683 204C681 205 680 206 649 206C621 206 618 206 616 208C613 210 613 251 616 254C618 256 619 256 648 256C675 256 678 256 679 258C682 261 682 290 679 292C678 294 674 294 648 294C619 294 618 294 616 296C614 298 614 299 614 339C614 370 614 381 613 382C612 383 606 383 594 383C579 383 576 383 574 381ZM715 382C713 381 713 374 713 275L713 170L715 168C717 166 719 166 734 166C751 166 755 167 756 170C757 171 757 219 757 276C757 377 757 379 755 381C753 383 752 383 735 383C722 383 716 383 715 382ZM799 381L797 380L797 275L797 170L800 168C802 166 804 166 821 166C842 166 844 166 847 171C848 173 850 176 851 178C853 179 854 182 855 184C855 186 856 189 858 191C860 192 862 196 862 198C863 200 865 203 866 204C867 206 869 209 870 211C871 214 873 217 874 219C876 220 877 224 878 226C879 229 881 232 883 233C884 234 886 237 886 239C887 242 888 245 890 247C892 248 894 252 894 254C895 256 897 259 898 260C899 262 901 265 902 268C903 270 905 274 906 275C908 276 909 279 910 281C911 283 913 287 915 289C916 291 918 294 918 295C918 298 920 302 923 304C924 304 926 307 927 310C929 314 932 316 934 313C934 312 934 280 934 241C934 171 934 170 936 168C938 166 939 166 954 166C968 166 971 166 972 168C974 169 974 180 974 272C974 329 974 377 974 378C974 383 973 383 951 383L930 383L926 379C924 376 921 372 919 369C918 366 916 362 915 361C913 359 912 357 912 356C912 355 910 352 909 350C907 348 905 344 904 341C903 339 901 335 899 334C898 332 896 329 895 327C895 324 893 321 892 320C891 319 889 316 887 313C886 311 885 308 884 307C883 307 882 304 880 301C879 297 876 294 875 293C874 292 873 289 872 287C871 284 870 281 868 279C866 278 864 275 864 272C863 270 861 266 859 264C857 262 856 260 856 260C856 259 854 256 853 253C851 250 849 246 848 245C847 238 843 235 840 239C838 241 838 247 838 310C838 362 838 381 837 382C835 384 802 384 799 381ZM1017 382C1016 380 1016 384 1016 272C1016 180 1016 169 1018 168C1019 166 1026 166 1075 166C1129 166 1130 166 1132 168C1134 170 1134 171 1134 186C1134 201 1134 201 1132 204L1129 206L1095 206C1062 206 1059 206 1057 209C1056 210 1056 220 1056 231C1056 251 1056 252 1058 254C1060 255 1063 256 1094 256C1124 256 1128 257 1130 258C1132 261 1132 289 1130 292C1128 293 1124 294 1094 294C1063 294 1060 295 1058 296C1056 298 1056 299 1056 319C1056 330 1056 340 1057 341C1059 344 1064 344 1097 344C1128 344 1131 344 1132 346C1135 348 1135 379 1132 381C1130 384 1019 384 1017 382Z"/></symbol></defs></svg>
+<div class="grain"></div>
 
-<!-- PRELOADER -->
 <div id="loader">
-  <div class="lw"><span>F</span><span>I</span><span>N</span><span>E</span><span>&nbsp;</span><span class="r">F</span><span class="r">I</span><span class="r">T</span><span class="r">N</span><span class="r">E</span><span class="r">S</span><span class="r">S</span></div>
-  <div class="bar"><i></i></div>
-  <div class="num"><span id="lnum">0</span> %</div>
+  <svg viewBox="0 0 1167 638"><path class="fg" d="M52 629C49 627 48 624 49 620C51 616 53 615 61 615C72 615 76 612 79 603C79 600 81 596 83 595C84 593 87 590 88 587C90 585 91 583 92 583C93 583 94 582 94 580C105 556 106 550 104 527C103 507 101 498 99 492C98 489 96 482 95 476C94 468 93 463 91 459C90 456 88 452 88 450C87 447 86 443 84 440C82 438 81 433 80 430C79 428 77 422 75 419C73 415 71 411 71 410C71 409 70 406 68 403C65 400 64 396 62 386C61 378 60 371 59 368C57 362 56 347 56 336C56 326 55 323 51 317C50 315 48 310 47 305C45 294 39 281 35 276C33 275 32 272 32 270C31 268 29 264 28 261C26 258 24 253 24 250C23 246 22 239 20 234C18 228 17 222 16 212C15 203 14 196 13 190C7 171 7 157 12 145C14 141 16 137 16 136C16 136 17 134 19 132C20 130 22 126 24 122C26 119 27 116 28 116C28 115 30 112 31 109C32 106 34 103 35 102C36 100 38 97 39 95C41 90 45 86 54 77C62 68 67 64 80 56C84 54 90 48 97 41C118 19 121 17 135 13L146 8L182 8C214 8 220 9 227 10C232 11 239 13 244 13C260 15 261 22 244 23C241 24 236 25 235 26L233 27L236 31C239 33 239 34 238 35C236 37 233 37 229 35C227 35 220 33 214 31C196 28 192 30 197 41C200 48 202 58 202 59C201 61 200 61 198 61C195 61 194 60 192 56C188 49 187 49 183 52C179 55 177 55 173 51C171 49 169 48 169 48C159 47 140 47 138 48C135 50 128 59 126 65C125 68 123 72 122 72C121 73 119 77 118 79C117 82 116 86 114 88C113 89 111 93 110 97C110 100 108 104 106 106C105 108 103 111 103 114C102 116 101 119 99 121C97 123 95 127 94 129C93 132 91 134 91 135C90 136 88 138 87 141C86 143 82 149 78 153C66 166 66 175 78 176C83 177 92 182 97 186C102 191 109 203 110 208C113 221 113 221 120 226C125 229 129 231 131 231C133 232 137 234 139 236C141 237 144 239 145 239C145 239 148 240 150 242C156 248 162 252 164 252C165 252 168 251 170 249C176 245 177 240 175 230C175 225 174 219 174 216C174 212 173 209 172 206C170 204 168 200 167 197C167 194 165 189 163 187C161 181 160 166 162 158C163 155 165 149 166 145C168 139 169 138 171 136C173 135 177 131 179 128C192 114 202 106 210 103C213 102 218 101 220 99C229 95 246 96 265 101C273 103 282 106 286 107C290 109 294 111 296 111C303 113 305 120 302 130C299 139 299 140 301 144C302 147 303 150 303 151C303 152 305 155 306 158C311 165 311 166 311 180L310 191L316 198C320 202 323 206 324 207C327 210 325 213 321 215C317 217 317 218 316 225C315 232 311 244 308 248C307 249 306 252 306 255C306 260 303 267 300 269C299 270 295 271 283 271C264 271 263 271 260 274C258 278 261 285 267 288C270 289 272 291 274 292C275 293 279 295 283 296C292 298 297 297 303 292C305 290 308 287 310 287C312 286 315 284 316 283C319 281 336 277 344 277C350 277 372 280 375 282C380 285 387 282 391 276C394 272 402 265 406 264C407 264 415 264 422 264C433 264 436 264 438 265C439 266 442 268 444 270C449 273 457 273 461 270C464 266 464 264 460 255C457 246 456 233 458 219C459 211 459 208 458 200C457 195 456 182 455 172C454 151 453 148 449 140C445 132 439 128 430 127C426 127 423 126 421 124C413 119 412 119 400 118C389 118 388 117 386 115C384 112 384 108 387 106C389 104 391 104 397 104C407 104 408 103 408 92C407 87 407 83 406 82C405 81 403 77 401 75C399 72 397 69 396 69C395 68 392 65 389 61C386 58 382 53 379 51C375 46 374 42 376 40C378 38 381 39 386 43C394 51 398 54 402 55C403 56 408 60 412 64C416 68 420 71 420 71C421 71 423 73 425 74C427 76 430 78 432 79C434 80 437 82 439 84C441 86 444 89 446 91C449 93 452 95 454 96C458 98 469 107 471 110C472 112 474 115 475 117C477 119 478 122 479 124C479 126 481 128 482 130C484 132 486 136 487 139C488 142 490 145 490 146C491 147 493 150 494 153C495 156 497 160 499 161C500 163 502 167 503 169C503 171 505 175 506 176C508 178 509 182 510 185C511 188 513 192 515 195C516 197 518 202 519 208C519 212 521 219 522 223C524 227 525 235 526 241C527 247 528 254 529 256C533 270 533 287 528 300C526 306 525 307 519 313C515 316 510 320 508 322C506 323 502 326 500 327C497 329 495 330 495 331C495 331 493 333 490 334C485 336 483 338 469 350C455 362 452 364 448 367C446 367 443 370 441 371C439 373 436 374 434 375C432 376 430 377 429 378C426 382 421 383 400 384C387 385 374 389 370 393C367 396 359 412 358 416C358 418 357 422 355 424C354 426 352 430 351 432C350 435 348 439 347 440C345 441 344 444 343 446C342 448 340 452 338 454C336 457 334 460 334 460C334 461 333 463 331 465C330 467 327 470 327 473C326 475 324 478 323 479C321 480 320 483 319 484C318 485 315 490 311 494C307 499 303 503 302 505C300 510 296 528 294 543C294 553 292 562 291 564C282 590 281 593 283 601C285 610 286 613 289 614C290 615 464 615 723 615C1094 615 1156 615 1157 616C1159 619 1159 625 1158 627L1156 630L605 630C222 630 53 630 52 629Z"/><path class="lt" d="M401 582C399 580 399 427 401 425C403 423 477 423 480 426C482 427 482 428 482 438C482 448 482 449 480 452L477 454L455 454C428 454 430 453 430 471C430 484 430 484 432 487L435 489L455 489C470 488 476 489 477 490C478 491 479 493 479 502C479 519 481 518 455 518C435 518 434 518 432 520C430 522 430 523 430 551C430 572 430 581 429 582C427 584 403 584 401 582Z"/><path class="lt" d="M505 582C503 580 503 427 505 425C507 423 531 423 533 425C535 427 535 580 533 582C531 584 507 584 505 582Z"/><path class="lt" d="M574 381L572 380L572 275L572 170L575 168L577 166L629 166L681 166L683 168C686 171 686 171 685 186C685 199 685 202 683 204C681 205 680 206 649 206C621 206 618 206 616 208C613 210 613 251 616 254C618 256 619 256 648 256C675 256 678 256 679 258C682 261 682 290 679 292C678 294 674 294 648 294C619 294 618 294 616 296C614 298 614 299 614 339C614 370 614 381 613 382C612 383 606 383 594 383C579 383 576 383 574 381Z"/><path class="lt" d="M583 581L581 580L581 520C581 487 581 459 580 458C579 455 574 454 564 454C556 454 554 454 553 452C551 450 551 426 553 425C554 424 572 424 596 424C646 424 641 422 640 439C640 454 639 454 626 454C619 454 617 454 615 456L613 458L613 518C613 578 613 579 611 581C608 584 587 584 583 581Z"/><path class="lt" d="M657 582C655 580 655 427 657 425C658 424 662 424 673 424C691 424 692 424 694 432C695 435 697 438 698 439C700 440 702 443 702 446C703 449 705 452 707 453C708 454 709 457 710 459C711 461 713 464 714 466C716 468 717 471 718 473C719 475 720 479 722 480C724 482 726 485 726 487C727 490 729 493 730 494C732 496 734 500 735 502C736 504 738 508 739 510C741 513 742 515 742 516C742 521 752 526 753 522C754 522 754 500 754 475C754 436 754 428 755 426C758 424 780 423 784 426L786 428L786 504L786 580L784 581C782 583 780 583 767 583C753 583 753 583 750 580C748 579 746 575 744 572C743 568 740 565 739 564C738 563 737 560 736 558C735 555 734 552 732 550C730 549 728 545 728 543C727 541 725 537 724 536C722 535 720 531 719 529C718 526 716 522 715 521C713 519 712 517 712 516C712 515 710 512 708 510C706 508 704 504 704 502C703 500 702 497 700 495C698 493 697 489 696 487C695 482 693 480 691 480C686 480 686 481 686 533C686 569 686 581 685 582C683 584 659 583 657 582Z"/><path class="lt" d="M715 382C713 381 713 374 713 275L713 170L715 168C717 166 719 166 734 166C751 166 755 167 756 170C757 171 757 219 757 276C757 377 757 379 755 381C753 383 752 383 735 383C722 383 716 383 715 382Z"/><path class="lt" d="M799 381L797 380L797 275L797 170L800 168C802 166 804 166 821 166C842 166 844 166 847 171C848 173 850 176 851 178C853 179 854 182 855 184C855 186 856 189 858 191C860 192 862 196 862 198C863 200 865 203 866 204C867 206 869 209 870 211C871 214 873 217 874 219C876 220 877 224 878 226C879 229 881 232 883 233C884 234 886 237 886 239C887 242 888 245 890 247C892 248 894 252 894 254C895 256 897 259 898 260C899 262 901 265 902 268C903 270 905 274 906 275C908 276 909 279 910 281C911 283 913 287 915 289C916 291 918 294 918 295C918 298 920 302 923 304C924 304 926 307 927 310C929 314 932 316 934 313C934 312 934 280 934 241C934 171 934 170 936 168C938 166 939 166 954 166C968 166 971 166 972 168C974 169 974 180 974 272C974 329 974 377 974 378C974 383 973 383 951 383L930 383L926 379C924 376 921 372 919 369C918 366 916 362 915 361C913 359 912 357 912 356C912 355 910 352 909 350C907 348 905 344 904 341C903 339 901 335 899 334C898 332 896 329 895 327C895 324 893 321 892 320C891 319 889 316 887 313C886 311 885 308 884 307C883 307 882 304 880 301C879 297 876 294 875 293C874 292 873 289 872 287C871 284 870 281 868 279C866 278 864 275 864 272C863 270 861 266 859 264C857 262 856 260 856 260C856 259 854 256 853 253C851 250 849 246 848 245C847 238 843 235 840 239C838 241 838 247 838 310C838 362 838 381 837 382C835 384 802 384 799 381Z"/><path class="lt" d="M817 582C815 580 815 427 817 425C819 423 899 423 901 425C903 428 903 450 900 452C899 454 895 454 874 454C844 454 846 452 846 472C846 490 844 489 873 489C896 489 898 489 900 494C901 495 901 501 901 506C901 515 901 516 899 517C898 518 888 518 874 518C844 518 846 517 846 535C846 548 847 552 850 554C851 554 862 554 875 554C904 554 902 553 902 569C902 577 902 581 901 582C899 584 819 584 817 582Z"/><path class="lt" d="M957 586C955 585 950 583 947 583C943 582 940 580 938 578C936 577 933 575 932 574C930 573 928 571 927 569C927 567 925 564 923 563C921 561 920 558 919 551C917 537 918 536 935 537C947 537 948 538 950 545C951 549 951 550 959 554C965 559 968 559 973 558C978 556 987 549 989 545C991 542 992 536 990 533C989 531 984 525 980 521C980 520 976 519 973 518C970 517 966 516 963 514C961 512 958 511 955 510C951 510 949 509 946 506C944 505 941 503 941 503C939 503 928 491 927 488C927 487 925 483 924 480C920 473 920 462 923 455C924 453 926 449 927 447C929 442 935 434 941 430C943 429 945 428 945 427C945 426 950 424 959 423C970 422 988 423 992 426C994 427 997 429 999 431C1004 434 1006 436 1012 446C1013 448 1014 452 1015 457C1015 468 1015 469 1001 469C990 469 987 468 985 464C984 462 983 459 983 458C981 454 969 451 963 453C959 455 953 462 953 466C953 470 959 479 963 480C965 481 969 483 971 484C974 486 978 487 982 488C986 489 988 490 990 492C992 493 995 495 997 495C1001 496 1014 507 1015 511C1015 513 1017 516 1018 519C1021 523 1021 524 1021 535C1021 546 1021 547 1018 552C1017 556 1015 560 1015 561C1014 563 1009 569 1000 578C997 580 994 582 990 583C987 583 983 585 981 586C976 589 962 589 957 586Z"/><path class="lt" d="M1017 382C1016 380 1016 384 1016 272C1016 180 1016 169 1018 168C1019 166 1026 166 1075 166C1129 166 1130 166 1132 168C1134 170 1134 171 1134 186C1134 201 1134 201 1132 204L1129 206L1095 206C1062 206 1059 206 1057 209C1056 210 1056 220 1056 231C1056 251 1056 252 1058 254C1060 255 1063 256 1094 256C1124 256 1128 257 1130 258C1132 261 1132 289 1130 292C1128 293 1124 294 1094 294C1063 294 1060 295 1058 296C1056 298 1056 299 1056 319C1056 330 1056 340 1057 341C1059 344 1064 344 1097 344C1128 344 1131 344 1132 346C1135 348 1135 379 1132 381C1130 384 1019 384 1017 382Z"/><path class="lt" d="M1069 586C1067 585 1062 583 1059 582C1052 581 1042 573 1036 563C1031 555 1030 540 1034 537C1035 536 1041 536 1047 537C1060 537 1062 538 1062 544C1062 547 1065 552 1067 552C1068 552 1070 553 1072 555C1078 559 1085 559 1091 555C1106 545 1108 537 1097 525C1092 520 1091 519 1086 518C1083 517 1078 516 1076 514C1073 512 1069 511 1067 510C1063 510 1059 508 1057 505C1056 504 1054 503 1053 503C1050 503 1040 491 1039 486C1039 483 1037 480 1036 477C1034 475 1034 472 1034 467C1034 462 1034 459 1036 457C1037 454 1039 451 1039 448C1040 445 1041 442 1046 437C1049 434 1052 431 1052 431C1053 431 1055 430 1057 428C1060 425 1061 424 1071 423C1085 421 1101 423 1106 427C1108 428 1111 430 1113 431C1115 433 1118 435 1119 437C1120 439 1122 442 1123 443C1125 445 1128 457 1128 462C1128 463 1127 465 1126 467C1123 469 1122 469 1114 469C1102 469 1099 468 1096 462C1094 455 1093 454 1086 453C1077 451 1072 453 1069 460L1066 466L1069 472C1072 478 1072 479 1077 480C1080 481 1083 483 1084 484C1085 486 1091 488 1095 488C1097 488 1099 489 1101 491C1103 493 1107 495 1110 496C1113 496 1116 498 1117 499C1118 501 1120 502 1121 503C1123 504 1125 508 1127 510C1128 513 1130 517 1131 518C1133 521 1134 522 1134 535C1134 549 1133 550 1131 554C1129 556 1127 560 1127 562C1126 564 1121 569 1116 574C1109 581 1107 582 1103 583C1101 583 1096 584 1094 586C1088 589 1076 589 1069 586Z"/></svg>
+  <div class="ld-bot"><span>Pardubice<br>Jindřišská 276</span><span class="ld-num" id="ldNum">0</span><span style="text-align:right">Posilovna<br>Mr. Universe</span></div>
+  <div class="ld-bar" id="ldBar"></div>
 </div>
-<div class="curtain"></div>
+<div class="wipe"></div>
 <div id="progress"></div>
-<div id="cursor"></div>
 
-<!-- NAV -->
-<nav id="nav">
-  <div class="wrap nav-in">
-    <a href="#hero" class="logo" data-link><span class="dot">F</span>FINE <b>FITNESS</b></a>
-    <ul class="menu">
-      <li><a href="#onas" data-link>O nás</a></li>
-      <li><a href="#sluzby" data-link>Služby</a></li>
-      <li><a href="#stroje" data-link>Stroje</a></li>
-      <li><a href="#cenik" data-link>Ceník</a></li>
-      <li><a href="#produkty" data-link>Produkty</a></li>
-      <li><a href="#treneri" data-link>Trenéři</a></li>
-      <li><a href="#recenze" data-link>Recenze</a></li>
-      <li><a href="#kontakt" data-link>Kontakt</a></li>
-    </ul>
-    <div class="nav-r">
-      <a href="tel:+420775211250" class="btn btn-red magnetic">+420 775 211 250</a>
-      <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
-    </div>
+<nav id="nav"><div class="nav-in"><div class="nav-bar">
+  <a href="#hero" class="logo" data-link aria-label="Fine Fitness"><svg viewBox="0 0 1167 638"><use href="#ff-fig" class="f"/><use href="#ff-txt" class="t"/></svg></a>
+  <ul class="menu">
+    <li><a href="#manifest" data-link>O nás</a></li><li><a href="#sluzby" data-link>Služby</a></li><li><a href="#stroje" data-link>Stroje</a></li><li><a href="#cenik" data-link>Ceník</a></li><li><a href="#bar" data-link>Bar</a></li><li><a href="#treneri" data-link>Trenéři</a></li><li><a href="#recenze" data-link>Recenze</a></li><li><a href="#kontakt" data-link>Kontakt</a></li>
+  </ul>
+  <div class="nav-r">
+    <a href="tel:+420775211250" class="btn btn-glass btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>775 211 250</a>
+    <a href="#kontakt" data-link class="btn btn-red btn-sm">Jak se k nám dostat</a>
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
   </div>
-</nav>
+</div></div></nav>
 <div id="mob">
-  <a href="#onas" data-link>O nás</a><a href="#stroje" data-link>Stroje</a><a href="#cenik" data-link>Ceník</a><a href="#produkty" data-link>Produkty</a><a href="#treneri" data-link>Trenéři</a><a href="#kontakt" data-link>Kontakt</a>
-  <div class="mc">Jindřišská 276, Pardubice · +420 775 211 250</div>
+  <a class="ml" href="#manifest" data-link><small>01</small>O nás</a><a class="ml" href="#stroje" data-link><small>02</small>Stroje</a><a class="ml" href="#cenik" data-link><small>03</small>Ceník</a><a class="ml" href="#bar" data-link><small>04</small>Bar</a><a class="ml" href="#treneri" data-link><small>05</small>Trenéři</a><a class="ml" href="#kontakt" data-link><small>06</small>Kontakt</a>
+  <div class="mb"><a href="tel:+420775211250" class="btn btn-red">Zavolat</a><a href="https://www.google.com/maps/dir/?api=1&destination=50.0346008,15.777615" target="_blank" rel="noopener" class="btn btn-glass">Navigovat</a></div>
 </div>
 
 <main>
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-bg"><img data-r="34/167350/original/finefitness-pardubice-posilovna-1.jpg" alt="Posilovna Fine Fitness Pardubice"></div>
+  <div class="hero-media" id="heroMedia">
+    <div class="im bw" style="background-image:url(img/finefitness-pardubice-posilovna-1.jpg)"></div>
+    <div class="im col" style="background-image:url(img/finefitness-pardubice-posilovna-1.jpg)"></div>
+  </div>
+  <div class="hero-lines"></div>
+  <div class="hero-beam"></div>
   <div class="wrap hero-in">
-    <div class="hero-tag"><span class="live" id="liveDot"></span><span id="liveTxt">Otevřeno</span></div>
+    <div class="hero-top">
+      <span class="chip glass"><span class="dot" id="liveDot"></span><span id="liveTxt">Otevřeno</span></span>
+      <a class="chip glass" href="#recenze" data-link><span class="stars">★★★★★</span> 4,8 · 152 recenzí Google</a>
+    </div>
     <h1 class="hero-h">
-      <span class="ln"><span>Posilovna</span></span>
-      <span class="ln"><span class="out">od Mr.</span> <span class="red">Universe</span></span>
+      <span class="ln"><span>Žádné</span> <span class="o">výmluvy.</span></span>
+      <span class="ln"><span>Jen</span> <span class="r">výsledky.</span></span>
     </h1>
     <div class="hero-row">
-      <p class="hero-p">450 m² klimatizované posilovny se stroji <b>Hammer Strength</b> a <b>Life Fitness</b>. Postavil ji dvojnásobný Mr. Universe Slavoj Bednář — pro začátečníky i profíky.</p>
+      <p class="hero-p">Posilovna v centru Pardubic, kterou postavil a vede <b>dvojnásobný Mr. Universe Slavoj Bednář</b>. 450 m² železa Hammer Strength a Life Fitness — pro úplné začátečníky i závodníky.</p>
       <div class="hero-cta">
-        <a href="#cenik" class="btn btn-red magnetic" data-link>Zobrazit ceník <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#kontakt" class="btn btn-ghost magnetic" data-link>Přijď na první trénink</a>
+        <a href="#cenik" data-link class="btn btn-red mag">Ceník a permanentky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#stroje" data-link class="btn btn-glass mag">Prohlédni si stroje</a>
       </div>
     </div>
-    <div class="hero-strip">
+    <div class="hero-info glass">
       <div><small>Po – Pá</small><strong>6:30 – 21:00</strong></div>
-      <div><small>So – Ne</small><strong>9–13 · 16–20</strong></div>
-      <div><small>Jednorázový vstup</small><strong>140 Kč</strong></div>
-      <div><small>Karty</small><strong>MultiSport ✓</strong></div>
+      <div><small>So – Ne</small><strong>9–13 <em>/</em> 16–20</strong></div>
+      <div><small>Vstup od</small><strong>120 Kč</strong></div>
+      <div><small>Platba</small><strong>Karta · MultiSport</strong></div>
     </div>
   </div>
-  <a href="#onas" class="scroll-ind" data-link aria-label="Dolů">
-    <svg viewBox="0 0 100 100"><defs><path id="c" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text font-size="10.5" font-weight="700" letter-spacing="3" fill="#fff"><textPath href="#c">SCROLLUJ · MAKEJ · SCROLLUJ · MAKEJ ·</textPath></text></svg>
-  </a>
 </section>
 
-<div class="marquee"><div class="mq-track" id="mq1"><span>Hammer Strength</span><span>Life Fitness</span><span>Osobní trénink</span><span>Proteinový bar</span><span>Solárium Ergoline</span><span>Výživové poradenství</span></div></div>
-
-<!-- ABOUT -->
-<section id="onas" class="sec">
+<!-- MANIFEST -->
+<section id="manifest">
   <div class="wrap">
-    <div class="stats rv-up">
-      <div class="stat"><b><span class="count" data-to="450">0</span><i>m²</i></b><span>klimatizované posilovny</span></div>
-      <div class="stat"><b><span class="count" data-to="7">0</span><i>/7</i></b><span>otevřeno každý den</span></div>
-      <div class="stat"><b><span class="count" data-to="2">0</span><i>×</i></b><span>Mr. Universe v čele</span></div>
-      <div class="stat"><b><span class="count" data-to="2">0</span><i>+</i></b><span>špičkové značky strojů</span></div>
+    <span class="kicker"><i></i>O nás <b>/ 01</b></span>
+    <p class="mf" id="mf" style="margin-top:28px">Nejsme řetězec. Jsme <span class="rr">posilovna,</span> kterou postavil šampion pro lidi, co to myslí <span class="rr">vážně.</span> Ať jdeš poprvé, nebo se chystáš na soutěž — u nás tě nikdo nenechá ve štychu.</p>
+    <div class="mf-foot up">
+      <div class="sig"><img src="img/finefitness-pardubice-slavoj-bednar-12.jpg" alt="Slavoj Bednář"><div><b>Mgr. Slavoj Bednář</b><span>majitel, 2× Mr. Universe · Profi NABBA</span></div></div>
+      <a href="#treneri" data-link class="btn btn-glass mag">Poznej trenéry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
-
-    <div class="about" style="margin-top:clamp(80px,10vw,150px)">
-      <div class="about-img rv-clip"><img class="par" data-r="34/167350/original/finefitness-pardubice-posilovna-13.jpg" alt="Interiér Fine Fitness"><div class="badge"><b>Mr. Universe</b>2012 · 2013</div></div>
-      <div>
-        <span class="eyebrow">O nás</span>
-        <h2 class="h2 split">Místo, kde se <em>fakt</em> maká</h2>
-        <blockquote class="q rv-up">„Vytvořit příjemné prostředí, kde zdokonalíte svoje tělo, potkáte fajn lidi, dáte si něco dobrého a hlavně na chvíli vypnete stresové buňky.”</blockquote>
-        <div class="q-auth rv-up"><b>Mgr. Slavoj Bednář</b> — majitel a Mr. Universe</div>
-        <ul class="ticks rv-up">
-          <li>Klimatizovaná posilovna s nejlepšími stroji</li>
-          <li>Ochotný kvalifikovaný personál</li>
-          <li>Výživové poradenství na míru</li>
-          <li>Velké prostory plné denního světla a vysoké stropy</li>
-          <li>Placené parkoviště přímo u budovy</li>
-        </ul>
-        <a href="#treneri" class="btn btn-ghost magnetic rv-up" data-link>Poznej naše trenéry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
+    <div class="stats">
+      <div class="stat glow up"><b><span class="cnt" data-to="450">0</span><sup>m²</sup></b><span>klimatizované posilovny plné denního světla</span></div>
+      <div class="stat glow up"><b><span class="cnt" data-to="7">0</span><sup>/7</sup></b><span>otevřeno každý den — i v neděli ráno</span></div>
+      <div class="stat glow up"><b><span class="cnt" data-to="4.8" data-dec="1">0</span><sup>★</sup></b><span>hodnocení ze 152 recenzí na Googlu</span></div>
+      <div class="stat glow up"><b><span class="cnt" data-to="2">0</span><sup>×</sup></b><span>Mr. Universe — majitel trénuje přímo s vámi</span></div>
     </div>
   </div>
 </section>
 
-<!-- SERVICES (horizontal) -->
+<!-- SERVICES -->
 <section id="sluzby">
-  <div class="wrap svc-head">
-    <div><span class="eyebrow">Služby</span><h2 class="h2 split">Vše pod <em>jednou</em> střechou</h2></div>
-    <p class="lead rv-up">Silový trénink, kardio, výživa i regenerace. Projeď si, co všechno u nás najdeš →</p>
+  <div class="wrap sv-head">
+    <div><span class="kicker"><i></i>Služby <b>/ 02</b></span><h2 class="h2 split">Všechno pro <span class="r">tvůj progres.</span></h2><p class="lead up">Trénink, výživa, regenerace i parta lidí, co tě potáhne nahoru. Přejeď si, co u nás najdeš.</p></div>
+    <div class="sv-ctrl up"><span class="num" id="svCnt">01<span>/07</span></span><span class="pb"><i id="svPb"></i></span></div>
   </div>
-  <div class="svc-pin">
-    <div class="svc-track" id="svcTrack">
-      <a href="#stroje" data-link class="svc"><img data-r="34/167350/original/finefitness-pardubice-posilovna-11.jpg" alt=""><div class="in"><span class="n">01</span><div><h3>Posilovna</h3><p>450 m² se stroji Hammer Strength a Life Fitness — bezpečné, přesné a pohodlné.</p></div></div><span class="arr">↗</span></a>
-      <a href="#stroje" data-link class="svc"><img data-r="b8/84a941/original/finefitness-pardubice-posilovna-4.jpg" alt=""><div class="in"><span class="n">02</span><div><h3>Kardio zóna</h3><p>Profi řada Life Fitness Pro: běžecké pásy, orbitreky, steppery, kola a spinning.</p></div></div><span class="arr">↗</span></a>
-      <a href="#treneri" data-link class="svc"><img data-r="43/7c877f/original/finefitness-galerie-1.jpg" alt=""><div class="in"><span class="n">03</span><div><h3>Osobní trénink</h3><p>Dva špičkoví trenéři, individuální přístup, tréninkový i výživový plán na míru.</p></div></div><span class="arr">↗</span></a>
-      <a href="#produkty" data-link class="svc"><img data-r="26/020802/original/finefitness-pardubice-vyziva-1.jpg" alt=""><div class="in"><span class="n">04</span><div><h3>Výživové poradenství</h3><p>Vstupní konzultace, měření metabolismu a tělesné skladby, plán podle toho, co rád jíš.</p></div></div><span class="arr">↗</span></a>
-      <a href="#produkty" data-link class="svc"><img data-r="26/020802/original/finefitness-pardubice-posilovna-7.jpg" alt=""><div class="in"><span class="n">05</span><div><h3>Proteinový bar</h3><p>Nápoje, dávkované doplňky a svačina před i po tréninku. Wi-Fi zdarma.</p></div></div><span class="arr">↗</span></a>
-      <a href="#produkty" data-link class="svc"><img data-r="26/020802/original/finefitness-pardubice-vyziva-2.jpg" alt=""><div class="in"><span class="n">06</span><div><h3>Doplňky stravy</h3><p>Celá balení i dávky na baru. Personál poradí, co se hodí k tvému cíli.</p></div></div><span class="arr">↗</span></a>
-      <a href="#cenik" data-link class="svc"><img data-r="0d/734297/original/finefitness-pardubice-posilovna-10.jpg" alt=""><div class="in"><span class="n">07</span><div><h3>Solárium</h3><p>Turbosolárium Ergoline 600, trubice měníme ještě před koncem životnosti.</p></div></div><span class="arr">↗</span></a>
+  <div class="sv-pin">
+    <div class="sv-track" id="svTrack">
+      <a href="#stroje" data-link class="svc glow"><img src="img/finefitness-pardubice-posilovna-13.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">01</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Posilovna</h3><p>450 m² železa. Hammer Strength, Life Fitness, volné váhy a dřepovací klec.</p><div class="tg"><span>Síla</span><span>Objem</span><span>Hammer Strength</span></div></div></div></a>
+      <a href="#stroje" data-link class="svc glow"><img src="img/finefitness-pardubice-posilovna-4.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">02</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Kardio zóna</h3><p>Řada běžeckých pásů, orbitreky, steppery a spinning. S výhledem na televizi.</p><div class="tg"><span>Hubnutí</span><span>Kondice</span></div></div></div></a>
+      <a href="#treneri" data-link class="svc glow"><img src="img/finefitness-galerie-1.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">03</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Osobní trénink</h3><p>Trénuj s Mr. Universe nebo s kondičním trenérem. Plán na míru tvému cíli.</p><div class="tg"><span>1 na 1</span><span>Plán na míru</span></div></div></div></a>
+      <a href="#bar" data-link class="svc glow"><img src="img/finefitness-pardubice-vyziva-1.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">04</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Výživa</h3><p>Vstupní konzultace, měření tělesné skladby a jídelníček, který zvládneš dodržet.</p><div class="tg"><span>Jídelníček</span><span>Měření</span></div></div></div></a>
+      <a href="#bar" data-link class="svc glow"><img src="img/finefitness-pardubice-posilovna-7.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">05</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Proteinový bar</h3><p>Shake po tréninku, káva, doplňky Extrifit a Wi-Fi. Místo, kde se rád zdržíš.</p><div class="tg"><span>Shaky</span><span>Káva</span><span>Wi-Fi</span></div></div></div></a>
+      <a href="#stroje" data-link class="svc glow"><img src="img/finefitness-pardubice-posilovna-3.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">06</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Strečink & box</h3><p>Místnost s měkkou podlahou, boxovací pytel, TRX a žebřiny na protažení.</p><div class="tg"><span>Mobilita</span><span>Box</span><span>TRX</span></div></div></div></a>
+      <a href="#cenik" data-link class="svc glow"><img src="img/finefitness-pardubice-posilovna-10.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">07</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Solárium</h3><p>Turbosolárium Ergoline 600. Trubice měníme ještě před koncem životnosti.</p><div class="tg"><span>12 Kč / min</span><span>Vitamin D</span></div></div></div></a>
+      <div class="svc cta"><span class="kicker" style="color:#fff"><i style="background:#fff"></i>První trénink</span><div><h3>Přijď to<br>zkusit.</h3><div class="pr">140<small> Kč</small></div><p style="color:#fff;opacity:.85;margin:10px 0 22px">Jednorázový vstup, žádná registrace. Personál ti rád všechno ukáže.</p><a href="#kontakt" data-link class="btn">Kde nás najdeš <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
     </div>
   </div>
 </section>
@@ -467,180 +530,183 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px;color:var(--grey);fo
 <!-- MACHINES -->
 <section id="stroje" class="sec">
   <div class="wrap">
-    <span class="eyebrow">Vybavení</span>
-    <h2 class="h2 split">Naše <em>stroje</em></h2>
-    <p class="lead rv-up">Fitko skládal profík, který ví, co v posilovně nesmí chybět. Kvalitu ocení začátečník při prvních krůčcích i závodník při dlouhodobém růstu.</p>
-    <div class="tabs" id="mTabs">
-      <button class="tab on" data-f="all">Vše</button>
-      <button class="tab" data-f="sila">Silové</button>
-      <button class="tab" data-f="kardio">Kardio</button>
-      <button class="tab" data-f="wellness">Wellness</button>
+    <span class="kicker"><i></i>Vybavení <b>/ 03</b></span>
+    <h2 class="h2 split">Železo, které <span class="r">funguje.</span></h2>
+    <p class="lead up">Fitko skládal profík, který ví, co v posilovně nesmí chybět. Vyber si partii a uvidíš, na čem budeš makat.</p>
+    <div class="brandbar">
+      <div class="bb-main up"><img src="img/finefitness-pardubice-posilovna-1.jpg" alt="Hammer Strength" loading="lazy"><div class="in"><span class="kicker">Oficiální vybavení</span><h3>Hammer Strength<br><span style="color:var(--red)">× Life Fitness</span></h3><p>Plate-loaded stroje s přirozenou dráhou pohybu. Stejné značky, na kterých trénují profesionálové po celém světě.</p></div></div>
+      <div class="bb-side">
+        <div class="bb-card glow up"><b>Všechny <em>partie</em></b><p>Silové stroje, kladky, volné váhy, kardio i funkční zóna — od začátečníka po závodníka.</p></div>
+        <div class="bb-card glow up"><b>Dřep. <em>Tah.</em> Bench.</b><p>Dřepovací klec, stojany, olympijské osy, kotouče a jednoručky v řadě.</p></div>
+      </div>
     </div>
-    <div class="mgrid" id="mGrid">
-      <article class="mach" data-c="sila"><div class="ph"><img data-r="34/167350/original/finefitness-pardubice-posilovna-6.jpg" alt=""><span class="brand">Hammer Strength</span></div><div class="bd"><h4>Plate-loaded stroje</h4><p>Legendární kotoučové stroje s přirozenou dráhou pohybu. Světová špička pro sílu a objem.</p><div class="tags"><span>Hrudník</span><span>Záda</span><span>Ramena</span><span>Nohy</span></div></div></article>
-      <article class="mach" data-c="sila"><div class="ph"><img data-r="34/167350/original/finefitness-pardubice-posilovna-2.jpg" alt=""><span class="brand">Life Fitness</span></div><div class="bd"><h4>Selektorizované stroje</h4><p>Bezpečné a jednoduché ovládání — ideální i pro začátečníky. Personál vše ukáže.</p><div class="tags"><span>Celé tělo</span><span>Izolace</span><span>Pro začátečníky</span></div></div></article>
-      <article class="mach" data-c="sila"><div class="ph"><img data-r="34/167350/original/finefitness-pardubice-posilovna-11.jpg" alt=""><span class="brand">Volná zóna</span></div><div class="bd"><h4>Jednoručky & lavice</h4><p>Řada jednoruček, lavice a prostor pro volné váhy. Základ každého pořádného tréninku.</p><div class="tags"><span>Volné váhy</span><span>Funkční trénink</span></div></div></article>
-      <article class="mach" data-c="kardio"><div class="ph"><img data-r="35/a86795/original/finefitness-pardubice-otevreni-10.jpg" alt=""><span class="brand">Life Fitness Pro</span></div><div class="bd"><h4>Běžecké pásy</h4><p>Nové profesionální pásy pro vytrvalost, rozehřátí i spalování.</p><div class="tags"><span>Vytrvalost</span><span>Hubnutí</span></div></div></article>
-      <article class="mach" data-c="kardio"><div class="ph"><img data-r="b8/84a941/original/finefitness-pardubice-posilovna-3.jpg" alt=""><span class="brand">Life Fitness Pro</span></div><div class="bd"><h4>Orbitreky & steppery</h4><p>Šetrné ke kloubům, zapojí celé tělo. Pro kondici i regeneraci.</p><div class="tags"><span>Kondice</span><span>Šetrné ke kloubům</span></div></div></article>
-      <article class="mach" data-c="kardio"><div class="ph"><img data-r="b8/84a941/original/finefitness-pardubice-posilovna-5.jpg" alt=""><span class="brand">Kardio</span></div><div class="bd"><h4>Kola & spinning</h4><p>Rotopedy a spinningové kolo. Kardio zónu průběžně rozšiřujeme o další stroje.</p><div class="tags"><span>Spinning</span><span>Intervaly</span></div></div></article>
-      <article class="mach" data-c="wellness"><div class="ph"><img data-r="0d/734297/original/finefitness-pardubice-posilovna-8.jpg" alt=""><span class="brand">Ergoline 600</span></div><div class="bd"><h4>Turbosolárium</h4><p>Krásné opálení a podpora vitaminu D. Maximálně sterilní prostředí je samozřejmost.</p><div class="tags"><span>12 Kč / min</span><span>Vitamin D</span></div></div></article>
-      <article class="mach" data-c="wellness"><div class="ph"><img data-r="26/020802/original/finefitness-pardubice-posilovna-7.jpg" alt=""><span class="brand">Bar & Wi-Fi</span></div><div class="bd"><h4>Proteinový bar</h4><p>Designový a prostorný bar, kde můžeš trávit čas před i po cvičení.</p><div class="tags"><span>Wi-Fi</span><span>Káva</span><span>Shaky</span></div></div></article>
-      <article class="mach" data-c="wellness"><div class="ph"><img data-r="0d/734297/original/finefitness-pardubice-posilovna-9.jpg" alt=""><span class="brand">Zázemí</span></div><div class="bd"><h4>Šatny & sprchy</h4><p>Čisté a moderní zázemí, abys po tréninku mohl rovnou dál.</p><div class="tags"><span>Sprchy</span><span>Šatny</span></div></div></article>
+    <div class="ex" id="ex">
+      <div class="ex-nav" id="exNav"></div>
+      <div class="ex-panel">
+        <div class="ex-photo"><img id="exImg" src="img/finefitness-pardubice-posilovna-4.jpg" alt=""><div class="cap glass"><b id="exCapT">Kardio</b><span id="exCapS"></span></div></div>
+        <div><ul class="ex-list" id="exList"></ul><p class="ex-note">Seznam podle aktuálního vybavení posilovny. Chybí ti nějaký stroj? Zeptej se na recepci.</p></div>
+      </div>
     </div>
-    <div class="brands rv-up"><span>HAMMER STRENGTH</span><span>LIFE FITNESS</span><span>ERGOLINE</span><span>EXTRIFIT</span></div>
   </div>
 </section>
 
 <!-- PRICING -->
 <section id="cenik" class="sec">
   <div class="wrap">
-    <div class="p-top">
-      <div><span class="eyebrow">Ceník</span><h2 class="h2 split">Férové <em>ceny</em></h2><p class="lead rv-up">Bez registračních poplatků a skrytých závazků. Přijímáme karty MultiSport.</p></div>
-      <div class="switch rv-up" id="pSwitch"><span class="pill"></span><button class="on" data-t="z">Základní</button><button data-t="s">Studenti / důchodci</button></div>
+    <div class="pc-top">
+      <div><span class="kicker"><i></i>Ceník <b>/ 04</b></span><h2 class="h2 split">Jasné ceny. <span class="o">Bez háčků.</span></h2><p class="lead up">Žádná registrace, žádné závazky ani skryté poplatky. Platíš kartou nebo MultiSportem.</p></div>
+      <div class="seg glass up" id="seg"><span class="pill"></span><button class="on" data-t="z">Základní</button><button data-t="s">Student / senior</button></div>
     </div>
     <div class="pgrid">
-      <div class="pc rv-up"><h4>Jednorázový vstup</h4><div class="pr"><span class="pv" data-z="140" data-s="120">140</span><small>Kč</small></div><div class="per">Ideální na vyzkoušení</div><ul><li>Celá posilovna i kardio zóna</li><li>Rada od personálu zdarma</li><li>Proteinový bar s Wi-Fi</li></ul><a href="#kontakt" data-link class="btn btn-ghost">Přijít zkusit</a></div>
-      <div class="pc feat rv-up"><span class="pop">Nejoblíbenější</span><h4>Permanentka 1 měsíc</h4><div class="pr"><span class="pv" data-z="890" data-s="790">890</span><small>Kč</small></div><div class="per" data-perm="1">Vychází na <b class="pd">30</b> Kč / den</div><ul><li>Neomezené vstupy 7 dní v týdnu</li><li>Silová i kardio zóna</li><li>Konzultace k tréninku na baru</li></ul><a href="#kontakt" data-link class="btn btn-red">Chci permanentku</a></div>
-      <div class="pc rv-up"><h4>Permanentka 12 měsíců</h4><div class="pr"><span class="pv" data-z="8200" data-s="7400">8200</span><small>Kč</small></div><div class="per" data-perm="12">Jen <b class="pm">683</b> Kč / měsíc</div><ul><li>Nejvýhodnější cena za měsíc</li><li>Celý rok bez starostí</li><li>Skvělé jako dárek</li></ul><a href="#kontakt" data-link class="btn btn-ghost">Celý rok makat</a></div>
+      <div class="pc glow up"><h4>Jednorázový vstup</h4><div class="pr"><span class="pv" data-z="140" data-s="120">140</span><small>Kč</small></div><div class="sub">Ideální na vyzkoušení</div><ul><li>Celá posilovna i kardio zóna</li><li>Rada od personálu zdarma</li><li>Bez registrace</li></ul><a href="#kontakt" data-link class="btn btn-glass">Přijít zkusit</a></div>
+      <div class="pc feat glow up"><span class="badge">Doporučujeme</span><h4>Permanentka 1 měsíc</h4><div class="pr"><span class="pv" data-z="890" data-s="790">890</span><small>Kč</small></div><div class="sub">Při 3 trénincích týdně jen <b id="perVisit">69 Kč</b> za trénink</div><ul><li>Neomezené vstupy 7 dní v týdnu</li><li>Silová, kardio i funkční zóna</li><li>Konzultace k tréninku na baru</li></ul><a href="#kontakt" data-link class="btn btn-red">Chci permanentku</a></div>
+      <div class="pc glow up"><h4>Permanentka 12 měsíců</h4><div class="pr"><span class="pv" data-z="8200" data-s="7400">8200</span><small>Kč</small></div><div class="sub">Vychází na <b id="perMonth">683 Kč</b> měsíčně</div><ul><li>Nejvýhodnější cena za měsíc</li><li>Celý rok bez starostí</li><li>Skvělý dárek pro parťáka</li></ul><a href="#kontakt" data-link class="btn btn-glass">Celý rok makat</a></div>
     </div>
-    <div class="plist rv-up">
-      <div class="prow"><span>Permanentka 3 měsíce</span><b class="pv" data-z="2600" data-s="2300">2600 Kč</b></div>
-      <div class="prow"><span>Permanentka 6 měsíců</span><b class="pv" data-z="4800" data-s="4400">4800 Kč</b></div>
-      <div class="prow"><span>10 vstupů<small>platnost 3 měsíce</small></span><b class="pv" data-z="890" data-s="790">890 Kč</b></div>
-      <div class="prow"><span>Solárium<small>Ergoline 600</small></span><b>12 Kč/min</b></div>
-      <div class="prow"><span>Solárium 100 minut</span><b>1000 Kč</b></div>
-      <div class="prow"><span>Osobní trénink<small>cena po domluvě s trenérem</small></span><b>na dotaz</b></div>
+    <div class="pmore">
+      <div class="plist up">
+        <div class="prow"><span>Permanentka 3 měsíce</span><b class="pv" data-z="2600" data-s="2300" data-suf=" Kč">2600 Kč</b></div>
+        <div class="prow"><span>Permanentka 6 měsíců</span><b class="pv" data-z="4800" data-s="4400" data-suf=" Kč">4800 Kč</b></div>
+        <div class="prow"><span>10 vstupů<small>platnost 3 měsíce</small></span><b class="pv" data-z="890" data-s="790" data-suf=" Kč">890 Kč</b></div>
+        <div class="prow"><span>Solárium Ergoline 600<small>100 minut za 1000 Kč</small></span><b>12 Kč/min</b></div>
+        <div class="prow"><span>Osobní trénink<small>cena po domluvě s trenérem</small></span><b>na dotaz</b></div>
+      </div>
+      <div class="calc up">
+        <h4>Co se ti<br>vyplatí?</h4>
+        <p class="q">Posuň, kolikrát týdně chceš chodit, a ukážeme ti nejlevnější variantu.</p>
+        <div class="val"><span>Tréninků týdně</span><b id="cVal">3×</b></div>
+        <input type="range" id="cRange" min="1" max="6" value="3" aria-label="Počet tréninků týdně">
+        <div class="rec"><small>Doporučujeme</small><b id="cBest">Permanentka 1 měsíc</b><span id="cWhy"></span></div>
+      </div>
     </div>
-    <div class="pnote rv-up"><span>Ceník platný od 1. 10. 2022</span><span>Přijímáme MultiSport</span><span>Studenti a důchodci se slevou</span></div>
+    <div class="pnote up"><span>Ceník platný od 1. 10. 2022</span><span>Přijímáme MultiSport</span><span>Platba kartou</span></div>
   </div>
 </section>
 
-<!-- PRODUCTS -->
-<section id="produkty" class="sec">
-  <div class="wrap">
-    <span class="eyebrow">Produkty</span>
-    <h2 class="h2 split">Doplňky & <em>bar</em></h2>
-    <p class="lead rv-up">Celá balení koupíš přímo u nás, nebo ti dávku namícháme na baru. Kvalifikovaný personál poradí, co se hodí k tvému tréninku.</p>
-    <div class="tabs" id="pTabs">
-      <button class="tab on" data-f="baleni">Celá balení</button>
-      <button class="tab" data-f="davky">Dávky na baru</button>
-      <button class="tab" data-f="napoje">Nápoje</button>
-      <button class="tab" data-f="snack">Svačina & pomůcky</button>
+<!-- BAR -->
+<section id="bar" class="sec">
+  <div class="wrap bar-g">
+    <div>
+      <span class="kicker"><i></i>Bar & výživa <b>/ 05</b></span>
+      <h2 class="h2 split">Dobij se <span class="r">po tréninku.</span></h2>
+      <p class="lead up">Shake namícháme hned na baru, celá balení si můžeš odnést domů. Nevíš, co vybrat? Poradíme zdarma.</p>
+      <div class="bar-ph up" style="margin-top:34px"><img src="img/finefitness-pardubice-posilovna-7.jpg" alt="Proteinový bar Fine Fitness" loading="lazy"><div class="cap glass"><div><b>Proteinový bar</b><span>Wi-Fi · káva · doplňky Extrifit</span></div><span class="chip glass" style="height:34px">Otevřeno s fitkem</span></div></div>
     </div>
-    <div class="shop">
-      <div class="shop-img rv-clip"><img data-r="26/020802/original/finefitness-pardubice-vyziva-2.jpg" alt="Doplňky stravy Fine Fitness"><div class="cap"><b>Extrifit<br>& další</b><p style="color:#ccc;font-size:14px;margin-top:6px">Poradíme s výběrem zdarma</p></div></div>
-      <div class="prod-grid" id="prodGrid"></div>
+    <div style="padding-top:clamp(0px,6vw,120px)">
+      <div class="bar-tabs" id="barTabs">
+        <button class="on" data-k="shake">Shaky & dávky</button><button data-k="napoje">Nápoje</button><button data-k="baleni">Celá balení</button><button data-k="snack">Svačina & pomůcky</button>
+      </div>
+      <ul class="menu-list" id="barList"></ul>
+      <div class="bar-foot"><span>🥤 Shake hotový za minutu</span><span>💬 Poradíme s výběrem</span><span>📶 Wi-Fi zdarma</span></div>
     </div>
   </div>
 </section>
 
 <!-- TRAINERS -->
-<section id="treneri" class="sec" style="background:var(--ink)">
+<section id="treneri" class="sec" style="background:var(--bg2)">
   <div class="wrap">
-    <span class="eyebrow">Trenéři</span>
-    <h2 class="h2 split">Trénuj s <em>nejlepšími</em></h2>
-    <p class="lead rv-up">Individuální přístup pro začátečníky i pokročilé. Osobně tě povedou a sestaví tréninkový i výživový plán pro tvůj cíl.</p>
-    <div class="tgrid">
-      <article class="tr rv-up"><img data-r="ab/23f1db/original/finefitness-pardubice-slavoj-bednar-12.jpg" alt="Slavoj Bednář"><div class="bd"><span class="role">Majitel · Mr. Universe · Profi NABBA</span><h3>Slavoj Bednář</h3><p>„Člověk může dokázat prakticky cokoli, když opravdu chce. Většinou jsme my sami tou největší překážkou.”</p><div class="chips"><span>Mgr. farmacie</span><span>Certifikovaný trenér</span><span>Výživový poradce</span><span>Extrifit team</span></div><a href="#kontakt" data-link class="btn btn-red magnetic">Trénink se Slavojem</a></div></article>
-      <article class="tr rv-up"><img data-r="99/ef9aa5/original/michal-vrany-1.jpg" alt="Michal Vraný"><div class="bd"><span class="role">Kondiční trenér · Mgr. TV a sportu</span><h3>Michal Vraný</h3><p>„Po malých krocích k vysněnému cíli.” Kondiční cvičení, správné držení těla a core — ve spolupráci s fyzioterapeutem.</p><div class="chips"><span>Osobní tréninky</span><span>Tréninkové plány</span><span>Skupiny & firmy</span><span>Bosu</span><span>Atletická průprava</span></div><a href="#kontakt" data-link class="btn btn-red magnetic">Trénink s Michalem</a></div></article>
+    <div class="tr-g">
+      <div>
+        <span class="kicker"><i></i>Trenéři <b>/ 06</b></span>
+        <h2 class="h2 split">Trénuj s <span class="r">nejlepšími.</span></h2>
+        <p class="lead up">Osobně tě povedou, opraví techniku a sestaví plán tréninku i jídla přesně pro tvůj cíl.</p>
+        <div class="tr-pick" id="trPick">
+          <button class="on" data-i="0"><span class="nm">Slavoj<br>Bednář</span><span class="rl">Majitel<br>2× Mr. Universe</span></button>
+          <button data-i="1"><span class="nm">Michal<br>Vraný</span><span class="rl">Kondiční<br>trenér</span></button>
+        </div>
+      </div>
+      <div class="tr-card up">
+        <img src="img/finefitness-pardubice-slavoj-bednar-12.jpg" alt="Slavoj Bednář" data-i="0">
+        <img src="img/michal-vrany-1.jpg" alt="Michal Vraný" data-i="1" class="off">
+        <div class="tr-info glass">
+          <div class="tr-p on" data-i="0"><q>Člověk může dokázat prakticky cokoli, když opravdu chce. Většinou jsme my sami tou největší překážkou.</q><div class="chips"><span>Mgr. farmacie</span><span>Certifikovaný trenér</span><span>Výživový poradce</span><span>Profi NABBA</span></div><a href="tel:+420775211250" class="btn btn-red btn-sm">Domluvit trénink se Slavojem</a></div>
+          <div class="tr-p" data-i="1"><q>Po malých krocích k vysněnému cíli. Jen na kvalitních základech jde postavit tvoje nové já.</q><div class="chips"><span>Mgr. tělovýchovy</span><span>Kondiční trénink</span><span>Core & držení těla</span><span>Skupiny & firmy</span></div><a href="tel:+420775211250" class="btn btn-red btn-sm">Domluvit trénink s Michalem</a></div>
+        </div>
+      </div>
     </div>
-    <div class="timeline" id="tl"><span class="tl-fill"></span>
-      <div class="tl"><b>2001</b><span>Vicemistr světa juniorů</span></div>
-      <div class="tl"><b>2004</b><span>Vítěz Mr. Illinois USA</span></div>
-      <div class="tl"><b>2012</b><span>Vítěz Mr. Universe</span></div>
-      <div class="tl"><b>2013</b><span>Obhajoba Mr. Universe</span></div>
-      <div class="tl"><b>2015</b><span>Vítěz MS profesionálů NABBA & Lee Priest Classic PRO</span></div>
+    <div class="trophy">
+      <div class="tp glow up"><b>2001</b><span>Vicemistr světa juniorů</span></div>
+      <div class="tp glow up"><b>2004</b><span>Vítěz Mr. Illinois USA</span></div>
+      <div class="tp glow up"><b>2012</b><span>Vítěz Mr. Universe</span></div>
+      <div class="tp glow up"><b>2013</b><span>Obhájce titulu Mr. Universe</span></div>
+      <div class="tp glow up"><b>2015</b><span>Mistr světa profesionálů NABBA</span></div>
     </div>
   </div>
 </section>
 
 <!-- REVIEWS -->
 <section id="recenze" class="sec">
-  <div class="wrap rv">
-    <div>
-      <span class="eyebrow">Recenze</span>
-      <p class="rv-big split" style="margin-top:16px">Co o nás říkají ti, kdo u nás makají</p>
-      <div class="rv-actions">
-        <a href="https://www.google.com/maps/search/?api=1&query=Fine+Fitness+Jindřišská+276+Pardubice" target="_blank" rel="noopener" class="btn btn-red">Recenze na Google ↗</a>
-      </div>
-    </div>
-    <div class="rv-card rv-up">
-      <div class="rv-slide on">
-        <div class="qm">“</div>
-        <p>Musím pochválit nejen velké prostory plné denního světla, vysoké stropy a útulno, ale i celkový design. Co mě ohromilo, byl designový a prostorný bar… wow. Už na první pohled bylo poznat, že fitko dával dohromady profík.</p>
-        <div class="rv-who"><span class="av">KK</span><div><b>Kateřina Kyptová</b><small>přední česká kulturistka</small></div></div>
-      </div>
-      <div class="rv-slide">
-        <div class="qm">“</div>
-        <p>Nejvíc není být Mr. Universe a Mr. World, ale spolupráce s lidmi ve Fine Fitness — předat jim zkušenosti a ukázat životní styl, který vede k dobrému pocitu ze sebe sama. Proto Fine Fitness vzniklo.</p>
-        <div class="rv-who"><span class="av">SB</span><div><b>Slavoj Bednář</b><small>majitel, 2× Mr. Universe</small></div></div>
-      </div>
-      <!-- SEM DOPLNIT SKUTEČNÉ RECENZE Z GOOGLE (zkopírovat .rv-slide) -->
-      <div class="rv-dots" id="rvDots"></div>
-    </div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap rv-head">
+    <div><span class="kicker" style="color:#fff"><i style="background:#fff"></i>Recenze <b style="color:#ffb3b0">/ 07</b></span><h2 class="h2 split">Lidi to tu <span class="o">milujou.</span></h2><p class="lead up" style="color:#d8d8d8">Skutečná hodnocení lidí, kteří u nás trénují. Bez úprav, přímo z Googlu.</p></div>
+    <div class="score glass up"><b>4,8</b><div><div class="st stars">★★★★★</div><span>152 recenzí</span><span class="g-logo"><svg width="16" height="16" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google</span></div></div>
   </div>
+  <div class="rv-rows"><div class="rv-row" id="rvRow1"></div><div class="rv-row" id="rvRow2"></div></div>
+  <div class="rv-cta"><a href="https://www.google.com/maps/place/FINE+fitness/@50.0346008,15.777615,17z/data=!4m8!3m7!1s0x470dcc9300662d29:0x9fac957ea0f26f35!8m2!3d50.0346008!4d15.777615!9m1!1b1" target="_blank" rel="noopener" class="btn btn-glass">Všechny recenze na Googlu ↗</a></div>
 </section>
 
 <!-- GALLERY -->
 <section id="galerie" class="sec">
   <div class="wrap">
-    <span class="eyebrow">Galerie</span>
-    <h2 class="h2 split">Mrkni <em>dovnitř</em></h2>
-    <div class="gal" id="gal">
-      <a href="#"><img data-r="34/167350/original/finefitness-pardubice-posilovna-14.jpg" alt=""></a>
-      <a href="#"><img data-r="43/7c877f/original/finefitness-galerie-6.jpg" alt=""></a>
-      <a href="#"><img data-r="34/167350/original/finefitness-pardubice-posilovna-11.jpg" alt=""></a>
-      <a href="#"><img data-r="43/7c877f/original/finefitness-galerie-9.jpg" alt=""></a>
-      <a href="#"><img data-r="43/7c877f/original/finefitness-galerie-3.jpg" alt=""></a>
-      <a href="#"><img data-r="b8/84a941/original/finefitness-pardubice-posilovna-4.jpg" alt=""></a>
-      <a href="#"><img data-r="43/7c877f/original/finefitness-galerie-4.jpg" alt=""></a>
-      <a href="#"><img data-r="ab/23f1db/original/finefitness-pardubice-slavoj-bednar-5.jpg" alt=""></a>
+    <span class="kicker"><i></i>Galerie <b>/ 08</b></span>
+    <h2 class="h2 split">Mrkni <span class="r">dovnitř.</span></h2>
+    <div class="gal-wrap">
+      <div class="gal" id="gal">
+        <div class="gi g1"><img src="img/finefitness-pardubice-posilovna-13.jpg" alt="Hlavní sál" loading="lazy"><span class="lbl glass"><i></i>Hlavní sál</span></div>
+        <div class="gi g2"><img src="img/finefitness-pardubice-posilovna-11.jpg" alt="Jednoručky" loading="lazy"><span class="lbl glass"><i></i>Volné váhy</span></div>
+        <div class="gi g3"><img src="img/finefitness-pardubice-posilovna-2.jpg" alt="Osy a kotouče" loading="lazy"><span class="lbl glass"><i></i>Osy & kotouče</span></div>
+        <div class="gi g4"><img src="img/finefitness-pardubice-posilovna-14.jpg" alt="Stroje na nohy" loading="lazy"><span class="lbl glass"><i></i>Nohy</span></div>
+        <div class="gi g5"><img src="img/finefitness-pardubice-posilovna-6.jpg" alt="Kladky" loading="lazy"><span class="lbl glass"><i></i>Kladky</span></div>
+        <div class="gi g6"><img src="img/finefitness-pardubice-otevreni-10.jpg" alt="Kardio" loading="lazy"><span class="lbl glass"><i></i>Kardio</span></div>
+        <div class="gi g7"><img src="img/finefitness-pardubice-posilovna-1.jpg" alt="Hammer Strength" loading="lazy"><span class="lbl glass"><i></i>Hammer Strength</span></div>
+      </div>
+      <div class="gal-tape" style="top:42%"><div class="tt" id="tape"><span>Hammer Strength</span><span>Life Fitness</span><span>Extrifit</span><span>Mr. Universe</span><span>Pardubice</span><span>No excuses</span></div></div>
     </div>
   </div>
 </section>
-<div id="lb"><button class="x">×</button><button class="pv">‹</button><img alt=""><button class="nx">›</button></div>
+<div id="lb"><button class="x glass" aria-label="Zavřít">×</button><button class="pv glass" aria-label="Předchozí">‹</button><img alt=""><button class="nx glass" aria-label="Další">›</button></div>
 
 <!-- CONTACT -->
-<section id="kontakt" class="sec" style="padding-top:0">
-  <div class="wrap ct">
-    <div>
-      <span class="eyebrow">Kontakt</span>
-      <h2 class="h2 split">Přijď <em>makat</em></h2>
-      <p class="lead rv-up">Najdeš nás na křižovatce Jindřišská × Hronovická. Vchod je z ulice Hronovická (nalevo, za rohem). Placené parkoviště přímo u budovy.</p>
-      <div class="ct-info">
-        <a class="ci rv-up" href="https://mapy.cz/zakladni?q=50.0346047N%2015.7777744E" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small>Adresa</small><b>Jindřišská 276, 530 02 Pardubice</b></div></a>
-        <a class="ci rv-up" href="tel:+420775211250"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></span><div><small>Telefon</small><b>+420 775 211 250</b></div></a>
-        <a class="ci rv-up" href="mailto:posilovna@finefitness.cz"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><small>E-mail</small><b>posilovna@finefitness.cz</b></div></a>
-        <div class="ci rv-up"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div style="flex:1"><small>Otevírací doba</small>
-          <table class="hours" id="hours">
-            <tr data-d="1"><td>Pondělí</td><td>6:30 – 21:00</td></tr><tr data-d="2"><td>Úterý</td><td>6:30 – 21:00</td></tr><tr data-d="3"><td>Středa</td><td>6:30 – 21:00</td></tr><tr data-d="4"><td>Čtvrtek</td><td>6:30 – 21:00</td></tr><tr data-d="5"><td>Pátek</td><td>6:30 – 21:00</td></tr><tr data-d="6"><td>Sobota</td><td>9–13 · 16–20</td></tr><tr data-d="0"><td>Neděle</td><td>9–13 · 16–20</td></tr>
-          </table></div></div>
+<section id="kontakt" class="sec">
+  <div class="wrap">
+    <span class="kicker"><i></i>Kontakt <b>/ 09</b></span>
+    <h2 class="h2 split">Najdeš nás <span class="r">tady.</span></h2>
+    <div class="ct-map up">
+      <iframe loading="lazy" title="Mapa – Fine Fitness Pardubice" src="https://maps.google.com/maps?q=50.0346008,15.777615&z=16&output=embed"></iframe>
+      <div class="pin"><div class="pp"><span>F</span></div></div>
+      <div class="ct-card glass">
+        <h3>Fine Fitness</h3>
+        <div class="adr">Jindřišská 276, 530 02 Pardubice<small>Vchod z ulice Hronovická (vlevo, za rohem). Placené parkoviště přímo u budovy.</small></div>
+        <div class="nav-btns">
+          <a class="main" href="https://www.google.com/maps/dir/?api=1&destination=50.0346008,15.777615" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>Navigovat sem</a>
+          <a href="https://mapy.cz/zakladni?x=15.777615&y=50.0346008&z=17&source=coor&id=15.777615%2C50.0346008" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Mapy.cz</a>
+          <a href="https://waze.com/ul?ll=50.0346008,15.777615&navigate=yes" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="11" r="8"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M9 14c1.5 1.3 4.5 1.3 6 0"/></svg>Waze</a>
+          <a href="#" id="locBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>Jak daleko?</a>
+        </div>
+        <div class="dist" id="dist"></div>
+        <table class="hrs" id="hrs">
+          <tr data-d="1"><td>Pondělí</td><td>6:30 – 21:00</td></tr><tr data-d="2"><td>Úterý</td><td>6:30 – 21:00</td></tr><tr data-d="3"><td>Středa</td><td>6:30 – 21:00</td></tr><tr data-d="4"><td>Čtvrtek</td><td>6:30 – 21:00</td></tr><tr data-d="5"><td>Pátek</td><td>6:30 – 21:00</td></tr><tr data-d="6"><td>Sobota</td><td>9–13 · 16–20</td></tr><tr data-d="0"><td>Neděle</td><td>9–13 · 16–20</td></tr>
+        </table>
+        <div class="ct-row"><a href="tel:+420775211250"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>Zavolat</a><a href="mailto:posilovna@finefitness.cz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>E-mail</a></div>
       </div>
     </div>
-    <div>
-      <div class="map rv-up"><iframe loading="lazy" title="Mapa Fine Fitness" src="https://maps.google.com/maps?q=50.0346047,15.7777744&z=16&output=embed"></iframe></div>
-      <form class="f rv-up" id="form">
-        <h4>Domluv si první trénink</h4>
-        <div class="row"><input required name="jmeno" placeholder="Jméno"><input required name="tel" type="tel" placeholder="Telefon"></div>
-        <div class="chk">
-          <label><input type="checkbox" name="zajem" value="Permanentka" checked><span>Permanentka</span></label>
-          <label><input type="checkbox" name="zajem" value="Osobní trénink"><span>Osobní trénink</span></label>
-          <label><input type="checkbox" name="zajem" value="Výživa"><span>Výživa</span></label>
-          <label><input type="checkbox" name="zajem" value="Solárium"><span>Solárium</span></label>
-        </div>
+    <div class="ct-form">
+      <div><h3 class="h2" style="font-size:clamp(46px,5.4vw,84px)">Napiš nám,<br><span class="r">ozveme se.</span></h3><p class="lead">Chceš osobní trénink, jídelníček nebo se jen na něco zeptat? Vyplň pár údajů a připravíme ti zprávu.</p></div>
+      <form class="f up" id="form">
+        <div class="row"><input required name="jmeno" placeholder="Jméno" autocomplete="name"><input required name="tel" type="tel" placeholder="Telefon" autocomplete="tel"></div>
+        <div class="chk"><label><input type="checkbox" name="z" value="Permanentka" checked><span>Permanentka</span></label><label><input type="checkbox" name="z" value="Osobní trénink"><span>Osobní trénink</span></label><label><input type="checkbox" name="z" value="Výživa"><span>Výživa</span></label><label><input type="checkbox" name="z" value="Solárium"><span>Solárium</span></label></div>
         <textarea name="zprava" placeholder="Tvůj cíl nebo dotaz (nepovinné)"></textarea>
-        <button class="btn btn-red" type="submit">Odeslat poptávku <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <p class="ok" id="formOk">Otevírám e-mail s předvyplněnou zprávou ✓</p>
+        <button class="btn btn-red" type="submit">Odeslat <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="ok" id="ok">Otevírám e-mail s připravenou zprávou ✓</p>
       </form>
     </div>
   </div>
 </section>
 
-<section class="bigcta">
-  <div class="marquee dark"><div class="mq-track" id="mq2"><span>No pain no gain</span><span>Fine Fitness Pardubice</span><span>Makej chytře</span><span>Od roku 2011</span></div></div>
-  <div class="wrap" style="margin-top:80px">
-    <h2 class="split-ch">Tvoje <span class="out">nové já</span></h2>
-    <a href="#kontakt" data-link class="btn btn-red magnetic">Začni ještě dnes</a>
+<section class="final">
+  <div class="wrap">
+    <div class="big split-big"><span class="o">Tvoje</span><br>Nové já</div>
+    <p>Začíná prvním tréninkem. Ten nejtěžší krok je přijít — o zbytek se postaráme spolu.</p>
+    <a href="#kontakt" data-link class="btn btn-red mag">Začni ještě dnes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 </main>
@@ -648,203 +714,215 @@ footer{border-top:1px solid var(--line);padding:60px 0 30px;color:var(--grey);fo
 <footer>
   <div class="wrap">
     <div class="ft">
-      <div><a href="#hero" data-link class="logo" style="color:#fff"><span class="dot">F</span>FINE <b>FITNESS</b></a><p style="margin-top:16px;max-width:320px">Posilovna, kardio, výživa a solárium v Pardubicích. Pod vedením Mr. Universe Slavoje Bednáře.</p>
+      <div><a href="#hero" data-link class="logo"><svg viewBox="0 0 1167 638"><use href="#ff-fig" class="f"/><use href="#ff-txt" class="t"/></svg></a><p style="max-width:320px">Posilovna, kardio, výživa a solárium v centru Pardubic. Pod vedením 2× Mr. Universe Slavoje Bednáře.</p>
         <div class="soc"><a href="https://www.facebook.com/FineFitnessCzech" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.2V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a><a href="https://www.youtube.com/user/FineFitnessCZ" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.6 12 31 31 0 001 16.8a3 3 0 002.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 002.1-2.1 31 31 0 00.4-4.8 31 31 0 00-.4-4.8zM9.7 15.1V8.9L15.5 12z"/></svg></a></div></div>
-      <div><h6>Menu</h6><a href="#onas" data-link>O nás</a><a href="#stroje" data-link>Stroje</a><a href="#cenik" data-link>Ceník</a><a href="#produkty" data-link>Produkty</a><a href="#treneri" data-link>Trenéři</a></div>
-      <div><h6>Kontakt</h6><a href="tel:+420775211250">+420 775 211 250</a><a href="mailto:posilovna@finefitness.cz">posilovna@finefitness.cz</a><span style="display:block;padding:3px 0">Jindřišská 276<br>530 02 Pardubice</span></div>
+      <div><h6>Web</h6><a href="#stroje" data-link>Stroje</a><a href="#cenik" data-link>Ceník</a><a href="#bar" data-link>Bar & výživa</a><a href="#treneri" data-link>Trenéři</a><a href="#recenze" data-link>Recenze</a></div>
+      <div><h6>Kontakt</h6><a href="tel:+420775211250">+420 775 211 250</a><a href="mailto:posilovna@finefitness.cz">posilovna@finefitness.cz</a><a href="https://www.google.com/maps/dir/?api=1&destination=50.0346008,15.777615" target="_blank" rel="noopener">Jindřišská 276, Pardubice</a></div>
       <div><h6>Provozovatel</h6><span style="display:block">Machala Group SE<br>Hybernská 1271/32<br>110 00 Praha 1<br>IČ: 24133418</span></div>
     </div>
-    <div class="fb"><span>© <span id="yr"></span> Fine Fitness Pardubice</span><span>Jindřišská 276 · Pardubice</span></div>
+    <div class="fb"><span>© <span id="yr"></span> Fine Fitness Pardubice</span><span>Žádné výmluvy. Jen výsledky.</span></div>
   </div>
 </footer>
+<a href="#hero" data-link id="totop" class="glass" aria-label="Nahoru"><svg class="ring" viewBox="0 0 54 54"><circle cx="27" cy="27" r="25"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
-/* ===== FOTKY: lokální složka img/, záložně originál z finefitness.cz ===== */
-const REMOTE='http://www.finefitness.cz/storage/gallery/';
-document.querySelectorAll('img[data-r]').forEach(img=>{
-  const r=img.dataset.r, local='img/'+r.split('/').pop();
-  img.onerror=()=>{img.onerror=null;img.src=REMOTE+r;};
-  img.src=local;
-});
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-/* ===== PRODUKTY (z jejich webu) ===== */
-const P={
- baleni:[['WPC 2,27 kg','Protein',1240],['HYDO 77 2,27 kg','Protein',1290],['Micelar','Protein',630],['Isobeef','Protein',580],['GO 3 kg','Sacharidy',950],['BCAA 300 g','Aminokyseliny',490],['BCAA CPS','Aminokyseliny',390],['Beef Amino','Aminokyseliny',660],['Gluta','Aminokyseliny',380],['Hellnox','Před tréninkem',850],['Enox','Před tréninkem',650],['Crea Ethyl Ester','Kreatin',420],['Carni 1000 ml','Spalovač',440],['Syne','Spalovač',170],['Gela','Klouby',280],['Vita-C','Vitamíny',180]],
- davky:[['Protein','Dávka',25],['Isobeef','Dávka',30],['Cocotein','Dávka',80],['Weider Protein Drink','Nápoj',70],['Actinox','Před tréninkem',60],['Hellnox','Před tréninkem',45],['Enox','Před tréninkem',35],['Hell Gel','Energie',40],['Flap Jack','Energie',45],['BCAA','Aminokyseliny',20],['Gluta','Aminokyseliny',15],['GO','Sacharidy',15],['Carnitin Drink','Spalovač',38],['Carnitin ampule','Spalovač',40],['Iont 0,5 l','Ionťák',15],['Green Tea','Nápoj',38]],
- napoje:[['Káva','Teplé',30],['Káva s mlékem','Teplé',35],['Káva Picollo','Teplé',25],['Čaj','Teplé',15],['Red Bull','Energie',40],['V2O','Nápoj',38],['Rajec 0,75 l','Voda',18],['Rajec 1,5 l','Voda',20],['Sójové mléko','Doplněk',10]],
- snack:[['Extrifit tyčka','Svačina',45],['Corny','Svačina',18],['Banán','Svačina',10],['Háky','Pomůcky',280],['Šejkr 500 ml','Pomůcky',85],['Šejkr 300 ml','Pomůcky',70],['Sprchový gel','Pomůcky',65],['Žvýkačky Bitters','Svačina',49]]
+/* ===== STROJE ===== */
+const EX=[
+ {k:'kardio',ic:'🏃',t:'Kardio',s:'Spálit, rozehřát, zlepšit kondici',img:'finefitness-pardubice-posilovna-4.jpg',it:[
+  ['Běžecké pásy','řada profesionálních pásů','Life Fitness'],['Eliptické trenažéry (orbitreky)','šetrné ke kloubům','Life Fitness'],['Steppery','schody bez schodů','Life Fitness'],['Rotopedy','sed i stoj','Kardio'],['Spinningové kolo','intervaly a HIIT','Kardio']]},
+ {k:'zada',ic:'🦾',t:'Záda',s:'Šířka a tloušťka zad',img:'finefitness-pardubice-posilovna-1.jpg',it:[
+  ['ISO-Lateral stahování','plate-loaded, každá ruka zvlášť','Hammer Strength'],['ISO-Lateral veslování','tloušťka zad','Hammer Strength'],['Horní kladka','stahování k hrudníku','Life Fitness'],['Spodní kladka','přítahy vsedě','Life Fitness'],['Hrazda & bradla','shyby a kliky na bradlech','Volná zóna'],['Mrtvý tah','olympijská osa + kotouče','Volné váhy']]},
+ {k:'hrudnik',ic:'💪',t:'Hrudník',s:'Tlaky, rozpažování, síla',img:'finefitness-pardubice-posilovna-13.jpg',it:[
+  ['ISO-Lateral bench press','tlak na rovině','Hammer Strength'],['ISO-Lateral šikmý tlak','horní hrudník','Hammer Strength'],['Bench lavice','rovná i šikmá','Volné váhy'],['Kabelový crossover','rozpažování na kladkách','Life Fitness'],['Bradla','dipy na hrudník a triceps','Volná zóna']]},
+ {k:'nohy',ic:'🦵',t:'Nohy & zadek',s:'Dřep, tlak, izolace',img:'finefitness-pardubice-posilovna-14.jpg',it:[
+  ['Leg press','tlak nohama','Hammer Strength'],['Dřepovací klec & stojan','těžký dřep bezpečně','Volné váhy'],['Předkopávání','izolace stehen','Life Fitness'],['Zakopávání','hamstringy','Life Fitness'],['Lýtka','vestoje i vsedě','Stroj'],['Kladka na hýždě','zanožování a abdukce','Life Fitness']]},
+ {k:'ruce',ic:'🏋️',t:'Ramena & ruce',s:'Tlaky nad hlavu, biceps, triceps',img:'finefitness-pardubice-posilovna-6.jpg',it:[
+  ['ISO-Lateral tlak na ramena','plate-loaded','Hammer Strength'],['Kladky & lana','triceps, biceps, upažování','Life Fitness'],['EZ & olympijské osy','bicepsové a tricepsové cviky','Volné váhy'],['Jednoručky','od lehkých po těžké','Volné váhy']]},
+ {k:'volne',ic:'⚡',t:'Volné váhy & funkční',s:'Klasika, která nikdy nezklame',img:'finefitness-pardubice-posilovna-11.jpg',it:[
+  ['Řada jednoruček','velký rozsah vah','Volné váhy'],['Kettlebelly','swingy, dřepy, funkční trénink','Funkční'],['Olympijské osy & kotouče','na dřep, bench i mrtvý tah','Volné váhy'],['Boxovací pytel','vybít se po práci','Funkční'],['TRX','cviky s vlastní vahou','Funkční'],['Strečinková zóna','měkká podlaha, žebřiny, míče','Mobilita']]},
+ {k:'wellness',ic:'☀️',t:'Wellness & zázemí',s:'Regenerace a pohodlí',img:'finefitness-pardubice-posilovna-10.jpg',it:[
+  ['Turbosolárium Ergoline 600','12 Kč / minuta','Ergoline'],['Proteinový bar','shaky, káva, Wi-Fi','Bar'],['Šatny se skříňkami','prostorné','Zázemí'],['Sprchy','čisté, po tréninku rovnou dál','Zázemí'],['Klimatizace','v celé posilovně','Zázemí']]}
+];
+const exNav=$('#exNav'),exList=$('#exList'),exImg=$('#exImg');
+exNav.innerHTML=EX.map((c,i)=>`<button class="${i?'':'on'}" data-i="${i}"><span><span class="ic">${c.ic}</span>${c.t}</span><small>${c.it.length}</small></button>`).join('');
+function showEx(i,anim){const c=EX[i];
+  $$('button',exNav).forEach((b,j)=>b.classList.toggle('on',j==i));
+  const render=()=>{exList.innerHTML=c.it.map((m,j)=>`<li><span class="n">${String(j+1).padStart(2,'0')}</span><span class="nm">${m[0]}<small>${m[1]}</small></span><span class="br ${m[2]==='Hammer Strength'?'hs':''}">${m[2]}</span></li>`).join('');
+    exImg.src='img/'+c.img;$('#exCapT').textContent=c.t;$('#exCapS').textContent=c.s+' · '+c.it.length+' položek';
+    if(anim&&window.gsap){gsap.fromTo('#exList li',{x:30,opacity:0},{x:0,opacity:1,duration:.5,stagger:.05,ease:'power3.out'});gsap.fromTo(exImg,{scale:1.1,opacity:.3},{scale:1,opacity:1,duration:.8,ease:'power3.out'});}};
+  render();}
+exNav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showEx(+b.dataset.i,true)});
+showEx(0,false);
+
+/* ===== BAR ===== */
+const BAR={
+ shake:[['Protein shake','dávka',25],['Isobeef','hovězí protein',30],['Cocotein','kokosový shake',80],['Weider Protein Drink','hotový drink',70],['Actinox','před tréninkem',60],['Hellnox','před tréninkem',45],['Enox','před tréninkem',35],['BCAA','aminokyseliny',20],['Gluta','glutamin',15],['GO','sacharidy',15],['Carnitin Drink','spalovač',38],['Iont 0,5 l','ionťák',15]],
+ napoje:[['Káva','espresso',30],['Káva s mlékem','',35],['Káva Piccolo','',25],['Čaj','',15],['Red Bull','energy',40],['Green Tea','drink',38],['V2O','vitamínová voda',38],['Rajec 0,75 l','voda',18],['Rajec 1,5 l','voda',20]],
+ baleni:[['WPC 2,27 kg','protein',1240],['Hydro 77 2,27 kg','hydrolyzát',1290],['Micelar','kasein',630],['Isobeef','hovězí protein',580],['GO 3 kg','sacharidy',950],['BCAA 300 g','aminokyseliny',490],['Beef Amino','aminokyseliny',660],['Hellnox','před tréninkem',850],['Enox','před tréninkem',650],['Crea Ethyl Ester','kreatin',420],['Carni 1000 ml','karnitin',440],['Gela','klouby',280]],
+ snack:[['Extrifit tyčka','proteinová',45],['Flap Jack','ovesná',45],['Corny','tyčinka',18],['Banán','',10],['Háky','na tahy',280],['Šejkr 500 ml','',85],['Šejkr 300 ml','',70],['Sprchový gel','',65]]
 };
-const pg=document.getElementById('prodGrid');
-function renderProd(k){
-  pg.innerHTML=P[k].map(p=>`<div class="prod"><span class="cat">${p[1]}</span><h5>${p[0]}</h5><span class="pp">${p[2]} <small>Kč</small></span></div>`).join('');
-  if(window.gsap) gsap.from('#prodGrid .prod',{y:30,opacity:0,duration:.6,stagger:.035,ease:'power3.out'});
-}
-renderProd('baleni');
-document.querySelectorAll('#pTabs .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#pTabs .tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderProd(b.dataset.f);ScrollTrigger&&ScrollTrigger.refresh();});
+function showBar(k){$$('#barTabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  $('#barList').innerHTML=BAR[k].map(p=>`<li><span class="nm">${p[0]}${p[1]?`<small>${p[1]}</small>`:''}</span><span class="lead2"></span><span class="pp">${p[2]} <small>Kč</small></span></li>`).join('');
+  if(window.gsap)gsap.fromTo('#barList li',{y:14,opacity:0},{y:0,opacity:1,duration:.45,stagger:.03,ease:'power2.out'});}
+$('#barTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showBar(b.dataset.k)});
+showBar('shake');
 
-/* ===== OTEVŘENO TEĎ (čas Praha) ===== */
-(function(){
-  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Prague'}));
-  const d=now.getDay(), m=now.getHours()*60+now.getMinutes();
-  const slots=(d>=1&&d<=5)?[[390,1260]]:[[540,780],[960,1200]];
-  const open=slots.some(s=>m>=s[0]&&m<s[1]);
-  const dot=document.getElementById('liveDot'),t=document.getElementById('liveTxt');
-  if(open){const end=slots.find(s=>m>=s[0]&&m<s[1])[1];t.textContent='Právě otevřeno · do '+Math.floor(end/60)+':'+String(end%60).padStart(2,'0');}
-  else{dot.classList.add('off');const nx=slots.find(s=>m<s[0]);t.textContent=nx?'Zavřeno · otevíráme v '+Math.floor(nx[0]/60)+':'+String(nx[0]%60).padStart(2,'0'):'Zavřeno · otevíráme zítra';}
-  const tr=document.querySelector('#hours tr[data-d="'+d+'"]'); if(tr) tr.classList.add('today');
-  document.getElementById('yr').textContent=now.getFullYear();
-})();
+/* ===== RECENZE (skutečné z Google) ===== */
+const RV=[
+ ['Libor M.','Místní průvodce',5,'Příjemná posilovna, která má snad jediná v neděli dopoledne otevřeno. Navíc příjemná obsluha a hlavně možnost platit kartou. Je tu hodně místa, takže se dá příjemně posilovat.'],
+ ['John','před 4 lety',5,'Nejlepší fitko na světě. A že jsem cvičil i v Gold\'s Gym v LA.'],
+ ['Petr M.','před 8 lety',5,'Prostředí i personál na 10 hvězd. Musím vyzdvihnout trénink s trenérem Slavojem Bednářem, který byl luxus a prostě perfektní. Poradil a byl i kamarádský.'],
+ ['Nikola H.','před rokem',5,'Moc příjemné, hezké a praktické. Sortiment opravdu bohatý a každý si vybere dle svých preferencí. Moc příjemná obsluha! Těším se na další návštěvu. ❤️'],
+ ['Martin V.','před 6 lety',5,'Chodím sem už 8 let a měnit nechci. 😎'],
+ ['Oldřich K.','před 3 lety',5,'Skvěle vybavená posilovna s dobrou dostupností a parkovištěm. Profesionální přístup trenérů, doplňky od Extrifitu, příjemná obsluha.'],
+ ['Patrik Š.','před 4 lety',4,'V Pardubicích jedno z těch lepších gymů, potahat se tu dá celkem dobře a ještě na vás přitom dohlíží samotný Slavoj Bednář, co víc si přát? :-)'],
+ ['Gabriela V.','před 4 lety',5,'První dojem velmi dobrý, na recepci ochotný personál vše vysvětlil. Oceňuji, že se dá platit kartou. Dost místa. Za mě pecka.'],
+ ['Martin','Místní průvodce',4,'Zázemí se stroji na všechny partie. Dřepovací klec a stojan, opravdu velký výběr kardio strojů. Personál perfektní. Čistota fitka taky na 1.'],
+ ['Jens L.','před rokem',5,'Byl jsem zde během dovolené – dobře udržované, dobré vybavení a přátelský personál. Vřele doporučuji!'],
+ ['Peter H.','před 4 lety',5,'Bomba posilka. Super ochotný personál! Doporučuji a určitě zopakuji návštěvu!'],
+ ['Antonín H.','před rokem',5,'Skvělá atmosféra, vynikající trenér i obsluha. 👍💪'],
+ ['Renata L.','před 4 měsíci',5,'Je to tam pěkné a příjemné. Byla jsem tam s přítelem poprvé a rozhodli jsme se, že tam budeme chodit cvičit.'],
+ ['Veronika S.','před 9 lety',5,'Rodinná atmosféra, kvalifikovaný personál, skvěle vybavené.'],
+ ['tkout70','před rokem',5,'Příjemné prostředí, rozumné ceny a Sláva tam snad bydlí, protože je tam pořád. 😉👍🥇'],
+ ['Martin B.','před rokem',5,'Super fitko a hlavně Slavoj super trenér.']
+];
+const rvCard=r=>`<div class="rv glass"><div class="hd"><span class="av">${r[0].split(/[ .]/).filter(Boolean).map(x=>x[0]).join('').slice(0,2).toUpperCase()}</span><div><b>${r[0]}</b><small>${r[1]}</small></div><span class="st">${'★'.repeat(r[2])}<span style="opacity:.3">${'★'.repeat(5-r[2])}</span></span></div><p>${r[3]}</p></div>`;
+$('#rvRow1').innerHTML=RV.slice(0,8).map(rvCard).join('');
+$('#rvRow2').innerHTML=RV.slice(8).map(rvCard).join('');
 
-/* ===== CENÍK přepínač ===== */
-const sw=document.getElementById('pSwitch'),pill=sw.querySelector('.pill');
-function placePill(b){pill.style.width=b.offsetWidth+'px';pill.style.left=b.offsetLeft+'px';}
-function setPrices(t){
-  document.querySelectorAll('.pv').forEach(el=>{
-    const to=+el.dataset[t], from=parseInt(el.textContent)||0, suf=el.tagName==='B'?' Kč':'';
-    const o={v:from};
-    gsap.to(o,{v:to,duration:.8,ease:'power3.out',onUpdate:()=>el.textContent=Math.round(o.v)+suf});
-  });
-  const m1=t==='z'?890:790, y=t==='z'?8200:7400;
-  document.querySelector('.pd').textContent=Math.round(m1/30);
-  document.querySelector('.pm').textContent=Math.round(y/12);
-}
-sw.querySelectorAll('button').forEach(b=>b.onclick=()=>{sw.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');placePill(b);setPrices(b.dataset.t);});
-window.addEventListener('load',()=>placePill(sw.querySelector('.on')));
-window.addEventListener('resize',()=>placePill(sw.querySelector('.on')));
+/* ===== OTEVŘENO ===== */
+(function(){const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Prague'}));
+ const d=now.getDay(),m=now.getHours()*60+now.getMinutes(),sl=(d>=1&&d<=5)?[[390,1260]]:[[540,780],[960,1200]];
+ const f=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');const cur=sl.find(s=>m>=s[0]&&m<s[1]);
+ if(cur)$('#liveTxt').textContent='Právě otevřeno · do '+f(cur[1]);
+ else{$('#liveDot').classList.add('off');const nx=sl.find(s=>m<s[0]);$('#liveTxt').textContent=nx?'Zavřeno · otevíráme v '+f(nx[0]):'Zavřeno · otevíráme zítra';}
+ const tr=$('#hrs tr[data-d="'+d+'"]');tr&&tr.classList.add('today');$('#yr').textContent=now.getFullYear();})();
 
-/* ===== STROJE filtr ===== */
-document.querySelectorAll('#mTabs .tab').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('#mTabs .tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-  const f=b.dataset.f, cards=[...document.querySelectorAll('.mach')];
-  gsap.to(cards,{opacity:0,y:20,duration:.25,onComplete:()=>{
-    cards.forEach(c=>c.classList.toggle('hidden',f!=='all'&&c.dataset.c!==f));
-    gsap.fromTo(cards.filter(c=>!c.classList.contains('hidden')),{opacity:0,y:30},{opacity:1,y:0,duration:.6,stagger:.06,ease:'power3.out'});
-    ScrollTrigger.refresh();
-  }});
-});
+/* ===== CENÍK + KALKULAČKA ===== */
+const PR={z:{one:140,ten:890,m1:890,m3:2600,m6:4800,m12:8200},s:{one:120,ten:790,m1:790,m3:2300,m6:4400,m12:7400}};let T='z';
+const seg=$('#seg'),pill=$('.pill',seg);
+function placePill(){const b=$('button.on',seg);pill.style.width=b.offsetWidth+'px';pill.style.left=b.offsetLeft+'px';}
+function calc(){const n=+$('#cRange').value,p=PR[T],v=n*4.33;$('#cVal').textContent=n+'×';
+ $('#cRange').style.setProperty('--p',((n-1)/5*100)+'%');
+ const opts=[['Jednorázové vstupy',p.one*v],['10 vstupů',p.ten/10*v],['Permanentka 1 měsíc',p.m1],['Permanentka 3 měsíce',p.m3/3],['Permanentka 6 měsíců',p.m6/6],['Permanentka 12 měsíců',p.m12/12]];
+ const best=opts.reduce((a,b)=>b[1]<a[1]?b:a);$('#cBest').textContent=best[0];
+ $('#cWhy').textContent='≈ '+Math.round(best[1])+' Kč měsíčně · '+Math.round(best[1]/v)+' Kč za trénink';
+ $('#perVisit').textContent=Math.round(p.m1/(3*4.33))+' Kč';$('#perMonth').textContent=Math.round(p.m12/12)+' Kč';}
+$('#cRange').addEventListener('input',calc);
+$$('button',seg).forEach(b=>b.onclick=()=>{$$('button',seg).forEach(x=>x.classList.remove('on'));b.classList.add('on');T=b.dataset.t;placePill();
+ $$('.pv').forEach(el=>{const to=+el.dataset[T],o={v:parseInt(el.textContent)},suf=el.dataset.suf||'';gsap.to(o,{v:to,duration:.9,ease:'power3.out',onUpdate:()=>el.textContent=Math.round(o.v)+suf})});calc();});
+calc();addEventListener('resize',placePill);
 
-/* ===== RECENZE slider ===== */
-const slides=[...document.querySelectorAll('.rv-slide')],dots=document.getElementById('rvDots');let ri=0;
-slides.forEach((s,i)=>{const b=document.createElement('button');b.onclick=()=>goR(i);dots.appendChild(b);});
-function goR(i){slides[ri].classList.remove('on');dots.children[ri].classList.remove('on');ri=i;slides[ri].classList.add('on');dots.children[ri].classList.add('on');gsap.from(slides[ri].children,{y:20,opacity:0,stagger:.08,duration:.6,ease:'power3.out'});}
-dots.children[0].classList.add('on');setInterval(()=>goR((ri+1)%slides.length),7000);
+/* ===== TRENÉŘI ===== */
+$('#trPick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;
+ $$('#trPick button').forEach(x=>x.classList.toggle('on',x===b));$$('.tr-card img').forEach(im=>im.classList.toggle('off',im.dataset.i!==i));
+ $$('.tr-p').forEach(p=>p.classList.toggle('on',p.dataset.i===i));gsap.from('.tr-p.on>*',{y:16,opacity:0,stagger:.07,duration:.5,ease:'power3.out'});});
 
-/* ===== GALERIE lightbox ===== */
-const gl=[...document.querySelectorAll('#gal img')],lb=document.getElementById('lb'),lbi=lb.querySelector('img');let gi=0;
-function openLb(i){gi=(i+gl.length)%gl.length;lbi.src=gl[gi].currentSrc||gl[gi].src;lb.classList.add('on');}
-gl.forEach((im,i)=>im.parentElement.onclick=e=>{e.preventDefault();openLb(i);});
-lb.querySelector('.x').onclick=()=>lb.classList.remove('on');
-lb.querySelector('.pv').onclick=()=>openLb(gi-1);lb.querySelector('.nx').onclick=()=>openLb(gi+1);
-lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on');};
-document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')openLb(gi-1);if(e.key==='ArrowRight')openLb(gi+1);});
+/* ===== GALERIE LIGHTBOX ===== */
+const gl=$$('#gal img'),lb=$('#lb'),lbi=$('img',lb);let gi=0;
+const openLb=i=>{gi=(i+gl.length)%gl.length;lbi.src=gl[gi].src;lb.classList.add('on');lenis&&lenis.stop();};
+const closeLb=()=>{lb.classList.remove('on');lenis&&lenis.start();};
+gl.forEach((im,i)=>im.parentElement.onclick=()=>openLb(i));
+$('.x',lb).onclick=closeLb;$('.pv',lb).onclick=()=>openLb(gi-1);$('.nx',lb).onclick=()=>openLb(gi+1);
+lb.onclick=e=>{if(e.target===lb)closeLb()};
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')openLb(gi-1);if(e.key==='ArrowRight')openLb(gi+1);});
 
-/* ===== FORMULÁŘ → e-mail ===== */
-document.getElementById('form').onsubmit=e=>{
-  e.preventDefault();const f=e.target,z=[...f.querySelectorAll('[name=zajem]:checked')].map(x=>x.value).join(', ');
-  const body=`Jméno: ${f.jmeno.value}\nTelefon: ${f.tel.value}\nZájem: ${z}\n\n${f.zprava.value}`;
-  document.getElementById('formOk').style.display='block';
-  location.href='mailto:posilovna@finefitness.cz?subject='+encodeURIComponent('Poptávka z webu – '+f.jmeno.value)+'&body='+encodeURIComponent(body);
-};
+/* ===== VZDÁLENOST ===== */
+$('#locBtn').onclick=e=>{e.preventDefault();const out=$('#dist');if(!navigator.geolocation){out.textContent='Tvůj prohlížeč polohu nepodporuje.';return;}
+ out.textContent='Zjišťuji polohu…';navigator.geolocation.getCurrentPosition(p=>{const R=6371,la1=p.coords.latitude*Math.PI/180,la2=50.0346008*Math.PI/180,dl=(15.777615-p.coords.longitude)*Math.PI/180,dp=la2-la1;
+  const a=Math.sin(dp/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin(dl/2)**2,km=2*R*Math.asin(Math.sqrt(a));
+  out.innerHTML=`📍 Jsi asi <b>${km<1?Math.round(km*1000)+' m':km.toFixed(1).replace('.',',')+' km'}</b> od nás — ${km<1.5?'pěšky za '+Math.max(1,Math.round(km*12))+' min':'autem cca '+Math.max(2,Math.round(km*2.2))+' min'}.`;},()=>{out.textContent='Polohu se nepodařilo zjistit – zkus tlačítko Navigovat.';},{timeout:8000});};
 
-/* ===== MENU mobil ===== */
-const bg=document.getElementById('burger'),mob=document.getElementById('mob');
-bg.onclick=()=>{bg.classList.toggle('on');mob.classList.toggle('on');};
+/* ===== FORM ===== */
+$('#form').onsubmit=e=>{e.preventDefault();const f=e.target,z=$$('[name=z]:checked',f).map(x=>x.value).join(', ');
+ $('#ok').style.display='block';location.href='mailto:posilovna@finefitness.cz?subject='+encodeURIComponent('Dotaz z webu – '+f.jmeno.value)+'&body='+encodeURIComponent(`Jméno: ${f.jmeno.value}\nTelefon: ${f.tel.value}\nZájem: ${z}\n\n${f.zprava.value}`);};
+
+/* ===== MENU ===== */
+const bgr=$('#burger'),mob=$('#mob');bgr.onclick=()=>{bgr.classList.toggle('on');mob.classList.toggle('on');};
 
 /* ===== GSAP + LENIS ===== */
 gsap.registerPlugin(ScrollTrigger);
-const lenis=new Lenis({lerp:.09,smoothWheel:true});
-lenis.on('scroll',ScrollTrigger.update);
-gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
-lenis.stop();
+const lenis=new Lenis({lerp:.085,smoothWheel:true});
+lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);lenis.stop();
+$$('[data-link]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(!h||!h.startsWith('#'))return;e.preventDefault();bgr.classList.remove('on');mob.classList.remove('on');lenis.scrollTo(h,{offset:h==='#hero'?0:-20,duration:1.5});}));
 
-document.querySelectorAll('[data-link]').forEach(a=>a.addEventListener('click',e=>{
-  const h=a.getAttribute('href');if(!h||!h.startsWith('#'))return;e.preventDefault();
-  bg.classList.remove('on');mob.classList.remove('on');
-  lenis.scrollTo(h,{offset:h==='#hero'?0:-70,duration:1.4});
-}));
+// split headings into words
+$$('.split').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const fr=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){fr.appendChild(document.createTextNode(' '));return;}const o=document.createElement('span');o.className='w';o.innerHTML='<span>'+w+'</span>';fr.appendChild(o);});c.replaceWith(fr);}else if(c.nodeType===1&&c.tagName!=='BR')walk(c);});};walk(el);
+ const s=$$('.w>span',el);gsap.set(s,{yPercent:115});ScrollTrigger.create({trigger:el,start:'top 86%',once:true,onEnter:()=>gsap.to(s,{yPercent:0,duration:1.1,stagger:.06,ease:'power4.out'})});});
 
-// split text helpers
-function splitLines(el){const w=el.innerHTML.split(/(<em>.*?<\/em>|\s+)/).filter(s=>s&&s.trim());el.innerHTML=w.map(x=>`<span class="line-mask" style="display:inline-block;vertical-align:top"><span style="display:inline-block">${x}</span></span>`).join(' ');return el.querySelectorAll('.line-mask>span');}
-document.querySelectorAll('.split').forEach(el=>{
-  const s=splitLines(el);gsap.set(s,{yPercent:110});
-  ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:()=>gsap.to(s,{yPercent:0,duration:1,stagger:.06,ease:'power4.out'})});
-});
-document.querySelectorAll('.split-ch').forEach(el=>{
-  gsap.from(el,{scale:.8,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 80%'}});
-});
+// manifest words light up
+(function(){const mf=$('#mf');const walk=(n,red)=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const fr=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){fr.appendChild(document.createTextNode(' '));return;}const o=document.createElement('span');o.className='mw'+(red?' rr':'');o.textContent=w;fr.appendChild(o);});c.replaceWith(fr);}else if(c.nodeType===1)walk(c,c.classList.contains('rr'));});};walk(mf,false);
+ const ws=$$('.mw',mf);ScrollTrigger.create({trigger:mf,start:'top 80%',end:'bottom 45%',scrub:true,onUpdate:s=>{const k=Math.round(s.progress*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<k));}});})();
 
-// preloader
-const lnum=document.getElementById('lnum'),cnt={v:0};
-const intro=gsap.timeline();
-intro.to('#loader .lw span',{y:0,duration:.8,stagger:.04,ease:'power4.out'})
- .to('#loader .bar i',{scaleX:1,duration:1.4,ease:'power2.inOut'},'<.1')
- .to(cnt,{v:100,duration:1.4,ease:'power2.inOut',onUpdate:()=>lnum.textContent=Math.round(cnt.v)},'<')
- .to('#loader .lw span',{y:'-110%',duration:.6,stagger:.02,ease:'power3.in'})
- .to('.curtain',{scaleY:1,duration:.55,ease:'power4.inOut'},'-=.2')
- .set('#loader',{display:'none'})
- .set('.curtain',{transformOrigin:'top'})
- .to('.curtain',{scaleY:0,duration:.7,ease:'power4.inOut'})
+// LOADER
+const figP=$('#loader .fg'),lts=$$('#loader .lt'),cnt={v:0};
+const tl=gsap.timeline();
+tl.to(figP,{strokeDashoffset:0,duration:1.6,ease:'power2.inOut'})
+ .to(cnt,{v:100,duration:2.1,ease:'power2.inOut',onUpdate:()=>$('#ldNum').textContent=Math.round(cnt.v)},0)
+ .to('#ldBar',{scaleX:1,duration:2.1,ease:'power2.inOut'},0)
+ .to(figP,{fill:'#F7251F',stroke:'#F7251F',duration:.5},1.3)
+ .fromTo(lts,{opacity:0,y:40},{opacity:1,y:0,duration:.6,stagger:.05,ease:'power3.out'},1.1)
+ .to('#loader svg',{scale:1.06,duration:.4,ease:'power2.in'},'+=.25')
+ .to('#loader svg',{scale:.6,opacity:0,y:-30,duration:.5,ease:'power3.in'})
+ .to('.wipe',{scaleY:1,duration:.55,ease:'power4.inOut'},'-=.25')
+ .set('#loader',{display:'none'}).set('.wipe',{transformOrigin:'top'})
+ .to('.wipe',{scaleY:0,duration:.75,ease:'power4.inOut'})
  .add(()=>{document.body.classList.remove('loading');lenis.start();})
- .from('.hero-bg img',{scale:1.3,duration:2,ease:'power3.out'},'<')
- .from('.hero-h .ln>span',{yPercent:110,duration:1.1,stagger:.12,ease:'power4.out'},'<.1')
- .from('.hero-tag,.hero-p,.hero-cta .btn',{y:30,opacity:0,duration:.8,stagger:.08,ease:'power3.out'},'<.4')
- .from('.hero-strip div',{y:20,opacity:0,duration:.7,stagger:.07},'<.2')
- .from('nav',{y:-80,duration:.8,ease:'power3.out'},'<');
+ .from('.hero-media .im',{scale:1.25,duration:2.2,ease:'power3.out'},'<')
+ .from('.hero-beam',{scaleX:0,transformOrigin:'left',duration:1.4,ease:'power3.inOut'},'<.2')
+ .from('.hero-h .ln>span',{yPercent:110,duration:1.15,stagger:.1,ease:'power4.out'},'<.05')
+ .from('.hero-top>*,.hero-p,.hero-cta>*',{y:30,opacity:0,duration:.8,stagger:.07,ease:'power3.out'},'<.35')
+ .from('.hero-info',{y:40,opacity:0,duration:.9,ease:'power3.out'},'<.2')
+ .from('nav',{yPercent:-160,duration:.9,ease:'power3.out'},'<');
 
-// hero parallax
-gsap.to('.hero-bg',{yPercent:18,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
-gsap.to('.hero-in',{y:-80,opacity:.2,ease:'none',scrollTrigger:{trigger:'#hero',start:'40% top',end:'bottom top',scrub:true}});
+// hero spotlight + parallax
+const hm=$('#heroMedia');let mx=70,my=45,tx=70,ty=45,auto=true;
+$('#hero').addEventListener('mousemove',e=>{const r=hm.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*100;ty=(e.clientY-r.top)/r.height*100;auto=false;});
+$('#hero').addEventListener('mouseleave',()=>auto=true);
+gsap.ticker.add(t=>{if(auto){tx=60+18*Math.sin(t*.45);ty=45+14*Math.cos(t*.6);}mx+=(tx-mx)*.08;my+=(ty-my)*.08;hm.style.setProperty('--mx',mx+'%');hm.style.setProperty('--my',my+'%');});
+gsap.to('.hero-media',{yPercent:16,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.to('.hero-in',{y:-60,opacity:.15,ease:'none',scrollTrigger:{trigger:'#hero',start:'45% top',end:'bottom top',scrub:true}});
+gsap.to('.hero-beam',{rotate:-2,yPercent:-400,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
 
-// progress + nav hide
-gsap.to('#progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.2}});
-const nav=document.getElementById('nav');let lastY=0;
-lenis.on('scroll',({scroll})=>{nav.classList.toggle('scrolled',scroll>60);nav.classList.toggle('hide',scroll>lastY&&scroll>500&&!mob.classList.contains('on'));lastY=scroll;});
-
-// active menu
-document.querySelectorAll('main section[id]').forEach(s=>ScrollTrigger.create({trigger:s,start:'top 45%',end:'bottom 45%',onToggle:st=>{if(st.isActive)document.querySelectorAll('.menu a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+s.id));}}));
-
-// marquees
-function marquee(id,dir){const t=document.getElementById(id);t.innerHTML+=t.innerHTML;
-  const tw=dir>0?gsap.fromTo(t,{xPercent:0},{xPercent:-50,repeat:-1,duration:28,ease:'none'}):gsap.fromTo(t,{xPercent:-50},{xPercent:0,repeat:-1,duration:28,ease:'none'});
-  let k;ScrollTrigger.create({onUpdate:s=>{gsap.to(tw,{timeScale:1+Math.min(Math.abs(s.getVelocity())/350,5),duration:.2,overwrite:true});clearTimeout(k);k=setTimeout(()=>gsap.to(tw,{timeScale:1,duration:.8}),120);}});}
-marquee('mq1',1);marquee('mq2',-1);
+// nav + progress + totop
+gsap.to('#progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+const nav=$('#nav'),ring=$('#totop .ring circle');let ly=0;
+lenis.on('scroll',({scroll,limit})=>{nav.classList.toggle('solid',scroll>40);nav.classList.toggle('hide',scroll>ly&&scroll>600&&!mob.classList.contains('on'));ly=scroll;
+ $('#totop').classList.toggle('on',scroll>900);ring.style.strokeDashoffset=157-157*(scroll/limit);});
+$$('main section[id]').forEach(s=>ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:st=>{if(st.isActive)$$('.menu a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+s.id));}}));
 
 // reveals
-gsap.utils.toArray('.rv-up').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
-gsap.utils.toArray('.rv-clip').forEach(el=>gsap.from(el,{clipPath:'inset(100% 0 0 0 round 18px)',duration:1.4,ease:'power4.inOut',scrollTrigger:{trigger:el,start:'top 80%'}}));
-gsap.utils.toArray('.par').forEach(el=>gsap.fromTo(el,{yPercent:-10},{yPercent:5,ease:'none',scrollTrigger:{trigger:el.parentElement,scrub:true}}));
-gsap.from('.mach',{y:60,opacity:0,duration:.9,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'#mGrid',start:'top 82%'}});
-gsap.from('.gal a',{y:60,opacity:0,scale:.95,duration:1,stagger:.07,ease:'power3.out',scrollTrigger:{trigger:'#gal',start:'top 82%'}});
+gsap.utils.toArray('.up').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
+$$('.cnt[data-to]').forEach(el=>{const o={v:0},dec=+el.dataset.dec||0;ScrollTrigger.create({trigger:el,start:'top 92%',once:true,onEnter:()=>gsap.to(o,{v:+el.dataset.to,duration:2.2,ease:'power3.out',onUpdate:()=>el.textContent=o.v.toFixed(dec).replace('.',',')})});});
+gsap.from('.split-big',{scale:.7,opacity:0,duration:1.4,ease:'power3.out',scrollTrigger:{trigger:'.final',start:'top 75%'}});
+gsap.utils.toArray('.gi').forEach((g,i)=>{gsap.from(g,{clipPath:'inset(100% 0 0 0 round 26px)',duration:1.3,ease:'power4.inOut',scrollTrigger:{trigger:g,start:'top 88%'}});gsap.fromTo($('img',g),{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:g,scrub:true}});});
+gsap.from('.trophy .tp',{y:50,opacity:0,stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.trophy',start:'top 88%'}});
 
-// counters
-document.querySelectorAll('.count').forEach(el=>{const o={v:0};ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:()=>gsap.to(o,{v:+el.dataset.to,duration:2,ease:'power3.out',onUpdate:()=>el.textContent=Math.round(o.v)})});});
+// services horizontal
+const svTrack=$('#svTrack'),svN=$$('.svc',svTrack).length;
+ScrollTrigger.matchMedia({
+ '(min-width:901px)':()=>{const dist=()=>svTrack.scrollWidth-innerWidth;
+  const tw=gsap.to(svTrack,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.sv-pin',start:'center center',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1,
+   onUpdate:s=>{$('#svPb').style.transform='scaleX('+s.progress+')';$('#svCnt').innerHTML=String(Math.min(svN,1+Math.floor(s.progress*svN))).padStart(2,'0')+'<span>/'+String(svN).padStart(2,'0')+'</span>';}}});
+  $$('.svc',svTrack).forEach(c=>gsap.from(c,{rotate:3,y:60,opacity:.3,ease:'none',scrollTrigger:{trigger:c,containerAnimation:tw,start:'left 105%',end:'left 70%',scrub:true}}));},
+ '(max-width:900px)':()=>{svTrack.addEventListener('scroll',()=>{const p=svTrack.scrollLeft/(svTrack.scrollWidth-svTrack.clientWidth);$('#svCnt').innerHTML=String(Math.min(svN,1+Math.floor(p*svN*.999))).padStart(2,'0')+'<span>/'+String(svN).padStart(2,'0')+'</span>';});}
+});
 
-// timeline
-gsap.to('.tl-fill',{scaleX:1,ease:'none',scrollTrigger:{trigger:'#tl',start:'top 85%',end:'top 45%',scrub:true}});
-gsap.from('.tl',{y:30,opacity:0,stagger:.12,duration:.8,scrollTrigger:{trigger:'#tl',start:'top 85%'}});
+// marquees (reviews + tape)
+function loop(el,dur,dir){el.innerHTML+=el.innerHTML;const tw=gsap.fromTo(el,{xPercent:dir>0?0:-50},{xPercent:dir>0?-50:0,duration:dur,ease:'none',repeat:-1});
+ el.addEventListener('mouseenter',()=>gsap.to(tw,{timeScale:.15,duration:.5}));el.addEventListener('mouseleave',()=>gsap.to(tw,{timeScale:1,duration:.5}));return tw;}
+loop($('#rvRow1'),70,1);loop($('#rvRow2'),80,-1);loop($('#tape'),22,1);
 
-// horizontal services (desktop)
-ScrollTrigger.matchMedia({'(min-width:901px)':()=>{
-  const tr=document.getElementById('svcTrack');
-  const dist=()=>tr.scrollWidth-window.innerWidth;
-  gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.svc-pin',start:'center center',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1}});
-}});
-
-// cursor + magnetic
-const cur=document.getElementById('cursor');
-if(matchMedia('(hover:hover)').matches){
-  const xTo=gsap.quickTo(cur,'x',{duration:.25}),yTo=gsap.quickTo(cur,'y',{duration:.25});
-  addEventListener('mousemove',e=>{xTo(e.clientX);yTo(e.clientY);});
-  document.querySelectorAll('a,button,.svc,.mach').forEach(el=>{el.addEventListener('mouseenter',()=>cur.classList.add('big'));el.addEventListener('mouseleave',()=>cur.classList.remove('big'));});
-  document.querySelectorAll('.magnetic').forEach(b=>{
-    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.3,y:(e.clientY-r.top-r.height/2)*.4,duration:.4});});
-    b.addEventListener('mouseleave',()=>gsap.to(b,{x:0,y:0,duration:.7,ease:'elastic.out(1,.4)'}));
-  });
-}
-addEventListener('load',()=>ScrollTrigger.refresh());
+// glow follow + magnetic
+addEventListener('pointermove',e=>{const g=e.target.closest&&e.target.closest('.glow');if(g){const r=g.getBoundingClientRect();g.style.setProperty('--x',e.clientX-r.left+'px');g.style.setProperty('--y',e.clientY-r.top+'px');}});
+if(matchMedia('(hover:hover)').matches)$$('.mag').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.4});});b.addEventListener('mouseleave',()=>gsap.to(b,{x:0,y:0,duration:.8,ease:'elastic.out(1,.4)'}));});
+addEventListener('load',()=>{placePill();ScrollTrigger.refresh();});
 </script>
 </body>
 </html>
