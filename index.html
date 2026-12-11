@@ -1005,7 +1005,7 @@ $('#theme').onclick=()=>{const h=document.documentElement;h.classList.add('tswit
 
 /* ===== NAV INDIKÁTOR ===== */
 const ind=$('#ind'),menuEl=$('#menu');
-function moveInd(a){if(!a){ind.style.opacity=0;return;}const r=a.getBoundingClientRect(),m=menuEl.getBoundingClientRect();ind.style.opacity=1;ind.style.left=(r.left-m.left)+'px';ind.style.width=r.width+'px';}
+function moveInd(a){if(!a){ind.style.opacity=0;return;}const li=a.parentElement;ind.style.opacity=1;ind.style.left=li.offsetLeft+'px';ind.style.width=li.offsetWidth+'px';}
 (function(){const a=$('#liveDot'),b=$('#navDot');if(a&&b){b.className=a.className;$('#navSt').textContent=a.classList.contains('off')?'Zavřeno':'Otevřeno teď';}})();
 /* ===== MENU ===== */
 const bgr=$('#burger'),mob=$('#mob');bgr.onclick=()=>{bgr.classList.toggle('on');mob.classList.toggle('on');};
@@ -1051,8 +1051,17 @@ gsap.to('#progress',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub
 const nav=$('#nav'),ring=$('#totop .ring circle');let ly=0;
 lenis.on('scroll',({scroll,limit})=>{nav.classList.toggle('solid',scroll>40);ly=scroll;
  $('#totop').classList.toggle('on',scroll>900);ring.style.strokeDashoffset=157-157*(scroll/limit);});
-$$('main section[id]').forEach(s=>ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:st=>{if(st.isActive){let f=null;$$('.menu a').forEach(a=>{const on=a.getAttribute('href')==='#'+s.id;a.classList.toggle('act',on);if(on)f=a;});moveInd(f);}else if(s.id==='hero')moveInd(null);}}));
-addEventListener('resize',()=>moveInd($('.menu a.act')));
+// aktivní položka menu podle skutečné polohy sekcí
+const mLinks=$$('.menu a'),mSecs=mLinks.map(a=>$(a.getAttribute('href')));let navLock=null,actRaf=0;
+function setAct(a){mLinks.forEach(x=>x.classList.toggle('act',x===a));moveInd(a);}
+function updAct(){actRaf=0;if(navLock)return;const y=innerHeight*.4;let cur=null,best=-1e9;mSecs.forEach((sec,i)=>{if(!sec)return;const t=sec.getBoundingClientRect().top;if(t<=y&&t>best){best=t;cur=mLinks[i];}});
+ const hero=$('#hero').getBoundingClientRect();if(hero.bottom>y)cur=null;if(cur!==$('.menu a.act')||!cur)setAct(cur);}
+lenis.on('scroll',()=>{if(!actRaf)actRaf=requestAnimationFrame(updAct);});
+mLinks.forEach(a=>a.addEventListener('click',()=>{navLock=a;setAct(a);clearTimeout(a._t);a._t=setTimeout(()=>{navLock=null;updAct();},1700);}));
+const reInd=()=>moveInd($('.menu a.act'));
+addEventListener('resize',reInd);document.fonts&&document.fonts.ready.then(reInd);
+if(window.ResizeObserver)new ResizeObserver(reInd).observe(menuEl);
+setTimeout(updAct,100);
 
 // reveals
 gsap.utils.toArray('.up').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%'}}));
