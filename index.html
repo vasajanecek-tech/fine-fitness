@@ -110,14 +110,14 @@ nav.solid .nav-bar{background:rgba(14,14,14,.78);border-color:rgba(255,255,255,.
 @media(max-width:760px){#dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:140;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:6px;border-radius:22px;transform:translateY(140%);transition:transform .6s var(--ease)}#dock.on{transform:none}#dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:52px;border-radius:16px;font-size:11.5px;font-weight:800}#dock a svg{width:19px;height:19px}#dock a.m{background:var(--red)}}
 
 /* HERO */
-#hero{height:100svh;min-height:700px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;padding-bottom:calc(var(--R) + 70px)}
+#hero{height:100svh;min-height:700px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;padding-bottom:calc(var(--R) + 120px)}
 .hs{position:absolute;inset:0;z-index:-2;background:#0c0c0c}
 .hs .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
 .hs .sl.on{opacity:1}
-.hs .sl img{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;filter:contrast(1.12) saturate(1.05) brightness(.62)}
-.hs .sl.on img{animation:kb 9s ease-out forwards}
-@keyframes kb{from{transform:scale(1.14) translate(1.5%,1%)}to{transform:scale(1) translate(0,0)}}
-.hs:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.7) 38%,rgba(10,10,10,.1) 75%),linear-gradient(0deg,rgba(10,10,10,.95) 0%,transparent 45%),linear-gradient(180deg,rgba(10,10,10,.6),transparent 22%)}
+.hs .sl img{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;filter:contrast(1.08) saturate(1.02) brightness(.78)}
+.hs .sl.on img{animation:kb 14s ease-out forwards}
+@keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}}
+.hs:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.94) 0%,rgba(10,10,10,.78) 34%,rgba(10,10,10,.25) 62%,rgba(10,10,10,.05) 85%),linear-gradient(0deg,rgba(10,10,10,.95) 0%,transparent 45%),linear-gradient(180deg,rgba(10,10,10,.6),transparent 22%)}
 .hs:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(60% 70% at 0% 100%,rgba(247,37,31,.38),transparent 60%);mix-blend-mode:screen;pointer-events:none}
 #hero>.wrap{width:100%}
 .h-top{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
@@ -127,7 +127,7 @@ nav.solid .nav-bar{background:rgba(14,14,14,.78);border-color:rgba(255,255,255,.
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(47,211,109,0)}100%{box-shadow:0 0 0 0 rgba(47,211,109,0)}}
 .h-kick{font-family:var(--disp);font-weight:800;font-size:clamp(18px,1.6vw,24px);letter-spacing:.2em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:14px}
 .h-kick:before{content:"";width:46px;height:3px;background:var(--red)}
-.hero-h{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(70px,min(12vw,22vh),230px);line-height:.8;letter-spacing:-.012em;margin-top:clamp(26px,3vw,44px);white-space:nowrap}
+.hero-h{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(66px,min(10vw,19vh),200px);line-height:.8;letter-spacing:-.012em;margin-top:clamp(34px,3.6vw,54px);white-space:nowrap}
 .hero-h .ln{display:block;overflow:hidden;padding:.15em 0 .02em;margin-top:-.15em}
 .hero-h .ln>span{display:inline-block}
 .hero-h .r{color:var(--red)}
@@ -136,13 +136,12 @@ nav.solid .nav-bar{background:rgba(14,14,14,.78);border-color:rgba(255,255,255,.
 .hero-p{max-width:540px;color:#d6d6d6;font-size:clamp(16.5px,1.3vw,19.5px);line-height:1.65}
 .hero-p b{color:#fff}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-.h-nav{display:flex;flex-direction:column;gap:2px;min-width:260px}
-.h-nav button{display:grid;grid-template-columns:34px 1fr;align-items:center;text-align:left;padding:12px 0;border-top:1px solid rgba(255,255,255,.14);font-size:14px;font-weight:700;color:#8f8f8f;position:relative;transition:color .4s}
-.h-nav button b{font-family:var(--disp);font-size:18px;font-weight:800}
-.h-nav button:after{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
-.h-nav button.on{color:#fff}
-.h-nav button.on:after{animation:prog 6s linear forwards}
-@keyframes prog{to{transform:scaleX(1)}}
+.h-card{display:flex;flex-direction:column;gap:6px;width:300px;padding:22px 24px;border-radius:24px;transition:border-color .4s,transform .5s var(--ease)}
+.h-card:hover{border-color:var(--red);transform:translateY(-4px)}
+.h-card .hc-k{font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.h-card b{font-family:var(--disp);font-weight:900;font-size:30px;line-height:.95;text-transform:uppercase}
+.h-card .hc-l{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13.5px;font-weight:800;color:#d6d6d6}
+.h-card .hc-l svg{width:16px;height:16px;transition:transform .4s}.h-card:hover .hc-l svg{transform:translateX(4px)}
 .plate{position:absolute;right:calc(var(--pad) + 10px);top:118px;width:clamp(130px,11vw,180px);aspect-ratio:1;z-index:2}
 .plate svg{width:100%;height:100%;animation:spin 22s linear infinite;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}
 .plate b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:var(--disp);font-weight:900;font-size:clamp(26px,2.3vw,36px);line-height:.85;text-align:center;color:#fff}
@@ -152,7 +151,7 @@ nav.solid .nav-bar{background:rgba(14,14,14,.78);border-color:rgba(255,255,255,.
 .h-tape .tt{display:flex;width:max-content}
 .h-tape span{font-family:var(--disp);font-weight:900;font-size:27px;text-transform:uppercase;padding:0 20px;white-space:nowrap;display:flex;align-items:center;gap:40px;color:#fff}
 .h-tape span:after{content:"";width:9px;height:9px;background:#0c0c0c;transform:rotate(45deg)}
-@media(max-width:900px){#hero{height:auto;min-height:100svh;padding-top:130px}.hero-h{font-size:clamp(62px,19vw,140px);white-space:normal}.h-row{grid-template-columns:1fr}.h-nav{display:none}.plate{top:96px;width:104px}.hs:after{background:linear-gradient(0deg,rgba(10,10,10,.96) 10%,rgba(10,10,10,.55) 60%,rgba(10,10,10,.6))}}
+@media(max-width:900px){#hero{height:auto;min-height:100svh;padding-top:130px}.hero-h{font-size:clamp(62px,19vw,140px);white-space:normal}.h-row{grid-template-columns:1fr}.h-card{display:none}.plate{top:96px;width:104px}.hs:after{background:linear-gradient(0deg,rgba(10,10,10,.96) 10%,rgba(10,10,10,.55) 60%,rgba(10,10,10,.6))}}
 
 /* MANIFEST */
 .mf-g{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,44px)}
@@ -232,10 +231,10 @@ nav.solid .nav-bar{background:rgba(14,14,14,.78);border-color:rgba(255,255,255,.
 .ex-info{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin:50px 0 30px}
 .ex-info b{font-family:var(--disp);font-weight:900;font-size:clamp(38px,4vw,60px);line-height:.95;text-transform:uppercase}
 .ex-info span{color:var(--mut);font-weight:600}
-.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:24px}
+.ex-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
 .mc{border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 0 var(--line),0 30px 60px -40px rgba(0,0,0,.3);transition:transform .5s var(--ease)}
 .mc:hover{transform:translateY(-6px)}
-.mc .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#222}
+.mc .ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:#222}
 .mc .ph i{position:absolute;inset:0;background-repeat:no-repeat;filter:contrast(1.06) saturate(.95);transition:transform 1.2s var(--ease)}
 .mc:hover .ph i{transform:scale(1.07)}
 .mc .no{position:absolute;left:12px;top:10px;font-family:var(--disp);font-weight:900;font-size:34px;line-height:1;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
@@ -251,7 +250,7 @@ nav.solid .nav-bar{background:rgba(14,14,14,.78);border-color:rgba(255,255,255,.
 .brands span{font-family:var(--disp);font-weight:900;font-size:clamp(26px,3vw,44px);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.2px var(--stroke);transition:.3s}
 .brands span:hover{color:var(--red);-webkit-text-stroke-color:var(--red)}
 
-@media(max-width:800px){.ex-grid{grid-template-columns:1fr 1fr;gap:12px}.mc .bd{padding:14px}.mc .bd b{font-size:15px}.ex-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);padding:0 var(--pad)}.ex-tabs::-webkit-scrollbar{display:none}.ex-tabs button{flex:none}}
+@media(max-width:800px){.ex-grid{grid-template-columns:1fr;gap:16px}.mc .bd{padding:14px}.mc .bd b{font-size:15px}.ex-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);padding:0 var(--pad)}.ex-tabs::-webkit-scrollbar{display:none}.ex-tabs button{flex:none}}
 
 /* XTAPE */
 .xtape{position:relative;height:clamp(170px,18vw,240px);overflow:hidden}
@@ -398,7 +397,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .gal-wrap{position:relative;margin-top:clamp(60px,7vw,100px)}
 .gal{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
 .gi{position:relative;border-radius:26px;overflow:hidden;cursor:zoom-in;background:#ccc}
-.gi img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12);transform:scale(1.15);transition:filter .7s,transform 1.2s var(--ease)}
+.gi img{width:100%;height:100%;object-fit:cover;filter:grayscale(.85) contrast(1.08);transform:scale(1.08);transition:filter .7s,transform 1.2s var(--ease)}
 .gi:hover img{filter:grayscale(0) contrast(1.05);transform:scale(1.05)}
 .gi .lbl{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:100px;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .gi .lbl i{width:7px;height:7px;border-radius:50%;background:var(--red)}
@@ -549,18 +548,13 @@ html.tswitch *{transition:background-color .5s,color .5s,border-color .5s!import
 <main>
 <!-- HERO -->
 <section id="hero">
-  <div class="hs" id="hs">
-    <div class="sl on"><img src="img/finefitness-pardubice-slavoj-bednar-12.jpg" alt="Slavoj Bednář při tréninku" style="object-position:60% 25%"></div>
-    <div class="sl"><img src="img/finefitness-pardubice-posilovna-1.jpg" alt="Stroje Hammer Strength"></div>
-    <div class="sl"><img src="img/finefitness-galerie-9.jpg" alt="Osobní trénink" style="object-position:70% 40%"></div>
-    <div class="sl"><img src="img/finefitness-pardubice-posilovna-11.jpg" alt="Jednoručky"></div>
-  </div>
+  <div class="hs" id="hs"><div class="sl on"><img src="img/finefitness-pardubice-posilovna-13.jpg" alt="Hlavní sál posilovny Fine Fitness" style="object-position:70% 50%"></div></div>
   <div class="plate" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="pc" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="98" fill="#141414" stroke="rgba(255,255,255,.18)" stroke-width="2"/><circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/><circle cx="100" cy="100" r="56" fill="#1d1d1d" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="100" cy="100" r="44" fill="none" stroke="#F7251F" stroke-width="2" stroke-dasharray="4 6"/><text font-family="Manrope,sans-serif" font-size="12" font-weight="800" letter-spacing="3.2" fill="#fff"><textPath href="#pc">FINE FITNESS · PARDUBICE · HAMMER STRENGTH ·</textPath></text></svg><b>20<small>KG</small></b></div>
   <div class="wrap">
     <div class="h-top"><span class="chip glass"><span class="dot" id="liveDot"></span><span id="liveTxt">Otevřeno</span></span><a class="chip glass" href="#recenze" data-link><span class="stars">★★★★★</span> 4,8 · 152 recenzí Google</a></div>
     <div class="h-kick">Posilovna Pardubice</div>
     <h1 class="hero-h">
-      <span class="ln"><span>Žádné</span> <span class="o">výmluvy.</span></span>
+      <span class="ln"><span>Žádné výmluvy.</span></span>
       <span class="ln"><span>Jen</span> <span class="r">výsledky.</span></span>
     </h1>
     <div class="h-row">
@@ -571,7 +565,7 @@ html.tswitch *{transition:background-color .5s,color .5s,border-color .5s!import
           <a href="#stroje" data-link class="btn btn-line mag">Prohlédni si stroje</a>
         </div>
       </div>
-      <div class="h-nav" id="hNav"><button class="on" data-i="0"><b>01</b>Slavoj Bednář · 2× Mr. Universe</button><button data-i="1"><b>02</b>Stroje Hammer Strength</button><button data-i="2"><b>03</b>Osobní trénink</button><button data-i="3"><b>04</b>Volné váhy</button></div>
+      <a class="h-card glass" href="#stroje" data-link><span class="hc-k">Vybavení</span><b>Hammer Strength<br>& Life Fitness</b><span class="hc-l">Prohlédni si stroje <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
   </div>
   <div class="h-tape"><div class="tt" id="htape"><span>Po–Pá 6:30–21:00</span><span>So–Ne 9–13 · 16–20</span><span>Vstup od 120 Kč</span><span>MultiSport</span><span>Jindřišská 276</span><span>Hammer Strength</span><span>Life Fitness</span></div></div>
@@ -605,17 +599,17 @@ html.tswitch *{transition:background-color .5s,color .5s,border-color .5s!import
 <section id="sluzby" class="sheet" style="padding-top:clamp(90px,11vw,150px)">
   <div class="wrap">
     <div class="sh"><span class="kicker"><i></i>Služby</span><span class="mt">Co u nás najdeš <b>02</b></span></div>
-    <div class="hd"><h2 class="h2 split">Všechno pro <span class="r">tvůj progres.</span></h2><div class="sv-ctrl up"><span class="num" id="svCnt">01<span>/07</span></span><span class="pb"><i id="svPb"></i></span></div></div>
+    <div class="hd"><h2 class="h2 split">Všechno pro <span class="r">tvůj progres.</span></h2><div class="sv-ctrl up"><span class="num" id="svCnt">01<span>/06</span></span><span class="pb"><i id="svPb"></i></span></div></div>
   </div>
   <div class="sv-pin">
     <div class="sv-track" id="svTrack">
       <a href="#stroje" data-link class="svc glow"><img src="img/finefitness-pardubice-posilovna-13.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">01</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Posilovna</h3><p>450 m² železa. Hammer Strength, Life Fitness, volné váhy a dřepovací stojany.</p><div class="tg"><span>Síla</span><span>Objem</span><span>Hammer Strength</span></div></div></div></a>
       <a href="#stroje" data-link class="svc glow"><img src="img/finefitness-pardubice-posilovna-4.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">02</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Kardio zóna</h3><p>Běžecké pásy, orbitreky, stepper a spinningové kolo.</p><div class="tg"><span>Hubnutí</span><span>Kondice</span></div></div></div></a>
-      <a href="#treneri" data-link class="svc glow"><img src="img/finefitness-galerie-1.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">03</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Osobní trénink</h3><p>Trénuj s Mr. Universe nebo s kondičním trenérem. Plán na míru tvému cíli.</p><div class="tg"><span>1 na 1</span><span>Plán na míru</span></div></div></div></a>
-      <a href="#bar" data-link class="svc glow"><img src="img/finefitness-pardubice-vyziva-1.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">04</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Výživa</h3><p>Vstupní konzultace, měření tělesné skladby a výživový plán na míru.</p><div class="tg"><span>Plán na míru</span><span>Měření</span></div></div></div></a>
-      <a href="#bar" data-link class="svc glow"><img src="img/finefitness-pardubice-posilovna-7.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">05</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Proteinový bar</h3><p>Shake po tréninku, káva, doplňky stravy a Wi-Fi. Místo, kde se rád zdržíš.</p><div class="tg"><span>Shaky</span><span>Káva</span><span>Wi-Fi</span></div></div></div></a>
-      <a href="#stroje" data-link class="svc glow"><img src="img/finefitness-pardubice-posilovna-3.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">06</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Strečink & box</h3><p>Sál s boxovacím pytlem, závěsným systémem, podložkami a žebřinami.</p><div class="tg"><span>Mobilita</span><span>Box</span></div></div></div></a>
-      <a href="#cenik" data-link class="svc glow"><img src="img/finefitness-pardubice-posilovna-10.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">07</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Solárium</h3><p>Turbosolárium Ergoline 600. Trubice měníme ještě před koncem životnosti.</p><div class="tg"><span>12 Kč / min</span></div></div></div></a>
+      <a href="#treneri" data-link class="svc glow"><img src="img/finefitness-pardubice-slavoj-bednar-5.jpg" alt="" loading="lazy" style="object-position:40% 30%"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">03</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Osobní trénink</h3><p>Trénuj s Mr. Universe nebo s kondičním trenérem. Plán na míru tvému cíli.</p><div class="tg"><span>1 na 1</span><span>Plán na míru</span></div></div></div></a>
+      <a href="#bar" data-link class="svc glow"><img src="img/finefitness-pardubice-posilovna-7.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">04</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Výživa & bar</h3><p>Výživový plán na míru, shake po tréninku, káva a doplňky stravy. Wi-Fi k posezení.</p><div class="tg"><span>Plán na míru</span><span>Shaky</span><span>Káva</span></div></div></div></a>
+      
+      <a href="#stroje" data-link class="svc glow"><img src="img/finefitness-pardubice-posilovna-3.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">05</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Strečink & box</h3><p>Sál s boxovacím pytlem, závěsným systémem, podložkami a žebřinami.</p><div class="tg"><span>Mobilita</span><span>Box</span></div></div></div></a>
+      <a href="#cenik" data-link class="svc glow"><img src="img/finefitness-pardubice-posilovna-10.jpg" alt="" loading="lazy"><div class="shade"></div><div class="tint"></div><div class="in"><div class="top"><span class="no">06</span><span class="ar glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div><div><h3>Solárium</h3><p>Turbosolárium Ergoline 600. Trubice měníme ještě před koncem životnosti.</p><div class="tg"><span>12 Kč / min</span></div></div></div></a>
       <div class="svc cta"><span class="kicker" style="color:#fff"><i style="background:#fff"></i>První trénink</span><div><h3>Přijď to<br>zkusit.</h3><div class="pr">140<small> Kč</small></div><p style="color:#fff;opacity:.9;margin:10px 0 22px">Jednorázový vstup. Personál ti rád všechno ukáže a poradí.</p><a href="#kontakt" data-link class="btn btn-blk">Kde nás najdeš <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
     </div>
   </div>
@@ -698,7 +692,7 @@ html.tswitch *{transition:background-color .5s,color .5s,border-color .5s!import
         </div>
       </div>
       <div class="tr-card up">
-        <img src="img/finefitness-pardubice-slavoj-bednar-5.jpg" alt="Slavoj Bednář" data-i="0">
+        <img src="img/finefitness-pardubice-slavoj-bednar-5.jpg" alt="Slavoj Bednář" data-i="0" style="object-position:38% 25%">
         <img src="img/michal-vrany-1.jpg" alt="Michal Vraný" data-i="1" class="off">
         <div class="badge-r" id="trBadge"><svg viewBox="0 0 100 100"><defs><path id="bp" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs><text font-size="10.5" font-weight="800" letter-spacing="2.6" fill="#fff" font-family="Manrope,sans-serif"><textPath href="#bp">MR. UNIVERSE · 2012 · 2013 · MR. UNIVERSE ·</textPath></text></svg><b>2×</b></div>
         <div class="tr-info glass">
@@ -742,7 +736,7 @@ html.tswitch *{transition:background-color .5s,color .5s,border-color .5s!import
         <div class="gi g3"><img src="img/finefitness-pardubice-posilovna-2.jpg" alt="Osy a kotouče" loading="lazy"><span class="lbl glass"><i></i>Osy & kotouče</span></div>
         <div class="gi g4"><img src="img/finefitness-pardubice-posilovna-14.jpg" alt="Stroje na nohy" loading="lazy"><span class="lbl glass"><i></i>Nohy</span></div>
         <div class="gi g5"><img src="img/finefitness-pardubice-posilovna-6.jpg" alt="Kladky" loading="lazy"><span class="lbl glass"><i></i>Kladky</span></div>
-        <div class="gi g6"><img src="img/finefitness-pardubice-otevreni-10.jpg" alt="Kardio" loading="lazy"><span class="lbl glass"><i></i>Kardio</span></div>
+        <div class="gi g6"><img src="img/finefitness-pardubice-posilovna-7.jpg" alt="Proteinový bar" loading="lazy"><span class="lbl glass"><i></i>Proteinový bar</span></div>
         <div class="gi g7"><img src="img/finefitness-pardubice-posilovna-1.jpg" alt="Hammer Strength" loading="lazy"><span class="lbl glass"><i></i>Hammer Strength</span></div>
       </div>
       <div class="gal-tape"><div class="tt" id="tape"><span>Hammer Strength</span><span>Life Fitness</span><span>Extrifit</span><span>Mr. Universe</span><span>Pardubice</span><span>Žádné výmluvy</span></div></div>
@@ -822,45 +816,34 @@ const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelecto
 const P='finefitness-pardubice-posilovna-',G='finefitness-galerie-',HS='Hammer Strength',LF='Life Fitness';
 const EX=[
  {t:'Kardio',s:'Rozehřát, spálit, zlepšit kondici',it:[
-  ['Běžecké pásy','řada pásů u oken',LF,'finefitness-pardubice-otevreni-10.jpg',1.18,45,55],
-  ['Eliptické trenažéry','orbitreky šetrné ke kloubům',LF,P+'4.jpg',1.8,22,82],
-  ['Spinningové kolo','intervaly i dlouhá jízda','Kardio',P+'5.jpg',3.2,31,72],
-  ['Stepper','schody bez schodů','Kardio',P+'5.jpg',3.2,51,68]]},
+  ['Běžecké pásy & orbitreky','řada profesionálních kardio strojů',LF,P+'4.jpg',1,50,50],
+  ['Kardio sál','spinningové kolo, stepper a žebřiny','Kardio',P+'5.jpg',1,50,60]]},
  {t:'Záda',s:'Stahování, veslování, přítahy',it:[
-  ['Stahování','plate-loaded stroj, každá ruka zvlášť','Plate-loaded',G+'9.jpg',1.5,80,50],
-  ['Plate-loaded stroje','kotoučové stroje s opěrkou hrudníku',HS,P+'1.jpg',1.18,35,50],
-  ['Hrazda & kladky','široké i úzké úchopy','Kladky',P+'6.jpg',1.4,28,40]],
+  ['Plate-loaded stroje','kotoučové stroje na záda a hrudník',HS,P+'1.jpg',1,50,50],
+  ['Kladky & hrazda','stahování, přítahy, shyby','Kladky',P+'6.jpg',1.15,25,45]],
   more:'Na mrtvé tahy je připravené místo s olympijskou osou a kotouči.'},
- {t:'Hrudník & paže',s:'Kladky, lavice, osy',it:[
-  ['Kabelový crossover','protisměrné kladky','Kladky','finefitness-pardubice-slavoj-bednar-12.jpg',1.18,50,40],
-  ['Kladková věž','nastavitelná kladka na desítky cviků',LF,P+'13.jpg',1.7,27,65],
-  ['Nastavitelné lavice','k jednoručkám i osám','Volné váhy',G+'1.jpg',1.3,32,55],
-  ['EZ osy & úchyty','adaptéry, lana, opasky','Příslušenství',P+'2.jpg',1.5,32,50]]},
+ {t:'Hrudník & paže',s:'Kladky, tlaky, osy',it:[
+  ['Kladková věž & tlaky','nastavitelné kladky a plate-loaded stroje',LF+' · HS',P+'13.jpg',1,50,50],
+  ['EZ osy & příslušenství','osy, lana, úchyty, opasky','Volné váhy',P+'2.jpg',1.2,25,45]]},
  {t:'Nohy',s:'Dřepy, tlaky, izolace',it:[
-  ['Leg press','tlak nohama vsedě','Stroj',G+'3.jpg',1.18,50,60],
-  ['Stroje na nohy','předkopávání, zakopávání a další','Stroje',P+'14.jpg',1.3,45,72],
-  ['Dřepovací stojany','olympijská osa a kotouče po ruce','Volné váhy',P+'2.jpg',1.6,72,45]],
+  ['Stroje na nohy','předkopávání, zakopávání a další',LF,P+'14.jpg',1,50,60],
+  ['Dřepovací stojany','olympijská osa a kotouče po ruce','Volné váhy',P+'2.jpg',1.25,85,45]],
   more:'Návštěvníci v recenzích zmiňují i dřepovací klec.'},
  {t:'Volné váhy',s:'Klasika, která nikdy nezklame',it:[
-  ['Jednoručky','několik stojanů v řadě','Volné váhy',P+'11.jpg',1.18,65,65],
-  ['Kettlebelly','švihy, dřepy, přenosy','Volné váhy',P+'11.jpg',3.2,10,60],
-  ['Kotouče & osy','olympijské osy a kotouče','Volné váhy',P+'6.jpg',1.7,85,50],
-  ['Volný prostor','výpady, kliky, cviky s vlastní vahou','Zóna',G+'4.jpg',1.18,40,65]]},
+  ['Jednoručky & kettlebelly','několik stojanů v řadě','Volné váhy',P+'11.jpg',1,50,50],
+  ['Kotouče & osy','olympijské osy a kotouče','Volné váhy',P+'6.jpg',1.25,90,50]]},
  {t:'Funkční zóna',s:'Samostatný sál na box a protažení',it:[
-  ['Boxovací pytel','vybít se po práci','Box',P+'3.jpg',2,66,40],
-  ['Závěsný systém & podložky','cviky s vlastní vahou, strečink','Funkční',P+'3.jpg',2.4,54,58],
-  ['Žebřiny s hrazdou','protažení, shyby, břicho','Funkční',P+'5.jpg',2.6,57,52]]},
+  ['Box & funkční trénink','boxovací pytel, závěsný systém, podložky','Funkční',P+'3.jpg',1,50,40]]},
  {t:'Zázemí',s:'Regenerace a pohodlí',it:[
-  ['Turbosolárium','Ergoline 600 · 12 Kč / min','Ergoline',P+'10.jpg',1.3,70,62],
-  ['Proteinový bar','shaky, káva, doplňky stravy','Bar',P+'7.jpg',1.18,45,50],
-  ['Sprchy','po tréninku rovnou dál','Zázemí',P+'8.jpg',1.18,55,40]]}
+  ['Turbosolárium','Ergoline 600 · 12 Kč / min','Ergoline',P+'10.jpg',1,60,55],
+  ['Proteinový bar','shaky, káva, doplňky stravy','Bar',P+'7.jpg',1,50,50]]}
 ];
-const bp=(c,Z)=>Math.max(0,Math.min(100,(c/100*Z-.5)/(Z-1)*100)).toFixed(1);
+const bp=(c,Z)=>Z<=1.001?50:Math.max(0,Math.min(100,(c/100*Z-.5)/(Z-1)*100)).toFixed(1);
 const exNav=$('#exNav'),exGrid=$('#exGrid');
 exNav.innerHTML=EX.map((c,i)=>`<button class="${i?'':'on'}" data-i="${i}">${c.t}<sup>${c.it.length}</sup></button>`).join('');
 function showEx(i,anim){const c=EX[i];$$('button',exNav).forEach((b,j)=>b.classList.toggle('on',j==i));
  $('#exT').textContent=c.t;$('#exS').textContent=c.s;$('#exMore').innerHTML=c.more?'<b>+</b> '+c.more:'';
- exGrid.innerHTML=c.it.map((m,j)=>`<div class="mc glow"><div class="ph"><i style="background-image:url(img/${m[3]});background-size:${m[4]*100}% auto;background-position:${bp(m[5],m[4])}% ${bp(m[6],m[4]*.889)}%"></i><span class="no">${String(j+1).padStart(2,'0')}</span><span class="br glass ${m[2]===HS?'hs':''}">${m[2]}</span></div><div class="bd"><b>${m[0]}</b><small>${m[1]}</small></div></div>`).join('');
+ exGrid.innerHTML=c.it.map((m,j)=>`<div class="mc glow"><div class="ph"><i style="background-image:url(img/${m[3]});background-size:${m[4]<=1.001?'cover':(m[4]*100)+'% auto'};background-position:${m[4]<=1.001?m[5]+'% '+m[6]+'%':bp(m[5],m[4])+'% '+bp(m[6],Math.max(1.0001,m[4]*.889))+'%'}"></i><span class="no">${String(j+1).padStart(2,'0')}</span><span class="br glass ${m[2].includes('HS')||m[2]===HS?'hs':''}">${m[2]}</span></div><div class="bd"><b>${m[0]}</b><small>${m[1]}</small></div></div>`).join('');
  if(anim&&window.gsap){gsap.fromTo('#exGrid .mc',{y:40,opacity:0},{y:0,opacity:1,duration:.6,stagger:.07,ease:'power3.out',clearProps:'transform'});gsap.fromTo('#exT',{y:20,opacity:0},{y:0,opacity:1,duration:.5});window.ScrollTrigger&&ScrollTrigger.refresh();}}
 exNav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showEx(+b.dataset.i,true)});
 showEx(0,false);
@@ -982,16 +965,11 @@ gsap.timeline()
  .add(()=>{document.body.classList.remove('loading');lenis.start();$('#dock').classList.add('on');})
  .from('.hs .sl.on img',{scale:1.35,duration:2.2,ease:'power3.out'},'<')
  .from('.hero-h .ln>span',{yPercent:112,duration:1.15,stagger:.1,ease:'power4.out'},'<.1')
- .from('.h-kick,.h-top>*,.hero-p,.hero-cta>*,.h-nav button',{y:30,opacity:0,duration:.8,stagger:.06,ease:'power3.out'},'<.35')
+ .from('.h-kick,.h-top>*,.hero-p,.hero-cta>*,.h-card',{y:30,opacity:0,duration:.8,stagger:.06,ease:'power3.out'},'<.35')
  .from('.plate',{scale:0,rotate:-180,duration:1.2,ease:'back.out(1.5)'},'<.1')
  .from('.h-tape',{yPercent:220,duration:1,ease:'power3.out'},'<.2')
  .from('nav',{yPercent:-160,duration:.9,ease:'power3.out'},'<')
- .add(()=>startSlides());
-// hero slideshow
-const sls=$$('#hs .sl'),hb=$$('#hNav button');let si=0,st;
-function goSlide(i){sls[si].classList.remove('on');hb[si].classList.remove('on');si=(i+sls.length)%sls.length;sls[si].classList.add('on');void hb[si].offsetWidth;hb[si].classList.add('on');clearTimeout(st);st=setTimeout(()=>goSlide(si+1),6000);}
-function startSlides(){hb[0].classList.remove('on');void hb[0].offsetWidth;hb[0].classList.add('on');st=setTimeout(()=>goSlide(1),6000);}
-hb.forEach(b=>b.onclick=()=>goSlide(+b.dataset.i));
+;
 gsap.to('.hs',{yPercent:18,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
 gsap.to('#hero>.wrap',{yPercent:-12,opacity:.2,ease:'none',scrollTrigger:{trigger:'#hero',start:'40% top',end:'bottom top',scrub:true}});
 gsap.to('.plate',{y:120,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
@@ -1007,7 +985,7 @@ $$('main section[id]').forEach(s=>ScrollTrigger.create({trigger:s,start:'top 50%
 gsap.utils.toArray('.up').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%'}}));
 $$('.cnt[data-to]').forEach(el=>{const o={v:0},dec=+el.dataset.dec||0;ScrollTrigger.create({trigger:el,start:'top 94%',once:true,onEnter:()=>gsap.to(o,{v:+el.dataset.to,duration:2.2,ease:'power3.out',onUpdate:()=>el.textContent=o.v.toFixed(dec).replace('.',',')})});});
 gsap.from('.split-big',{scale:.7,opacity:0,duration:1.4,ease:'power3.out',scrollTrigger:{trigger:'.final',start:'top 75%'}});
-gsap.utils.toArray('.gi').forEach(g=>{gsap.from(g,{clipPath:'inset(100% 0 0 0 round 26px)',duration:1.3,ease:'power4.inOut',scrollTrigger:{trigger:g,start:'top 90%'}});gsap.fromTo($('img',g),{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:g,scrub:true}});});
+gsap.utils.toArray('.gi').forEach(g=>{gsap.from(g,{clipPath:'inset(100% 0 0 0 round 26px)',duration:1.3,ease:'power4.inOut',scrollTrigger:{trigger:g,start:'top 90%'}});gsap.fromTo($('img',g),{yPercent:-3},{yPercent:3,ease:'none',scrollTrigger:{trigger:g,scrub:true}});});
 gsap.from('.trophy .tp',{y:50,opacity:0,stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.trophy',start:'top 90%'}});
 gsap.from('#exGrid .mc',{y:60,opacity:0,stagger:.08,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#exGrid',start:'top 88%'}});
 $$('[data-bgw]').forEach((el,i)=>gsap.fromTo(el,{xPercent:i%2?-30:8},{xPercent:i%2?6:-32,ease:'none',scrollTrigger:{trigger:el.parentElement,start:'top bottom',end:'bottom top',scrub:true}}));
