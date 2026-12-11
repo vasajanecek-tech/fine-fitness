@@ -110,7 +110,7 @@ nav.solid .nav-bar{background:rgba(14,14,14,.78);border-color:rgba(255,255,255,.
 @media(max-width:760px){#dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:140;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:6px;border-radius:22px;transform:translateY(140%);transition:transform .6s var(--ease)}#dock.on{transform:none}#dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:52px;border-radius:16px;font-size:11.5px;font-weight:800}#dock a svg{width:19px;height:19px}#dock a.m{background:var(--red)}}
 
 /* HERO */
-#hero{height:100svh;min-height:700px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;padding-bottom:calc(var(--R) + 120px)}
+#hero{min-height:100svh;padding-top:150px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;padding-bottom:calc(var(--R) + 120px)}
 .hs{position:absolute;inset:0;z-index:-2;background:#0c0c0c}
 .hs .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
 .hs .sl.on{opacity:1}
@@ -127,21 +127,41 @@ nav.solid .nav-bar{background:rgba(14,14,14,.78);border-color:rgba(255,255,255,.
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(47,211,109,0)}100%{box-shadow:0 0 0 0 rgba(47,211,109,0)}}
 .h-kick{font-family:var(--disp);font-weight:800;font-size:clamp(18px,1.6vw,24px);letter-spacing:.2em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:14px}
 .h-kick:before{content:"";width:46px;height:3px;background:var(--red)}
-.hero-h{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(66px,min(10vw,19vh),200px);line-height:.8;letter-spacing:-.012em;margin-top:clamp(34px,3.6vw,54px);white-space:nowrap}
+.hero-h{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:clamp(62px,min(8.2vw,17vh),168px);line-height:.8;letter-spacing:-.012em;margin-top:clamp(34px,3.6vw,54px);white-space:nowrap}
 .hero-h .ln{display:block;overflow:hidden;padding:.15em 0 .02em;margin-top:-.15em}
 .hero-h .ln>span{display:inline-block}
 .hero-h .r{color:var(--red)}
 .hero-h .o{color:transparent;-webkit-text-stroke:2px #fff}
-.h-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;margin-top:32px}
+.h-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,4vw,70px);align-items:end}
+.h-l .hero-p{margin-top:30px}
 .hero-p{max-width:540px;color:#d6d6d6;font-size:clamp(16.5px,1.3vw,19.5px);line-height:1.65}
 .hero-p b{color:#fff}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-.h-card{display:flex;flex-direction:column;gap:6px;width:300px;padding:22px 24px;border-radius:24px;transition:border-color .4s,transform .5s var(--ease)}
-.h-card:hover{border-color:var(--red);transform:translateY(-4px)}
-.h-card .hc-k{font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
-.h-card b{font-family:var(--disp);font-weight:900;font-size:30px;line-height:.95;text-transform:uppercase}
-.h-card .hc-l{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13.5px;font-weight:800;color:#d6d6d6}
-.h-card .hc-l svg{width:16px;height:16px;transition:transform .4s}.h-card:hover .hc-l svg{transform:translateX(4px)}
+.h-side{width:min(390px,32vw);display:flex;flex-direction:column;gap:14px}
+.gl2{background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 24px 60px -24px rgba(0,0,0,.7);border-radius:24px;color:#fff;transition:border-color .4s,background .4s}
+.gl2:hover{border-color:rgba(247,37,31,.8);background:linear-gradient(150deg,rgba(255,255,255,.18),rgba(255,255,255,.06))}
+.hq{display:block;padding:22px 24px 18px}
+.hq-top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800}
+.hq-top .stars{font-size:15px}
+.hq-g{display:flex;align-items:center;gap:6px;color:#e6e6e6}
+.hq-body{min-height:74px;margin-top:12px}
+.hq-body p{font-size:16px;font-weight:600;line-height:1.5}
+.hq-body small{display:block;margin-top:8px;color:#cfcfcf;font-size:13px;font-weight:700}
+.hq-dots{display:flex;gap:6px;margin-top:10px}
+.hq-dots i{width:18px;height:3px;border-radius:3px;background:rgba(255,255,255,.25);transition:.4s}
+.hq-dots i.on{width:34px;background:var(--red)}
+.ht2{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;padding:14px 16px 14px 14px}
+.ht2 img{width:76px;height:76px;border-radius:16px;object-fit:cover;object-position:40% 25%}
+.ht2 .hc-k{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.ht2 b{display:block;font-family:var(--disp);font-weight:900;font-size:28px;line-height:1;text-transform:uppercase;margin:3px 0}
+.ht2-s{font-size:13px;color:#d6d6d6;font-weight:600}
+.ht2-a{width:40px;height:40px;border-radius:50%;background:var(--red);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.ht2:hover .ht2-a{transform:rotate(45deg)}.ht2-a svg{width:17px;height:17px}
+.hrow2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hm{display:block;padding:18px 20px}
+.hm b{font-family:var(--disp);font-weight:900;font-size:44px;line-height:.9;display:flex;align-items:flex-start;gap:3px}
+.hm b sup{font-size:.4em;color:var(--red);margin-top:.15em}
+.hm span{display:block;font-size:12.5px;font-weight:700;color:#d6d6d6;margin-top:6px;line-height:1.35}
 .plate{position:absolute;right:calc(var(--pad) + 10px);top:118px;width:clamp(130px,11vw,180px);aspect-ratio:1;z-index:2}
 .plate svg{width:100%;height:100%;animation:spin 22s linear infinite;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}
 .plate b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:var(--disp);font-weight:900;font-size:clamp(26px,2.3vw,36px);line-height:.85;text-align:center;color:#fff}
@@ -151,7 +171,7 @@ nav.solid .nav-bar{background:rgba(14,14,14,.78);border-color:rgba(255,255,255,.
 .h-tape .tt{display:flex;width:max-content}
 .h-tape span{font-family:var(--disp);font-weight:900;font-size:27px;text-transform:uppercase;padding:0 20px;white-space:nowrap;display:flex;align-items:center;gap:40px;color:#fff}
 .h-tape span:after{content:"";width:9px;height:9px;background:#0c0c0c;transform:rotate(45deg)}
-@media(max-width:900px){#hero{height:auto;min-height:100svh;padding-top:130px}.hero-h{font-size:clamp(62px,19vw,140px);white-space:normal}.h-row{grid-template-columns:1fr}.h-card{display:none}.plate{top:96px;width:104px}.hs:after{background:linear-gradient(0deg,rgba(10,10,10,.96) 10%,rgba(10,10,10,.55) 60%,rgba(10,10,10,.6))}}
+@media(max-width:900px){#hero{padding-top:130px}.hero-h{font-size:clamp(62px,19vw,140px);white-space:normal}.h-row{grid-template-columns:minmax(0,1fr)}.h-side{width:100%;min-width:0;margin-top:10px}.hrow2{display:none}.ht2{grid-template-columns:64px minmax(0,1fr) auto}.ht2 img{width:64px;height:64px}.ht2 b{font-size:24px}.plate{top:96px;width:104px}.hs:after{background:linear-gradient(0deg,rgba(10,10,10,.96) 10%,rgba(10,10,10,.55) 60%,rgba(10,10,10,.6))}}
 
 /* MANIFEST */
 .mf-g{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,44px)}
@@ -551,21 +571,37 @@ html.tswitch *{transition:background-color .5s,color .5s,border-color .5s!import
   <div class="hs" id="hs"><div class="sl on"><img src="img/finefitness-pardubice-posilovna-13.jpg" alt="Hlavní sál posilovny Fine Fitness" style="object-position:70% 50%"></div></div>
   <div class="plate" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="pc" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><circle cx="100" cy="100" r="98" fill="#141414" stroke="rgba(255,255,255,.18)" stroke-width="2"/><circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/><circle cx="100" cy="100" r="56" fill="#1d1d1d" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="100" cy="100" r="44" fill="none" stroke="#F7251F" stroke-width="2" stroke-dasharray="4 6"/><text font-family="Manrope,sans-serif" font-size="12" font-weight="800" letter-spacing="3.2" fill="#fff"><textPath href="#pc">FINE FITNESS · PARDUBICE · HAMMER STRENGTH ·</textPath></text></svg><b>20<small>KG</small></b></div>
   <div class="wrap">
-    <div class="h-top"><span class="chip glass"><span class="dot" id="liveDot"></span><span id="liveTxt">Otevřeno</span></span><a class="chip glass" href="#recenze" data-link><span class="stars">★★★★★</span> 4,8 · 152 recenzí Google</a></div>
+    <div class="h-row">
+      <div class="h-l"><div class="h-top"><span class="chip glass"><span class="dot" id="liveDot"></span><span id="liveTxt">Otevřeno</span></span><a class="chip glass" href="#recenze" data-link><span class="stars">★★★★★</span> 4,8 · 152 recenzí Google</a></div>
     <div class="h-kick">Posilovna Pardubice</div>
     <h1 class="hero-h">
       <span class="ln"><span>Žádné výmluvy.</span></span>
       <span class="ln"><span>Jen</span> <span class="r">výsledky.</span></span>
     </h1>
-    <div class="h-row">
-      <div>
+    
         <p class="hero-p">450 m² železa <b>Hammer Strength a Life Fitness</b> v centru Pardubic. Fitko, které vede <b>dvojnásobný Mr. Universe Slavoj Bednář</b> — pro začátečníky i závodníky.</p>
         <div class="hero-cta">
           <a href="#cenik" data-link class="btn btn-red mag">Ceník a permanentky <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a href="#stroje" data-link class="btn btn-line mag">Prohlédni si stroje</a>
         </div>
       </div>
-      <a class="h-card glass" href="#stroje" data-link><span class="hc-k">Vybavení</span><b>Hammer Strength<br>& Life Fitness</b><span class="hc-l">Prohlédni si stroje <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <div class="h-side" id="hSide">
+        <a class="hq gl2" href="#recenze" data-link>
+          <div class="hq-top"><span class="stars">★★★★★</span><span class="hq-g"><svg width="14" height="14" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google · 4,8</span></div>
+          <div class="hq-body" id="hqBody"><p>„Nejlepší fitko na světě. A že jsem cvičil i v Gold's gym v LA“</p><small>— John</small></div>
+          <div class="hq-dots" id="hqDots"><i class="on"></i><i></i><i></i><i></i></div>
+        </a>
+        <a class="ht2 gl2" href="#treneri" data-link>
+          <img src="img/finefitness-pardubice-slavoj-bednar-5.jpg" alt="Slavoj Bednář">
+          <div><span class="hc-k">Majitel & trenér</span><b>Slavoj Bednář</b><span class="ht2-s">2× Mr. Universe · profi NABBA</span></div>
+          <span class="ht2-a"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </a>
+        <div class="hrow2">
+          <a class="hm gl2" href="#stroje" data-link><b>450<sup>m²</sup></b><span>Hammer Strength<br>& Life Fitness</span></a>
+          <a class="hm gl2" href="#onas" data-link><b>7<sup>/7</sup></b><span>otevřeno<br>každý den</span></a>
+        </div>
+      </div>
+
     </div>
   </div>
   <div class="h-tape"><div class="tt" id="htape"><span>Po–Pá 6:30–21:00</span><span>So–Ne 9–13 · 16–20</span><span>Vstup od 120 Kč</span><span>MultiSport</span><span>Jindřišská 276</span><span>Hammer Strength</span><span>Life Fitness</span></div></div>
@@ -936,6 +972,12 @@ $('#form').onsubmit=e=>{e.preventDefault();const f=e.target,z=$$('[name=z]:check
 
 /* ===== REŽIM ===== */
 $('#theme').onclick=()=>{const h=document.documentElement;h.classList.add('tswitch');h.classList.toggle('light');try{localStorage.setItem('ff-theme',h.classList.contains('light')?'light':'dark')}catch(e){}setTimeout(()=>h.classList.remove('tswitch'),600);};
+
+/* ===== HERO RECENZE ===== */
+(function(){const Q=[["„Nejlepší fitko na světě. A že jsem cvičil i v Gold's gym v LA“","John"],["„Super fitko a hlavně Slavoj super trenér“","Martin B."],["„Bomba posilka. Super ochotný personál! Doporučuji a určitě zopakuji návštěvu!“","Peter H."],["„Rodinná atmosféra, kvalifikovaný personál, skvěle vybavené.“","Veronika S."]];
+ let k=0;const body=$('#hqBody'),dots=$$('#hqDots i');
+ setInterval(()=>{k=(k+1)%Q.length;gsap.to(body,{opacity:0,y:-10,duration:.35,onComplete:()=>{body.innerHTML='<p>'+Q[k][0]+'</p><small>— '+Q[k][1]+'</small>';dots.forEach((d,i)=>d.classList.toggle('on',i===k));gsap.fromTo(body,{opacity:0,y:12},{opacity:1,y:0,duration:.5,ease:'power3.out'});}});},5000);
+ if(matchMedia('(hover:hover)').matches){const hx=gsap.quickTo('#hSide','x',{duration:1,ease:'power3'}),hy=gsap.quickTo('#hSide','y',{duration:1,ease:'power3'});$('#hero').addEventListener('mousemove',e=>{hx(-(e.clientX/innerWidth-.5)*16);hy(-(e.clientY/innerHeight-.5)*12);});}})();
 /* ===== MENU ===== */
 const bgr=$('#burger'),mob=$('#mob');bgr.onclick=()=>{bgr.classList.toggle('on');mob.classList.toggle('on');};
 
@@ -965,7 +1007,8 @@ gsap.timeline()
  .add(()=>{document.body.classList.remove('loading');lenis.start();$('#dock').classList.add('on');})
  .from('.hs .sl.on img',{scale:1.35,duration:2.2,ease:'power3.out'},'<')
  .from('.hero-h .ln>span',{yPercent:112,duration:1.15,stagger:.1,ease:'power4.out'},'<.1')
- .from('.h-kick,.h-top>*,.hero-p,.hero-cta>*,.h-card',{y:30,opacity:0,duration:.8,stagger:.06,ease:'power3.out'},'<.35')
+ .from('.h-kick,.h-top>*,.hero-p,.hero-cta>*',{y:30,opacity:0,duration:.8,stagger:.06,ease:'power3.out'},'<.35')
+ .from('.h-side>*',{x:60,opacity:0,duration:1,stagger:.12,ease:'power3.out'},'<.1')
  .from('.plate',{scale:0,rotate:-180,duration:1.2,ease:'back.out(1.5)'},'<.1')
  .from('.h-tape',{yPercent:220,duration:1,ease:'power3.out'},'<.2')
  .from('nav',{yPercent:-160,duration:.9,ease:'power3.out'},'<')
